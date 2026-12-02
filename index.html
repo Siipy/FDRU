@@ -135,15 +135,13 @@
       <h2 class="huge kin">Add your <em>star.</em></h2>
       <p>Twelve stars was never a headcount. It is a promise of completeness. Put your name to finishing it, and watch your star join the sky.</p>
       <form id="joinForm" novalidate>
-        <label><span>Your name</span><input name="name" autocomplete="given-name" placeholder="Giulia" required></label>
-        <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <label><span>Where you live</span>
-          <select name="country" required>
-            <option value="" selected disabled>Choose a country</option>
-            <option>Austria</option><option>Belgium</option><option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Estonia</option><option>Finland</option><option>France</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Ireland</option><option>Italy</option><option>Latvia</option><option>Lithuania</option><option>Luxembourg</option><option>Malta</option><option>Netherlands</option><option>Poland</option><option>Portugal</option><option>Romania</option><option>Slovakia</option><option>Slovenia</option><option>Spain</option><option>Sweden</option><option>Elsewhere in Europe</option><option>Outside Europe</option>
-          </select></label>
+        <label><span>First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
+        <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consent"><span class="consent-text">Email me campaign updates from Federalise Europe. I can unsubscribe at any time.</span></label>
         <button class="submit" type="submit"><span>Add my star</span><svg aria-hidden="true"><use href="#star"/></svg></button>
-        <p class="fine">Placeholder form: nothing is sent or stored yet.</p>
+        <p class="form-msg" aria-live="polite"></p>
+        <p class="fine">Free, and only used to email you about this campaign. We never share or sell your details. <a href="privacy.html">Privacy policy</a>.</p>
       </form>
       <div class="done" id="done" hidden aria-live="polite">
         <h3 id="doneTitle">Your star is up.</h3>
@@ -152,7 +150,7 @@
           <button class="btn" type="button" id="shareBtn">Share</button>
           <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
           <button class="btn" type="button" id="copyBtn">Copy link</button>
-          <button class="btn again" type="button" id="againBtn">Add another star</button>
+          <button class="btn again" type="button" id="againBtn">Sign up someone else</button>
         </div>
       </div>
     </div>
@@ -163,10 +161,13 @@
   <div class="foot-grid">
     <div class="foot-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span>Federalise<br>Europe</span></div>
     <p class="disclaimer">An independent citizens' campaign. Not affiliated with or endorsed by the European Union or any of its institutions.</p>
+    <p class="imprint">Published by Federalise Europe. Contact: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="privacy.html">Privacy policy</a></p>
     <div class="foot-meta"><span>federalise.eu</span><span><a href="#veto">The veto</a> · <a href="#story">The idea</a> · <a href="#asks">What we want</a> · <a href="#join">Join</a></span><span>© 2026 Federalise Europe</span></div>
   </div>
 </footer>
 
+<script src="assets/config.js" defer></script>
+<script src="assets/supabase.js" defer></script>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
