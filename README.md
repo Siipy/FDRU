@@ -36,8 +36,14 @@ Then open http://localhost:8000.
 ## Still to do
 
 - **Sign-up:** the form validates but saves nothing. Hook it up to Supabase in `assets/main.js` (the `submit` handler).
-- **Domain:** add a `CNAME` file containing the domain (e.g. `federaliseurope.org`) once it's registered. The social card URL in `index.html` assumes that domain.
 
 ## Publishing
 
-Settings → Pages → Deploy from branch → `main` / root.
+Settings → Pages → Deploy from branch → `main` / root. The custom domain is `federalise.eu` (set in `CNAME`).
+
+DNS at the registrar:
+
+- Apex `federalise.eu`: four `A` records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optionally `AAAA` to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`).
+- `www`: a `CNAME` record to `siipy.github.io`.
+
+Once the certificate is issued, tick **Enforce HTTPS** in Settings → Pages.
