@@ -1,0 +1,287 @@
+(()=>{
+const doc=document.documentElement;
+doc.classList.remove('no-js');doc.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const TAU=Math.PI*2;
+
+/* ---------- kinetic word split ---------- */
+function split(el){let i=0;const walk=n=>{[...n.childNodes].forEach(ch=>{
+  if(ch.nodeType===3){const f=document.createDocumentFragment();
+    ch.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;
+      if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
+      const w=document.createElement('span');w.className='w';const wi=document.createElement('span');wi.className='wi';wi.style.setProperty('--i',i++);wi.textContent=p;w.appendChild(wi);f.appendChild(w)});
+    ch.replaceWith(f)}
+  else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(el)}
+$$('.kin').forEach(split);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -8% 0px'});
+$$('.kin').forEach(el=>{if(!el.closest('.step'))io.observe(el)});
+$$('.ask-list li').forEach(el=>io.observe(el));
+
+/* ---------- ticker ---------- */
+const starSvg='<svg viewBox="-1 -1 2 2"><use href="#star" fill="#FFCC00" style="color:#FFCC00"/></svg>';
+const T1=['27 <span class="o">member states</span>','450 million <span class="o">people</span>','24 <span class="o">languages</span>'];
+const T2=['720 <span class="o">elected MEPs</span>','12 <span class="o">stars</span>','1 <em>veto</em> <span class="o">stops all</span>'];
+$$('.ticker .row').forEach((r,k)=>{const items=(k?T2:T1);let h='';for(let n=0;n<4;n++)items.forEach(t=>h+=`<span>${t}${starSvg}</span>`);r.innerHTML=h});
+
+/* ---------- veto steps ---------- */
+const topEl=$('.top');const steps=$$('.step'), meter=$$('.meter b');let curStep=-1;
+function setStep(s){if(s===curStep)return;curStep=s;
+  steps.forEach((el,i)=>{const on=i===s;el.classList.toggle('on',on);$$('.kin',el).forEach(k=>k.classList.toggle('in',on))});
+  meter.forEach((m,i)=>m.classList.toggle('on',i===s))}
+
+/* ---------- canvas setup ---------- */
+const cv=$('#sky'),ctx=cv.getContext('2d');
+let W=0,H=0,DPR=1,phone=false;
+const STAR=new Path2D();
+for(let k=0;k<10;k++){const r=k%2?.4:1,a=-Math.PI/2+k*Math.PI/5;k?STAR.lineTo(r*Math.cos(a),r*Math.sin(a)):STAR.moveTo(r*Math.cos(a),r*Math.sin(a))}STAR.closePath();
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R0=rng(1955);
+const N=27, V=13; // V: the star that turns away
+const scatter=Array.from({length:N},()=>[R0(),R0()]);
+const skyPos=Array.from({length:N},()=>[R0(),R0(),R0()]);
+const dust=Array.from({length:170},()=>({u:R0(),v:R0(),d:.15+R0()*.85,ph:R0()*TAU,r:.5+R0()*1.1}));
+const userStars=[];
+
+const GOLD=[255,204,0],WHITE=[255,255,255],GREY=[120,140,196];
+const BG={blue:[0,51,153],deep:[0,38,122],veto:[0,30,100],night:[0,23,77]};
+
+let M={kf:[]};
+const abs=el=>el.getBoundingClientRect().top+scrollY;
+const veto=$('#veto'),story=$('#story'),asks=$('#asks'),join=$('#join'),tlDots=$$('.tl-dot'),tlLine=$('.tl-line'),tlFill=$('.tl-fill'),ticker=$('.ticker'),rows=$$('.ticker .row');
+function measure(){
+  M.vetoT=abs(veto);M.vetoSpan=veto.offsetHeight-H;
+  M.nodes=tlDots.map(d=>{const r=d.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2+scrollY}});
+  const lr=tlLine.getBoundingClientRect();M.line={x:lr.left+lr.width/2,y0:lr.top+scrollY,y1:lr.bottom+scrollY};
+  M.asksT=abs(asks);M.asksB=M.asksT+asks.offsetHeight;M.joinT=abs(join);M.interT=abs($('.interlude'));M.tickT=abs(ticker);
+  const v=M.vetoT,s=M.vetoSpan,n0=M.nodes[0].y,nL=M.nodes[M.nodes.length-1].y;
+  M.kf=[
+    {a:-1e9,b:H*.08,s:'hero'},
+    {a:v+s*.03,b:v+s*.17,s:'ring27'},
+    {a:v+s*.31,b:v+s*.45,s:'veto'},
+    {a:v+s*.55,b:v+s*.68,s:'stall'},
+    {a:v+s*.8,b:v+s+H*.15,s:'reform'},
+    {a:n0-H*.55,b:nL-H*.45,s:'line'},
+    {a:M.interT-H*.3,b:M.interT+H*.2,s:'quote'},
+    {a:M.asksT-H*.15,b:M.asksB-H*1.05,s:'dial'},
+    {a:M.joinT-H*.35,b:1e9,s:'sky'}
+  ];
+}
+let lastW=0,lastH=0;
+function resize(force){
+  const w=innerWidth,h=cv.clientHeight||innerHeight;
+  if(!force&&w===lastW&&Math.abs(h-lastH)<140){measure();return}
+  lastW=w;lastH=h;W=w;H=h;phone=W<761;DPR=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  measure();
+  if(RM)requestAnimationFrame(render);
+}
+
+/* ---------- pointer / tilt ---------- */
+let tpx=0,tpy=0,px=0,py=0;
+addEventListener('pointermove',e=>{tpx=e.clientX/W*2-1;tpy=e.clientY/H*2-1},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tpx=clamp(e.gamma/30,-1,1);tpy=clamp((e.beta-45)/30,-1,1)},{passive:true});
+
+/* ---------- geometry ---------- */
+function proj(cx,cy,R,tx,ty,th){
+  const x=R*Math.cos(th),y=R*Math.sin(th);
+  const y1=y*Math.cos(tx),z1=y*Math.sin(tx);
+  const x2=x*Math.cos(ty)+z1*Math.sin(ty),z2=-x*Math.sin(ty)+z1*Math.cos(ty);
+  const F=R*3.4,p=F/(F+z2);return[cx+x2*p,cy+y1*p,z2,p];
+}
+function ringStars(n,cx,cy,R,tx,ty,spin,size){
+  const out=[];for(let i=0;i<n;i++){const[x,y,z,p]=proj(cx,cy,R,tx,ty,spin+i*TAU/n-Math.PI/2);out.push({x,y,z,s:size*p,a:Math.min(1,.4+.6*p*p),ry:ty,w:0,g:0})}return out;
+}
+function heroGeo(){return phone?{cx:W*.5,cy:H*.34,R:Math.min(W*.38,H*.2)}:{cx:W*.75,cy:H*.48,R:Math.min(H*.33,W*.215)}}
+function vetoGeo(){return phone?{cx:W*.5,cy:H*.24,R:Math.min(W*.36,H*.17)}:{cx:W*.72,cy:H*.5,R:Math.min(H*.32,W*.22)}}
+
+const t0=performance.now();
+const scenes={
+  hero(t){
+    const {cx,cy,R}=heroGeo();
+    const ty=.38+Math.sin(t*.32)*.3+px*.4, tx=.62+Math.sin(t*.23)*.14+py*.32, spin=t*.07;
+    const ip=RM?1:clamp((performance.now()-t0-250)/1900);
+    // The campaign mark, in 3D: white stars threaded on a solid gold ring, with a gold star at the centre.
+    // Deliberately not the flag: no bare circle of gold stars on blue.
+    const r=ringStars(12,cx,cy,R,tx,ty,spin,R*.11);
+    const out=[];
+    for(let i=0;i<N;i++){
+      if(i<12){const st=r[i],k=ease(clamp(ip*1.5-i*.04));
+        out.push({x:lerp(scatter[i][0]*W,st.x,k),y:lerp(scatter[i][1]*H,st.y,k),z:st.z,s:st.s*k,a:k,ry:lerp(TAU*1.5,st.ry,k),w:1,g:0})}
+      else{const st=r[i%12];out.push({...st,s:0,a:0,w:1})}
+    }
+    const ck=ease(clamp(ip*1.4-.55)),ccx=cx+px*6,ccy=cy+py*6;
+    return{st:out,bg:BG.blue,ring:{cx,cy,R,tx,ty},lineA:ease(clamp(ip*1.2-.3)),lw:phone?4:6,core:{x:ccx,y:ccy,s:R*.36*ck,a:ck,ry:Math.sin(t*.5)*.5+px*.6},dust:1};
+  },
+  ring27(t){
+    const {cx,cy,R}=vetoGeo();
+    const ty=Math.sin(t*.3)*.3+px*.35, tx=.18+py*.25, spin=t*.1;
+    // order so that the first 12 keep their angular slots and the new 15 emerge between them
+    const r=ringStars(N,cx,cy,R*1.08,tx,ty,spin,R*.09);
+    return{st:order27(r),bg:BG.deep,ring:{cx,cy,R:R*1.08,tx,ty},lineA:.32,dust:1};
+  },
+  veto(t){
+    const {cx,cy,R}=vetoGeo();
+    const ty=Math.sin(t*.3)*.18+px*.2, tx=.12+py*.15, spin=t*.03;
+    const r=order27(ringStars(N,cx,cy,R*1.08,tx,ty,spin,R*.085));
+    r.forEach((s,i)=>{if(i!==V){s.a=.92}});
+    r[V]={x:cx+px*8,y:cy+py*8,z:-9999,s:R*.62,a:1,ry:Math.PI+Math.sin(t*.8)*.08,w:1,g:0};
+    return{st:r,bg:BG.veto,ring:{cx,cy,R:R*1.08,tx,ty},lineA:.12,dust:.7};
+  },
+  stall(t){
+    const {cx,cy,R}=vetoGeo();
+    const r=order27(ringStars(N,cx,cy,R*1.08,.12,0,0,R*.075));
+    r.forEach((s,i)=>{if(i!==V){const k=(i*37%11)/11;s.y+=R*(.08+k*.14);s.a=.42;s.g=1;s.ry=.5+k*.6}});
+    r[V]={x:cx,y:cy,z:-9999,s:R*.72,a:1,ry:Math.PI,w:1,g:0};
+    return{st:r,bg:BG.night,ring:{cx,cy,R:R*1.08,tx:.12,ty:0},lineA:0,dust:.4};
+  },
+  reform(t){
+    const {cx,cy,R}=vetoGeo();
+    const ty=Math.sin(t*.4)*.35+px*.4, tx=.25+Math.sin(t*.3)*.1+py*.3, spin=t*.16;
+    const r=order27(ringStars(N,cx,cy,R*.98,tx,ty,spin,R*.1));
+    return{st:r,bg:BG.blue,ring:{cx,cy,R:R*.98,tx,ty},lineA:.6,dust:1};
+  },
+  line(t,sy){
+    const out=[],nd=M.nodes,L=M.line,k=nd.length,big=phone?11:15;
+    for(let i=0;i<N;i++){
+      if(i<k){const n=nd[i];out.push({x:n.x,y:n.y-sy,z:0,s:big,a:1,ry:0,w:i===k-1?0:0,g:0})}
+      else{const j=i-k,m=N-k,f=(j+.5)/m,y=lerp(L.y0,L.y1,f);out.push({x:L.x,y:y-sy,z:0,s:3.2,a:.75,ry:0,w:.6,g:0})}
+    }
+    return{st:out,bg:BG.blue,ring:null,lineA:0,dust:.8};
+  },
+  quote(t){
+    const cx=phone?W*.8:W*.84, cy=phone?H*.16:H*.5, R=phone?W*.14:Math.min(H*.26,W*.12);
+    const ty=RM?.9:t*.55, tx=.1;
+    const r=order27(ringStars(N,cx,cy,R,tx,ty,t*.05,R*.15));
+    r.forEach(s=>{s.ry=0});
+    return{st:r,bg:BG.blue,ring:{cx,cy,R,tx,ty},lineA:.5,dust:1};
+  },
+  dial(t,sy){
+    const R=phone?W*.5:Math.min(H*.46,W*.3), cx=phone?W*1.12:W+R*.22, cy=phone?H*.32:H*.52;
+    const spin=-(sy-M.asksT)/H*.55+t*.015;
+    const r=ringStars(N,cx,cy,R,0,0,spin,R*(phone?.055:.05));
+    const a=phone?.32:1;r.forEach(s=>s.a=a);
+    return{st:r,bg:BG.deep,ring:{cx,cy,R,tx:0,ty:0},lineA:phone?.18:.3,dust:1};
+  },
+  sky(t,sy){
+    const out=[],off=phone?M.joinT-sy:0;
+    for(let i=0;i<N;i++){const p=skyPos[i];
+      const x=phone?lerp(W*.06,W*.94,p[0]):lerp(W*.56,W*.96,p[0]);
+      const y=off+(phone?lerp(H*.1,H*.34,p[1]):lerp(H*.12,H*.88,p[1]));
+      out.push({x,y,z:0,s:(phone?3.5:4.5)+p[2]*(phone?6:10),a:.55+.45*(.5+.5*Math.sin(t*1.3+i*1.7)),ry:0,w:p[2]<.3?.7:0,g:0})}
+    return{st:out,bg:BG.night,ring:null,lineA:0,dust:2.2};
+  }
+};
+// map ring index -> star index so stars 0..11 keep the 12 "flag" slots and 13..26 emerge between them
+const SLOT=(()=>{const slots=[];for(let i=0;i<12;i++)slots.push(Math.round(i*N/12));const rest=[];for(let i=0;i<N;i++)if(!slots.includes(i))rest.push(i);return slots.concat(rest)})();
+function order27(r){return SLOT.map(ix=>r[ix])}
+
+function blend(A,B,p){
+  const st=A.st.map((a,i)=>{const b=B.st[i];return{x:lerp(a.x,b.x,p),y:lerp(a.y,b.y,p),z:lerp(a.z,b.z,p),s:lerp(a.s,b.s,p),a:lerp(a.a,b.a,p),ry:lerp(a.ry,b.ry,p),w:lerp(a.w,b.w,p),g:lerp(a.g,b.g,p)}});
+  let ring=null,lineA=lerp(A.lineA,B.lineA,p);
+  if(A.ring&&B.ring){ring={};for(const k in A.ring)ring[k]=lerp(A.ring[k],B.ring[k],p)}
+  else ring=A.ring||B.ring;
+  const lw=lerp(A.lw||1.4,B.lw||1.4,p);
+  let core=null;if(A.core||B.core){const a=A.core||{...B.core,a:0,s:0},b=B.core||{...A.core,a:0,s:A.core.s*.4};core={};for(const k in a)core[k]=lerp(a[k],b[k],p)}
+  return{st,bg:A.bg.map((c,i)=>lerp(c,B.bg[i],p)),ring,lineA,lw,core,dust:lerp(A.dust,B.dust,p)};
+}
+
+/* ---------- draw ---------- */
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+function drawStar(x,y,r,ry,col,a,bg){
+  if(r<.3||a<.01)return;
+  const c=Math.cos(ry),sx=Math.max(Math.abs(c),.035);
+  ctx.save();ctx.translate(x,y);ctx.scale(r*sx,r);
+  if(c>=0){ctx.fillStyle=rgba(col,a);ctx.fill(STAR)}
+  else{ctx.fillStyle=rgba(bg,a*.9);ctx.fill(STAR);ctx.lineJoin='round';ctx.lineWidth=2.2/r;ctx.strokeStyle=rgba(WHITE,a);ctx.stroke(STAR)}
+  ctx.restore();
+}
+function render(now){
+  const t=RM?2:now/1000, sy=scrollY;
+  px+=(tpx-px)*.05;py+=(tpy-py)*.05;
+  const kf=M.kf;let S,skyW=0;
+  for(let i=0;i<kf.length;i++){
+    const k=kf[i];
+    if(sy<=k.b){
+      if(sy>=k.a||i===0){S=scenes[k.s](t,sy);skyW=k.s==='sky'?1:0}
+      else{const j=kf[i-1];let p=clamp((sy-j.b)/(k.a-j.b));p=RM?(p<.5?0:1):ease(p);
+        S=blend(scenes[j.s](t,sy),scenes[k.s](t,sy),p);skyW=k.s==='sky'?p:0}
+      break;
+    }
+  }
+  if(!S){S=scenes.sky(t,sy);skyW=1}
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle=rgba(S.bg,1);ctx.fillRect(0,0,W,H);
+  // dust
+  const da=.22*S.dust;
+  for(const d of dust){const y=((d.v*H*3-sy*d.d*.25)%H+H)%H,x=d.u*W;const tw=RM?.7:.5+.5*Math.sin(t*1.6*d.d+d.ph);
+    ctx.fillStyle=`rgba(255,255,255,${Math.min(.9,da*(.4+tw)*d.d)})`;ctx.fillRect(x,y,d.r,d.r)}
+  // the ring line
+  if(S.ring&&S.lineA>.01){const g=S.ring;ctx.beginPath();for(let k=0;k<=96;k++){const[x,y]=proj(g.cx,g.cy,g.R,g.tx,g.ty,k/96*TAU);k?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.strokeStyle=rgba(GOLD,S.lineA);ctx.lineWidth=S.lw||1.4;ctx.lineCap='round';ctx.stroke()}
+  // the centre star of the campaign mark (hero only)
+  if(S.core&&S.core.a>.01){const c=S.core;drawStar(c.x,c.y,c.s,c.ry,GOLD,c.a,S.bg)}
+  // stars, back to front
+  const order=S.st.map((s,i)=>i).sort((a,b)=>S.st[b].z-S.st[a].z);
+  for(const i of order){const s=S.st[i];drawStar(s.x,s.y,s.s,s.ry,mix(mix(GOLD,WHITE,s.w),GREY,s.g),s.a,S.bg)}
+  // your stars
+  if(userStars.length&&skyW>0){
+    for(const u of userStars){
+      const k=RM?1:clamp((now-u.born)/1500),e=ease(k);if(now<u.born)continue;
+      const tx=u.x*W,ty=u.y*H+(phone?M.joinT-sy:0);
+      const x=lerp(u.sx,tx,e),y=lerp(u.sy,ty,e)-Math.sin(e*Math.PI)*H*.18;
+      if(k>=1){ // constellation threads
+        ctx.strokeStyle=rgba(WHITE,.32*skyW);ctx.lineWidth=1;ctx.beginPath();
+        for(const n of u.links){const st=S.st[n];ctx.moveTo(tx,ty);ctx.lineTo(st.x,st.y)}ctx.stroke();
+      }else{ctx.strokeStyle=rgba(GOLD,.5*(1-k)*skyW);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(u.sx,u.sy);ctx.quadraticCurveTo(lerp(u.sx,tx,.5),lerp(u.sy,ty,.5)-H*.2,x,y);ctx.stroke()}
+      drawStar(x,y,lerp(14,10,e)+(k>=1?Math.sin(t*2)*.8:0),RM?0:(1-e)*TAU*2,k>=1?GOLD:WHITE,skyW,S.bg);
+    }
+  }
+  // DOM side effects
+  topEl.style.backgroundColor=sy>40?rgba(S.bg,.94):'transparent';
+  const q=(sy-M.vetoT)/M.vetoSpan;setStep(q<.26?0:q<.5?1:q<.74?2:3);
+  const L=M.line;tlFill.style.transform=`scaleY(${clamp((sy+H*.5-L.y0)/(L.y1-L.y0)).toFixed(4)})`;
+  if(!RM){const off=(sy-M.tickT+H);rows.forEach(r=>{const d=+r.dataset.dir;r.style.transform=`translate3d(${(d>0?-r.scrollWidth*.25:0)+d*off*.35*-1}px,0,0)`})}
+}
+let lastFrame=0;
+function loop(now){render(now);requestAnimationFrame(loop)}
+resize(true);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>resize(true));
+addEventListener('load',()=>resize(true));
+addEventListener('resize',()=>resize(false));
+if('ResizeObserver'in window)new ResizeObserver(()=>measure()).observe(document.body);
+if(RM){render(performance.now());addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});setInterval(()=>render(performance.now()),1000)}
+else requestAnimationFrame(loop);
+
+/* hero headline in */
+requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:500));
+
+/* ---------- join ---------- */
+const form=$('#joinForm'),done=$('#done');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;$$('label',form).forEach(l=>{const f=$('input,select',l);const bad=!f.value||(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));l.classList.toggle('err',bad);if(bad)ok=false});
+  if(!ok){$('.err input,.err select',form).focus();return}
+  const b=$('.submit',form).getBoundingClientRect();
+  const rr=rng(Date.now()|0);
+  const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
+  // link to the two nearest stars of the current sky
+  const tx=x*W,ty=y*H,d=[];for(let i=0;i<N;i++){const p=skyPos[i];const sx=phone?lerp(W*.06,W*.94,p[0]):lerp(W*.56,W*.96,p[0]),syy=phone?lerp(H*.1,H*.34,p[1]):lerp(H*.12,H*.88,p[1]);d.push([Math.hypot(sx-tx,syy-ty),i])}
+  d.sort((a,b)=>a[0]-b[0]);
+  if(phone){scrollTo({top:M.joinT,behavior:RM?'auto':'smooth'});userStars.push({x,y,sx:W*.5,sy:H*1.05,born:performance.now()+500,links:[d[0][1],d[1][1]]})}
+  else userStars.push({x,y,sx:b.right-30,sy:b.top+b.height/2,born:performance.now(),links:[d[0][1],d[1][1]]});
+  const name=form.name.value.trim().split(' ')[0];
+  $('#doneTitle').textContent=`${name}, your star is up.`;
+  done.hidden=false;form.reset();form.hidden=true;
+});
+$('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;form.name.focus()});
+const url=location.href.split('#')[0],msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
+$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);
+$('#shareBtn').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Federalise Europe',text:msg,url}).catch(()=>{});else $('#copyBtn').click()});
+$('#copyBtn').addEventListener('click',e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>b.textContent='Copy link',1800))});
+})();
