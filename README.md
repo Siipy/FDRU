@@ -45,7 +45,6 @@ The consent box starts unticked, and the exact consent wording is saved with eac
 
 ## Still to do
 
-- Replace `{{NAME}}` in `index.html`, `privacy.html` and `unsubscribe.html` with the name of the person or organisation running the campaign.
 - Set up `privacy@federalise.eu` so it receives mail.
 
 ## Publishing
