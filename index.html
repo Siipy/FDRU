@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Federalise Europe</title>
+<meta name="description" content="Twelve stars. Twenty-seven vetoes. An independent citizens' campaign for a democratic, federal Europe.">
+<meta name="theme-color" content="#003399">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12 stars. 27 vetoes.">
+<meta property="og:description" content="On the questions that matter most, any one government can still say no for all of Europe. An independent citizens' campaign for a federal Europe.">
+<meta property="og:image" content="https://federaliseurope.org/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#FFCC00" stroke-width="3.2"/>
+      <g fill="#fff">
+        <circle cx="50" cy="14" r="5.4"/><circle cx="68" cy="18.8" r="5.4"/><circle cx="81.2" cy="32" r="5.4"/><circle cx="86" cy="50" r="5.4"/><circle cx="81.2" cy="68" r="5.4"/><circle cx="68" cy="81.2" r="5.4"/><circle cx="50" cy="86" r="5.4"/><circle cx="32" cy="81.2" r="5.4"/><circle cx="18.8" cy="68" r="5.4"/><circle cx="14" cy="50" r="5.4"/><circle cx="18.8" cy="32" r="5.4"/><circle cx="32" cy="18.8" r="5.4"/>
+      </g>
+      <path transform="translate(50 50) scale(13)" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="#FFCC00"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Federalise Europe, back to top"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
+  <a class="top-cta" href="#join"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
+</header>
+
+<main>
+  <section id="top" class="hero">
+    <p class="kicker">A citizens' campaign for a federal Europe</p>
+    <h1 class="hero-h kin"><span class="l1">12 stars.</span> <span class="l2">27 <em>vetoes.</em></span></h1>
+    <div class="hero-foot">
+      <p class="lede">Europe shares a flag, a parliament and <strong>450 million people</strong>. Yet on the questions that matter most, any one government can still say no for everyone. Time to federalise.</p>
+      <a class="cue" href="#veto"><i></i><span>Follow the stars</span></a>
+    </div>
+  </section>
+
+  <section id="veto" class="veto" aria-label="How the veto works">
+    <div class="veto-stick">
+      <div class="steps">
+        <article class="step on" data-step="0">
+          <p class="num kin" aria-hidden="true">27</p>
+          <h2 class="kin">governments around one table.</h2>
+          <p>On foreign and security policy, on tax and on changing the treaties, the EU's Council has to decide unanimously. Everyone, or nothing.</p>
+        </article>
+        <article class="step" data-step="1">
+          <p class="num kin" aria-hidden="true">1</p>
+          <h2 class="kin">turns away.</h2>
+          <p>One veto is enough. It doesn't matter what the other twenty-six want, or how many millions of Europeans they speak for.</p>
+        </article>
+        <article class="step" data-step="2">
+          <p class="num kin" aria-hidden="true">0</p>
+          <h2 class="kin">steps forward.</h2>
+          <p>Everything stops. Not because Europeans disagree, but because the rules hand every single capital the power to block the rest.</p>
+        </article>
+        <article class="step final" data-step="3">
+          <h2 class="kin">Unity is not <em>unanimity.</em></h2>
+          <p>Federalise, and the circle closes again: shared decisions by majority, a government answerable to Europe's voters. In November 2023 the European Parliament adopted a resolution calling for exactly that kind of treaty change, moving many areas from unanimity to qualified majority voting.</p>
+        </article>
+      </div>
+      <div class="meter" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Europe in numbers: 27 member states, 450 million people, 24 official languages, 720 elected MEPs, and one veto that can stop them all.">
+    <div class="row" data-dir="-1" aria-hidden="true"></div>
+    <div class="row" data-dir="1" aria-hidden="true"></div>
+  </div>
+
+  <section id="story" class="story">
+    <header class="sec-head">
+      <p class="kicker">The idea</p>
+      <h2 class="big kin">Federalism is an <em>old</em> European idea.</h2>
+      <p class="sub">Written in a prison cell, declared in peacetime, flown on every town hall. It has waited long enough.</p>
+    </header>
+    <div class="tl">
+      <div class="tl-line" aria-hidden="true"><div class="tl-fill"></div></div>
+      <ol>
+        <li><span class="tl-dot"></span><p class="tl-year"><small>Ventotene</small>1941</p>
+          <div class="tl-body"><h3>A federation, dreamt up in prison.</h3><p>Imprisoned by Mussolini's regime on the island of Ventotene, Altiero Spinelli and Ernesto Rossi write “For a Free and United Europe”. Their answer to a continent at war: a European federation.</p></div></li>
+        <li><span class="tl-dot"></span><p class="tl-year"><small>9 May</small>1950</p>
+          <div class="tl-body"><h3>The Schuman Declaration.</h3><p>Pooling coal and steel is proposed as</p><blockquote>the first concrete foundation of a European federation indispensable to the preservation of peace.</blockquote><p style="margin-top:18px">9 May is now Europe Day.</p></div></li>
+        <li><span class="tl-dot"></span><p class="tl-year"><small>Council of Europe</small>1955</p>
+          <div class="tl-body"><h3>Twelve stars, on purpose.</h3><p>A flag is adopted: twelve gold stars in a circle on blue. Twelve was never a headcount of countries. It stands for completeness and unity.</p></div></li>
+        <li><span class="tl-dot"></span><p class="tl-year"><small>Mid-</small>1980s</p>
+          <div class="tl-body"><h3>The circle becomes everyone's.</h3><p>The European Communities' institutions take up the same twelve stars.</p></div></li>
+        <li><span class="tl-dot"></span><p class="tl-year"><small>November</small>2023</p>
+          <div class="tl-body"><h3>Parliament asks for the change.</h3><p>The European Parliament adopts a resolution calling for treaty changes, including moving many areas from unanimity to qualified majority voting.</p></div></li>
+        <li class="now"><span class="tl-dot"></span><p class="tl-year"><small>Next</small>You</p>
+          <div class="tl-body"><h3>Finish what Ventotene started.</h3><p>The idea is eighty-five years old. The institutions exist. What's missing is the public demanding it, out loud, in every one of Europe's 24 official languages.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="interlude">
+    <blockquote class="kin">“Europe will not be made all at once, or according to a single plan. It will be built through concrete achievements which first create a <em>de facto solidarity.</em>”</blockquote>
+    <cite>Schuman Declaration, 9 May 1950</cite>
+  </section>
+
+  <section id="asks" class="asks">
+    <header class="sec-head">
+      <p class="kicker">What federal means</p>
+      <h2 class="big kin">A Europe that can <em>act.</em></h2>
+    </header>
+    <ol class="ask-list">
+      <li><span class="ask-n">01</span><div><h3>End the national veto.</h3><p>Foreign and security policy, tax and treaty change decided by qualified majority, so no single capital can stop the other twenty-six.</p></div></li>
+      <li><span class="ask-n">02</span><div><h3>A government you can elect, and remove.</h3><p>A real European executive, formed by and answerable to the Parliament Europeans vote for.</p></div></li>
+      <li><span class="ask-n">03</span><div><h3>Put Parliament in charge.</h3><p>Give the 720 members you directly elect the full power to write and propose Europe's laws.</p></div></li>
+      <li><span class="ask-n">04</span><div><h3>One defence. One foreign policy.</h3><p>Common defence and a single voice in the world, so Europe protects its people together instead of twenty-seven times over.</p></div></li>
+      <li><span class="ask-n">05</span><div><h3>A constitution written with citizens.</h3><p>Twenty-four languages, one democracy: a founding text that Europeans debate, shape and ratify together.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="join" class="join">
+    <div class="join-copy">
+      <p class="kicker">Join the campaign</p>
+      <h2 class="huge kin">Add your <em>star.</em></h2>
+      <p>Twelve stars was never a headcount. It is a promise of completeness. Put your name to finishing it, and watch your star join the sky.</p>
+      <form id="joinForm" novalidate>
+        <label><span>Your name</span><input name="name" autocomplete="given-name" placeholder="Giulia" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
+        <label><span>Where you live</span>
+          <select name="country" required>
+            <option value="" selected disabled>Choose a country</option>
+            <option>Austria</option><option>Belgium</option><option>Bulgaria</option><option>Croatia</option><option>Cyprus</option><option>Czechia</option><option>Denmark</option><option>Estonia</option><option>Finland</option><option>France</option><option>Germany</option><option>Greece</option><option>Hungary</option><option>Ireland</option><option>Italy</option><option>Latvia</option><option>Lithuania</option><option>Luxembourg</option><option>Malta</option><option>Netherlands</option><option>Poland</option><option>Portugal</option><option>Romania</option><option>Slovakia</option><option>Slovenia</option><option>Spain</option><option>Sweden</option><option>Elsewhere in Europe</option><option>Outside Europe</option>
+          </select></label>
+        <button class="submit" type="submit"><span>Add my star</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="fine">Placeholder form: nothing is sent or stored yet.</p>
+      </form>
+      <div class="done" id="done" hidden aria-live="polite">
+        <h3 id="doneTitle">Your star is up.</h3>
+        <p>A sky fills one star at a time. Ask someone to add theirs.</p>
+        <div class="share">
+          <button class="btn" type="button" id="shareBtn">Share</button>
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn">Copy link</button>
+          <button class="btn again" type="button" id="againBtn">Add another star</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span>Federalise<br>Europe</span></div>
+    <p class="disclaimer">An independent citizens' campaign. Not affiliated with or endorsed by the European Union or any of its institutions.</p>
+    <div class="foot-meta"><span>federaliseurope.org</span><span><a href="#veto">The veto</a> · <a href="#story">The idea</a> · <a href="#asks">What we want</a> · <a href="#join">Join</a></span><span>© 2026 Federalise Europe</span></div>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
