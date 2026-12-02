@@ -199,3 +199,40 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
   .cue i{animation:none;background:var(--gold)}
   .js .step{transition:none}
 }
+
+/* sign-up: consent, honeypot, messages */
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{flex:none;width:24px;height:24px;margin:2px 0 0;padding:0;border:2px solid rgba(255,255,255,.7);border-radius:5px;background:rgba(0,23,77,.35);cursor:pointer}
+.check input:checked{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23001A57' stroke-width='2.4'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--gold)}
+.check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.check span.consent-text{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
+.check.err input{border-color:#FF8A7A}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-msg{margin:0;min-height:1.4em;font-size:15px;color:var(--mist)}
+.form-msg.err{color:#FFB3A8}
+.submit:disabled{opacity:.6;cursor:progress}
+.fine a{color:#fff}
+.imprint{grid-column:1/-1;margin:0;font-size:14px;color:rgba(255,255,255,.7)}
+.imprint a{color:#fff}
+
+/* text pages: privacy, unsubscribe */
+.page{position:relative;z-index:2;background:var(--blue);min-height:100vh}
+.page .top{position:sticky;background:var(--blue)}
+.doc{max-width:760px;padding:clamp(40px,8vh,90px) var(--pad) clamp(60px,10vh,120px)}
+.doc h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.045em;margin:0 0 18px}
+.doc h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.03em;line-height:1.1;margin:52px 0 14px}
+.doc p,.doc li{color:rgba(255,255,255,.86)}
+.doc a{color:var(--gold)}
+.doc .updated{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin:0 0 36px}
+.doc .tbl{overflow-x:auto}
+.doc table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0 18px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--hair)}
+.doc th{font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.doc ul{padding-left:1.2em}
+.doc li{margin:6px 0}
+.leave-btn{background:var(--gold);color:var(--ink);margin:10px 0 6px}
+.leave-btn:hover{background:#fff}
+.leave-btn:disabled{opacity:.6;cursor:progress}
+.unsub-msg{font-size:18px;color:#fff}
+.unsub-msg.err{color:#FFB3A8}
+.page footer{background:rgba(0,23,77,.55)}
