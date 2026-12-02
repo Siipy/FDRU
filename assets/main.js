@@ -263,11 +263,24 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 
 /* ---------- join ---------- */
 const form=$('#joinForm'),done=$('#done');
-form.addEventListener('submit',e=>{
+const fmsg=$('.form-msg',form),fbtn=$('.submit',form),nameIn=$('#j-name'),emailIn=$('#j-email'),consentBox=form.elements.consent;
+const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
+form.addEventListener('submit',async e=>{
   e.preventDefault();
-  let ok=true;$$('label',form).forEach(l=>{const f=$('input,select',l);const bad=!f.value||(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));l.classList.toggle('err',bad);if(bad)ok=false});
-  if(!ok){$('.err input,.err select',form).focus();return}
-  const b=$('.submit',form).getBoundingClientRect();
+  if(form.elements.website.value)return; // honeypot: bots fill hidden fields
+  const email=emailIn.value.trim(),first=nameIn.value.trim();
+  const badEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  emailIn.closest('label').classList.toggle('err',badEmail);
+  consentBox.closest('label').classList.toggle('err',!consentBox.checked);
+  if(badEmail){say('Please enter a valid email address.',1);emailIn.focus();return}
+  if(!consentBox.checked){say('Please tick the box so we can email you.',1);consentBox.focus();return}
+  if(!window.empDb||!window.empDb.ready){say('Sign-ups open very soon. Nothing has been saved.',1);return}
+  const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
+  fbtn.disabled=true;say('Adding your star…');
+  try{await window.empDb.join(email,first,consentText)}
+  catch(_){fbtn.disabled=false;say("Something went wrong and you weren't signed up. Please try again in a minute.",1);return}
+  fbtn.disabled=false;say('');
+  const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
   // link to the two nearest stars of the current sky
@@ -275,11 +288,11 @@ form.addEventListener('submit',e=>{
   d.sort((a,b)=>a[0]-b[0]);
   if(phone){scrollTo({top:M.joinT,behavior:RM?'auto':'smooth'});userStars.push({x,y,sx:W*.5,sy:H*1.05,born:performance.now()+500,links:[d[0][1],d[1][1]]})}
   else userStars.push({x,y,sx:b.right-30,sy:b.top+b.height/2,born:performance.now(),links:[d[0][1],d[1][1]]});
-  const name=form.name.value.trim().split(' ')[0];
-  $('#doneTitle').textContent=`${name}, your star is up.`;
+  const name=first.split(' ')[0];
+  $('#doneTitle').textContent=name?`${name}, your star is up.`:'Your star is up.';
   done.hidden=false;form.reset();form.hidden=true;
 });
-$('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;form.name.focus()});
+$('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
 const url=location.href.split('#')[0],msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
 $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);
 $('#shareBtn').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Federalise Europe',text:msg,url}).catch(()=>{});else $('#copyBtn').click()});
