@@ -16,6 +16,13 @@
 --   only the database knows. A country with members always shows at least 1, and a country
 --   with none always shows nothing. On the map the difference is invisible.
 
+-- Stop with a clear message if this is the wrong Supabase project.
+do $$ begin
+  if to_regclass('public.members') is null then
+    raise exception 'No members table here, so this is the wrong Supabase project. Open the project whose address starts with qcpxvlskszgglzvrxdsz (the one with the members list and /admin) and run this again.';
+  end if;
+end $$;
+
 create or replace function public.campaign_star_map(p_campaign text)
 returns table (country text, stars integer)
 language sql
