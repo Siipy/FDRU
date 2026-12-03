@@ -11,10 +11,14 @@
 -- Two small blurs, so nobody can use the map to test whether an email is already signed up
 -- (join_campaign() deliberately never reveals that, and the total counter is rounded for the
 -- same reason):
--- • The map only counts sign-ups from before today (UTC), so it moves once a day.
--- • Each country's number is nudged by −1, 0 or +1, re-drawn every day from a secret that
---   only the database knows. A country with members always shows at least 1, and a country
---   with none always shows nothing. On the map the difference is invisible.
+-- • The map counts sign-ups from before the start of the current hour, so a new star
+--   appears within the hour.
+-- • Each country's number is nudged by −1, 0 or +1, re-drawn every hour from a secret that
+--   only the database knows, so the change after one sign-up can't be read off exactly.
+--   A country with members always shows at least 1, and a country with none always shows
+--   nothing. On the map the difference is invisible.
+--
+-- Updating from the first version: just run this whole file again.
 
 -- Stop with a clear message if this is the wrong Supabase project.
 do $$ begin
@@ -38,12 +42,12 @@ as $$
     select m.country, count(*)::int as n
     from public.members m
     where m.campaign = p_campaign
-      and m.created_at < date_trunc('day', now(), 'UTC')
+      and m.created_at < date_trunc('hour', now())
     group by m.country
   )
   select c.country,
          greatest(1, c.n + get_byte(decode(md5(
-           s.s || coalesce(c.country, '??') || ((now() at time zone 'UTC')::date)::text
+           s.s || coalesce(c.country, '??') || to_char(now() at time zone 'UTC', 'YYYY-MM-DD HH24')
          ), 'hex'), 0) % 3 - 1)
   from counts c cross join secret s
   order by 2 desc;
