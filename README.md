@@ -49,7 +49,7 @@ Then open http://localhost:8000.
 
 `map/` shows every member as a point of light inside their country, as a night sky over Europe. A country's lights gather in a cluster that grows bigger and brighter with its number of members, with a soft glow where they're dense. There's no minimum: one member shows as one light. Members whose country we don't know drift in the open sky, and members outside the map are counted in the text.
 
-Privacy: the site only ever receives a count per country, from `campaign_star_map()` in `supabase/star-map.sql`. It counts sign-ups from before today (UTC) and nudges each country by −1, 0 or +1 each day, so nobody can use it to test whether an email is already signed up. The lights are placed at random around a point inside the country, from a fixed random sequence per country, so they never suggest where anyone lives and existing lights stay put as new ones arrive.
+Privacy: the site only ever receives a count per country, from `campaign_star_map()` in `supabase/star-map.sql`. It counts sign-ups from before the current hour (like the counter) and nudges each country by −1, 0 or +1, re-drawn every hour, so nobody can use it to test whether an email is already signed up. The lights are placed at random around a point inside the country, from a fixed random sequence per country, so they never suggest where anyone lives and existing lights stay put as new ones arrive.
 
 Until that SQL has been run, the map page says it lights up soon and the small map on the homepage stays hidden. Add `?demo` to either page to see them with made-up numbers.
 

@@ -343,7 +343,8 @@ function tallyAdd(){
   const io=new IntersectionObserver(es=>{
     if(!es.some(e=>e.isIntersecting))return;io.disconnect();
     load('assets/europe-map.js').then(()=>load('assets/starmap.js')).then(()=>window.StarMap.load()).then(d=>{
-      const total=Object.values(d.counts).reduce((a,b)=>a+b,0)+d.unknown;if(!total)return;
+      const total=Object.values(d.counts).reduce((a,b)=>a+b,0)+d.unknown;
+      if(!total)$('.minimap-cap',box).firstChild.textContent='Be the first star on the map ';
       box.hidden=false;
       new window.StarMap($('canvas',box),{mode:'mini',counts:d.counts,unknown:d.unknown,
         region:(w,h)=>({x:-w*.16,y:-h*.06,w:w*1.36,h:h*1.2,fill:1})});
