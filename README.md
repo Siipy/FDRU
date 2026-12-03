@@ -15,6 +15,13 @@ assets/main.js          the ring animation (one canvas, driven by scroll), kinet
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
+supabase/star-map.sql   SQL for the public star map: members per country only (run once in Supabase)
+map/index.html          the full-screen star map (federalise.eu/map/); add ?demo to see it with made-up numbers
+assets/starmap.js       draws the star map (full page and the small one next to the counter), no libraries
+assets/map.js           the map page: totals, brightest countries, hover/tap a country, share
+assets/map.css          styles for both maps
+assets/europe-map.js    country borders (Natural Earth 1:50m, public domain), pre-projected, 34 KB
+tools/build-map.mjs     rebuilds europe-map.js (needs node with mapshaper and d3-geo; see the file)
 assets/social-card.png  link preview image (1200×630)
 assets/icons/           favicons
 ```
@@ -37,6 +44,14 @@ Then open http://localhost:8000.
 ## Facts used
 
 27 member states; about 450 million people (Eurostat, 1 January 2025: 450.4 million); 24 official languages; 720 MEPs (2024–2029); unanimity in the Council on foreign and security policy, tax and treaty change; the 1941 Ventotene Manifesto (Spinelli and Rossi); the Schuman Declaration, 9 May 1950; the flag adopted by the Council of Europe in 1955 and by the European Communities in the mid-1980s; the European Parliament's November 2023 resolution calling for treaty changes. Check any new claim before adding it.
+
+## Star map
+
+`map/` shows every member as a point of light inside their country, as a night sky over Europe. A country's lights gather in a cluster that grows bigger and brighter with its number of members, with a soft glow where they're dense. There's no minimum: one member shows as one light. Members whose country we don't know drift in the open sky, and members outside the map are counted in the text.
+
+Privacy: the site only ever receives a count per country, from `campaign_star_map()` in `supabase/star-map.sql`. It counts sign-ups from before today (UTC) and nudges each country by −1, 0 or +1 each day, so nobody can use it to test whether an email is already signed up. The lights are placed at random around a point inside the country, from a fixed random sequence per country, so they never suggest where anyone lives and existing lights stay put as new ones arrive.
+
+Until that SQL has been run, the map page says it lights up soon and the small map on the homepage stays hidden. Add `?demo` to either page to see them with made-up numbers.
 
 ## Sign-ups
 

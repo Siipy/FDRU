@@ -18,6 +18,7 @@ window.empDb = (function () {
     ready,
     join: (email, firstName, consentText) => rpc("join_campaign", { p_campaign: cfg.campaign, p_email: email, p_first_name: firstName, p_consent_text: consentText }),
     leave: token => rpc("leave_campaign", { p_token: token }),
-    count: () => rpc("campaign_star_count", { p_campaign: cfg.campaign })
+    count: () => rpc("campaign_star_count", { p_campaign: cfg.campaign }),
+    map: () => rpc("campaign_star_map", { p_campaign: cfg.campaign })
   };
 })();
