@@ -3,6 +3,8 @@ const doc=document.documentElement;
 doc.classList.remove('no-js');doc.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+// drop utm_*/fbclid etc. from the address bar (links from Instagram/Facebook), keep any #anchor
+try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const TAU=Math.PI*2;
@@ -332,7 +334,8 @@ function tallyAdd(){
   tally.classList.remove('bump');void tally.offsetWidth;tally.classList.add('bump');
 }
 $('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
-const url=location.href.split('#')[0],msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
+// always share the canonical address, never the URL this visitor arrived on
+const url=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
 $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);
 $('#shareBtn').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Federalise Europe',text:msg,url}).catch(()=>{});else $('#copyBtn').click()});
 $('#copyBtn').addEventListener('click',e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>b.textContent='Copy link',1800))});
