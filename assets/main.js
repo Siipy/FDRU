@@ -291,7 +291,46 @@ form.addEventListener('submit',async e=>{
   const name=first.split(' ')[0];
   $('#doneTitle').textContent=name?`${name}, your star is up.`:'Your star is up.';
   done.hidden=false;form.reset();form.hidden=true;
+  tallyAdd();
 });
+/* ---------- live star count ---------- */
+// The database returns sign-ups before the current hour, rounded down to 10 (see supabase/star-count.sql).
+const tally=$('#tally'),tN=$('#tallyN'),tBar=$('.tally-bar i'),tNext=$('#tallyNext');
+const EARLY=50, MILES=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000];
+const fmt=n=>n.toLocaleString('en-GB');
+let shown=0, total=null;
+function tallyDraw(n,animate){
+  const from=shown, t0=performance.now(), dur=animate&&!RM?Math.min(2400,900+Math.log10(Math.max(n-from,1))*500):0;
+  (function step(now){const p=dur?clamp((now-t0)/dur):1, e=1-Math.pow(1-p,4);
+    shown=Math.round(lerp(from,n,e));tN.textContent=fmt(shown);if(p<1)requestAnimationFrame(step)})(t0);
+  const next=MILES.find(m=>m>n)||Math.ceil((n+1)/1e6)*1e6, prev=[0,...MILES].filter(m=>m<=n).pop()||0;
+  tBar.style.width=(100*(n-prev)/(next-prev)).toFixed(1)+'%';
+  tNext.textContent=`Next stop: ${fmt(next)} stars.`;
+}
+function tallyShow(){
+  if(total===null)return;
+  tally.hidden=false;
+  if(total<EARLY){
+    tally.classList.add('early');
+    $('.tally-n',tally).innerHTML='The sky is just starting to fill. Be one of the <em>first hundred</em> stars.';
+    tBar.style.width=Math.max(total,4)+'%';tNext.textContent='';
+  }else tallyDraw(total,true);
+  requestAnimationFrame(()=>tally.classList.add('in'));
+}
+if(window.empDb&&window.empDb.ready&&window.empDb.count){
+  window.empDb.count().then(n=>{
+    if(typeof n!=='number'||!(n>=0))return;
+    total=n;
+    const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tio.disconnect();tallyShow()}},{threshold:.4});
+    tio.observe(join);
+  }).catch(()=>{}); // no count, no counter: the form still works
+}
+// called after a successful sign-up: your star joins the count
+function tallyAdd(){
+  if(total===null||total<EARLY||tally.hidden)return;
+  total+=1;tallyDraw(total,true);
+  tally.classList.remove('bump');void tally.offsetWidth;tally.classList.add('bump');
+}
 $('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
 const url=location.href.split('#')[0],msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
 $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);

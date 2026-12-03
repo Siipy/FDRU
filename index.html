@@ -134,6 +134,14 @@
       <p class="kicker">Join the campaign</p>
       <h2 class="huge kin">Add your <em>star.</em></h2>
       <p>Twelve stars was never a headcount. It is a promise of completeness. Put your name to finishing it, and watch your star join the sky.</p>
+      <div class="tally" id="tally" hidden>
+        <div class="tally-row">
+          <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
+          <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small>stars and counting</small></p>
+        </div>
+        <div class="tally-bar" aria-hidden="true"><i></i></div>
+        <p class="tally-next" id="tallyNext"></p>
+      </div>
       <form id="joinForm" novalidate>
         <label><span>First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>

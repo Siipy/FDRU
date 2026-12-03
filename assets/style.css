@@ -146,6 +146,22 @@ form[hidden]{display:none}
 .btn.again{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .btn.again:hover{background:#fff;color:var(--ink);border-color:#fff}
 .done[hidden]{display:none}
+/* live star count */
+.tally{margin:-8px 0 34px;max-width:440px}
+.tally[hidden]{display:none}
+.tally-row{display:flex;align-items:center;gap:16px}
+.tally-star{flex:none;width:44px;height:44px;color:var(--gold);filter:drop-shadow(0 0 14px rgba(255,204,0,.45));transform:scale(0) rotate(-144deg);transition:transform 1.4s var(--ease)}
+.tally.in .tally-star{transform:none}
+.tally.bump .tally-star{animation:tallyBump .9s var(--ease)}
+@keyframes tallyBump{40%{transform:scale(1.35) rotate(72deg)}}
+.tally-n{margin:0;display:grid;line-height:1}
+.tally-n span{font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,64px);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.tally-n small{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-top:8px}
+.tally.early .tally-n{display:block;font-family:var(--display);font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.03em;line-height:1.15}
+.tally-bar{height:3px;margin-top:20px;background:var(--hair);border-radius:3px;overflow:hidden}
+.tally-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:inherit;transition:width 2.2s var(--ease) .2s}
+.tally-next{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
+
 .done h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px}
 .done p{margin:0 0 18px;color:var(--mist)}
 .share{display:flex;flex-wrap:wrap;gap:10px}
@@ -193,6 +209,8 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
   .disclaimer{justify-self:start;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
+  .tally-star,.tally-bar i{transition:none}
+  .tally.bump .tally-star{animation:none}
   html{scroll-behavior:auto}
   .js .kin .wi{transform:none!important;transition:none!important}
   .js .ask-list li{opacity:1;transform:none;transition:none}
