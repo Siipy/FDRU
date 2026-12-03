@@ -333,6 +333,25 @@ function tallyAdd(){
   total+=1;tallyDraw(total,true);
   tally.classList.remove('bump');void tally.offsetWidth;tally.classList.add('bump');
 }
+/* ---------- small star map next to the counter (links to map/) ---------- */
+// The map code loads only when the join section comes near. See starmap.js and supabase/star-map.sql.
+(function(){
+  const box=$('#minimap');if(!box||!window.IntersectionObserver)return;
+  const demo=/[?&]demo\b/.test(location.search);
+  if(!demo&&!(window.empDb&&window.empDb.ready))return;
+  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const io=new IntersectionObserver(es=>{
+    if(!es.some(e=>e.isIntersecting))return;io.disconnect();
+    load('assets/europe-map.js').then(()=>load('assets/starmap.js')).then(()=>window.StarMap.load()).then(d=>{
+      const total=Object.values(d.counts).reduce((a,b)=>a+b,0)+d.unknown;if(!total)return;
+      box.hidden=false;
+      new window.StarMap($('canvas',box),{mode:'mini',counts:d.counts,unknown:d.unknown,
+        region:(w,h)=>({x:-w*.16,y:-h*.06,w:w*1.36,h:h*1.2,fill:1})});
+      requestAnimationFrame(()=>box.classList.add('in'));
+    }).catch(()=>{}); // no map data yet: nothing shows
+  },{rootMargin:'600px 0px'});
+  io.observe(join);
+})();
 $('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
 // always share the canonical address, never the URL this visitor arrived on
 const url=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
