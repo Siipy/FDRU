@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where the stars are · Federalise Europe</title>
+<meta name="description" content="Every light on this map is someone who has added their star for a democratic, federal Europe.">
+<meta name="theme-color" content="#000A24">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://federalise.eu/map/">
+<link rel="canonical" href="https://federalise.eu/map/">
+<meta property="og:title" content="Where Europe's stars are">
+<meta property="og:description" content="Every light is someone who has added their star for a democratic, federal Europe. Add yours.">
+<meta property="og:image" content="https://federalise.eu/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/map.css">
+</head>
+<body class="mapbody">
+<canvas id="map" role="img" aria-label="Map of Europe with a point of light for each member"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#FFCC00" stroke-width="3.2"/>
+      <g fill="#fff">
+        <circle cx="50" cy="14" r="5.4"/><circle cx="68" cy="18.8" r="5.4"/><circle cx="81.2" cy="32" r="5.4"/><circle cx="86" cy="50" r="5.4"/><circle cx="81.2" cy="68" r="5.4"/><circle cx="68" cy="81.2" r="5.4"/><circle cx="50" cy="86" r="5.4"/><circle cx="32" cy="81.2" r="5.4"/><circle cx="18.8" cy="68" r="5.4"/><circle cx="14" cy="50" r="5.4"/><circle cx="18.8" cy="32" r="5.4"/><circle cx="32" cy="18.8" r="5.4"/>
+      </g>
+      <path transform="translate(50 50) scale(13)" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="#FFCC00"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Federalise Europe home"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
+  <a class="top-cta" href="../#join"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
+</header>
+
+<main class="mapui">
+  <section class="map-intro">
+    <p class="kicker">The sky over Europe</p>
+    <h1 class="map-h">Where the <em>stars</em> are.</h1>
+    <p class="map-total" id="mapTotal" aria-live="polite">&nbsp;</p>
+  </section>
+
+  <section class="map-side">
+    <p class="map-note" id="mapNote">Every light is someone who has added their star. The more people in a country, the bigger and brighter its cluster. Lights are scattered at random inside each country, never where anyone lives.</p>
+    <div class="map-top" id="mapTop" hidden>
+      <h2>Brightest skies</h2>
+      <ol id="mapTopList"></ol>
+      <p class="map-extra" id="mapExtra"></p>
+    </div>
+    <div class="map-actions">
+      <a class="btn submit map-join" href="../#join"><span>Add my star</span><svg aria-hidden="true"><use href="#star"/></svg></a>
+      <button class="btn" type="button" id="mapShare">Share the map</button>
+    </div>
+  </section>
+</main>
+
+<div class="map-tip" id="mapTip" hidden><b></b><span></span></div>
+<ul class="sr-only" id="mapList"></ul>
+
+<script src="../assets/config.js" defer></script>
+<script src="../assets/supabase.js" defer></script>
+<script src="../assets/europe-map.js" defer></script>
+<script src="../assets/starmap.js" defer></script>
+<script src="../assets/map.js" defer></script>
+</body>
+</html>
