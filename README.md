@@ -13,7 +13,8 @@ unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
-assets/supabase.js      tiny client for the join_campaign / leave_campaign functions
+assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
+supabase/star-count.sql SQL for the public star counter (run once in Supabase)
 assets/social-card.png  link preview image (1200×630)
 assets/icons/           favicons
 ```
