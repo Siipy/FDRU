@@ -282,6 +282,7 @@ form.addEventListener('submit',async e=>{
   try{await window.empDb.join(email,first,consentText)}
   catch(_){fbtn.disabled=false;say("Something went wrong and you weren't signed up. Please try again in a minute.",1);return}
   fbtn.disabled=false;say('');
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe'},true);
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
