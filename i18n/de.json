@@ -124,5 +124,10 @@
   "js.soon": "Die Karte leuchtet <em>bald.</em>",
   "js.mapShareTitle": "Wo Europas Sterne sind",
   "js.mapShareMsg": "Jedes Licht ist ein Mensch, der ein demokratisches, föderales Europa will. Setz deinen Stern:",
-  "js.linkCopied": "Link kopiert"
+  "js.linkCopied": "Link kopiert",
+  "js.soFar": "Bisher {stars}. Setz deinen dazu.",
+  "js.invited": "Jemand hat dich hierher geschickt. Setz deinen Stern neben seinen.",
+  "js.inviteNote": "Wer über deine Links mitmacht, zählt für dich. Deine Zahl siehst du jederzeit unter {link}",
+  "js.mineTitle": "Sterne über deinen Link: {n}",
+  "js.mineNone": "Über deinen Link ist noch kein Stern dazugekommen. Schick ihn an drei Leute."
 }

@@ -124,5 +124,10 @@
   "js.soon": "A térkép <em>hamarosan</em> kigyúl.",
   "js.mapShareTitle": "Hol vannak Európa csillagai",
   "js.mapShareMsg": "Minden fény egy ember, aki demokratikus, föderális Európát akar. Add hozzá a csillagod:",
-  "js.linkCopied": "Link másolva"
+  "js.linkCopied": "Link másolva",
+  "js.soFar": "Eddig {stars}. Add hozzá a tiédet.",
+  "js.invited": "Egy barátod küldött ide. Tedd a csillagod az övé mellé.",
+  "js.inviteNote": "Mindenki, aki a linkjeiden keresztül csatlakozik, neked számít. A számodat bármikor megnézheted itt: {link}",
+  "js.mineTitle": "A linkeden keresztül hozzáadott csillagok: {n}",
+  "js.mineNone": "A linkeden keresztül még nem jött csillag. Küldd el három embernek."
 }

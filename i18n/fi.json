@@ -124,5 +124,10 @@
   "js.soon": "Kartta syttyy <em>pian.</em>",
   "js.mapShareTitle": "Missä Euroopan tähdet ovat",
   "js.mapShareMsg": "Jokainen valo on ihminen, joka haluaa demokraattisen, liittovaltiollisen Euroopan. Lisää tähtesi:",
-  "js.linkCopied": "Linkki kopioitu"
+  "js.linkCopied": "Linkki kopioitu",
+  "js.soFar": "Tähän mennessä {stars}. Lisää omasi.",
+  "js.invited": "Ystäväsi lähetti sinut tänne. Lisää tähtesi hänen tähtensä viereen.",
+  "js.inviteNote": "Jokainen, joka liittyy linkkiesi kautta, lasketaan sinulle. Näet lukusi milloin vain osoitteessa {link}",
+  "js.mineTitle": "Linkkisi kautta lisätyt tähdet: {n}",
+  "js.mineNone": "Linkkisi kautta ei ole vielä tullut tähtiä. Lähetä se kolmelle ihmiselle."
 }

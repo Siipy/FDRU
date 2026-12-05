@@ -124,5 +124,10 @@
   "js.soon": "Harta ndizet <em>së shpejti.</em>",
   "js.mapShareTitle": "Ku janë yjet e Evropës",
   "js.mapShareMsg": "Çdo dritë është dikush që do një Evropë demokratike dhe federale. Shto yllin tënd:",
-  "js.linkCopied": "Lidhja u kopjua"
+  "js.linkCopied": "Lidhja u kopjua",
+  "js.soFar": "Deri tani {stars}. Shto tëndin.",
+  "js.invited": "Të ka dërguar këtu një mik. Shto yllin tënd pranë tij.",
+  "js.inviteNote": "Kushdo që bashkohet përmes lidhjeve të tua llogaritet për ty. Shiko numrin tënd kur të duash te {link}",
+  "js.mineTitle": "Yje të shtuar përmes lidhjes sate: {n}",
+  "js.mineNone": "Ende asnjë yll përmes lidhjes sate. Dërgoja tre njerëzve."
 }
