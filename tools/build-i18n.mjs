@@ -57,6 +57,14 @@ export const LANGS = [
 const NEEDS_FONTS = new Set(['bg', 'el', 'sr', 'uk']);
 const EXTRA_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..900&family=EB+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@300..800&display=swap" rel="stylesheet">';
 
+// Open Graph wants language_TERRITORY. Link previews use it to pick the right language.
+const OG_LOCALE = {
+  en: 'en_GB', bg: 'bg_BG', cs: 'cs_CZ', da: 'da_DK', de: 'de_DE', et: 'et_EE', el: 'el_GR', es: 'es_ES',
+  fr: 'fr_FR', ga: 'ga_IE', hr: 'hr_HR', is: 'is_IS', it: 'it_IT', lv: 'lv_LV', lt: 'lt_LT', hu: 'hu_HU',
+  mt: 'mt_MT', nl: 'nl_NL', nb: 'nb_NO', pl: 'pl_PL', pt: 'pt_PT', ro: 'ro_RO', sq: 'sq_AL', sk: 'sk_SK',
+  sl: 'sl_SI', sr: 'sr_RS', fi: 'fi_FI', sv: 'sv_SE', uk: 'uk_UA',
+};
+
 const PAGES = [
   { src: 'index.html', path: '/' },
   { src: 'map/index.html', path: '/map/' },
@@ -145,7 +153,8 @@ function head(code, path, dict, all) {
     data.offer = {};
     for (const [c] of LANGS) if (c !== 'en') data.offer[c] = { href: href(c, path), text: all[c]['lang.suggest'], close: all[c]['lang.close'] };
   }
-  const lines = LANGS.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${url(c, path)}">`);
+  const lines = [`<meta property="og:locale" content="${OG_LOCALE[code]}">`];
+  lines.push(...LANGS.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${url(c, path)}">`));
   lines.push(`<link rel="alternate" hreflang="x-default" href="${url('en', path)}">`);
   if (NEEDS_FONTS.has(code)) lines.push(EXTRA_FONTS);
   lines.push(`<script>window.I18N=${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
@@ -202,3 +211,23 @@ for (const p of PAGES) {
   }
 }
 console.log('Built', (LANGS.length - 1) * PAGES.length, 'translated pages.');
+
+// ── sitemap.xml ─────────────────────────────────────────────────────────────
+// Every language version of the translated pages, with hreflang links between them, plus the
+// English-only pages listed in EXTRA. Add new pages to EXTRA so search engines find them.
+const EXTRA = ['/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/'];
+const sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
+for (const p of PAGES) for (const [c] of LANGS) {
+  sm.push('  <url>', `    <loc>${url(c, p.path)}</loc>`);
+  for (const [a] of LANGS) sm.push(`    <xhtml:link rel="alternate" hreflang="${a}" href="${url(a, p.path)}"/>`);
+  sm.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', p.path)}"/>`, '  </url>');
+}
+for (const path of EXTRA) {
+  const f = join(path.slice(1), 'index.html');
+  if (!existsSync(join(ROOT, f))) throw new Error(`sitemap: ${f} is listed in EXTRA but doesn't exist`);
+  sm.push('  <url>', `    <loc>${SITE}${path}</loc>`, '  </url>');
+}
+sm.push('</urlset>', '');
+write('sitemap.xml', sm.join('\n'));
+console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length, 'addresses.');
