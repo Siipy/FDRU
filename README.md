@@ -52,7 +52,7 @@ Then open http://localhost:8000.
 
 ## Invite links
 
-After joining, a member's Share, WhatsApp and Copy link buttons share `federalise.eu/?r=<their code>` (the code is made in their browser). A friend who joins from that link is counted for them, and `federalise.eu/?mine=<code>` shows the member how many have joined through it, with the share buttons again. The hero shows the live star count next to an "Add your star" button.
+After joining, a member's Share, WhatsApp and Copy link buttons share `federalise.eu/?r=<their code>` (the code is made in their browser). A friend who joins from that link is counted for them, and `federalise.eu/?mine=<code>` shows the member how many have joined through it, with the share buttons again. Once there are 50 stars, the hero shows the live count ("1,240 stars so far. Add yours.").
 
 Needs `supabase/referrals.sql` from the Siipy/emp repo, run once in Supabase. Until then sign-ups work exactly as before (the site notices and falls back), and `?mine=` links just show the normal page. In analytics, `Sign-up` events carry `invited: yes/no`, and visits from an invite link log an `Invite visit` event.
 
