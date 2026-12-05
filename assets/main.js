@@ -3,8 +3,11 @@ const doc=document.documentElement;
 doc.classList.remove('no-js');doc.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+// invite links: ?r=<code> is the friend who sent this visitor, ?mine=<code> is a member checking their own link
+let myCode='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
+let invitedBy=CODE_RE.test(qs.get('r')||'')?qs.get('r'):'', mine=CODE_RE.test(qs.get('mine')||'')?qs.get('mine'):'';
 // drop utm_*/fbclid etc. from the address bar (links from Instagram/Facebook), keep any #anchor
-try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
+try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$|r$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const TAU=Math.PI*2;
@@ -285,10 +288,11 @@ form.addEventListener('submit',async e=>{
   if(!window.empDb||!window.empDb.ready){say(t('js.notOpen'),1);return}
   const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
   fbtn.disabled=true;say(t('js.adding'));
-  try{await window.empDb.join(email,first,consentText)}
+  const code=newCode();
+  try{await window.empDb.join(email,first,consentText,code,invitedBy)}
   catch(_){fbtn.disabled=false;say(t('js.failed'),1);return}
   fbtn.disabled=false;say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe'},true);
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no'},true);
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
@@ -300,7 +304,8 @@ form.addEventListener('submit',async e=>{
   const name=first.split(' ')[0],doneT=$('#doneTitle');
   doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
-  done.hidden=false;form.reset();form.hidden=true;
+  done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
+  setInvite(code);
   tallyAdd();
 });
 /* ---------- live star count ---------- */
@@ -331,6 +336,7 @@ if(window.empDb&&window.empDb.ready&&window.empDb.count){
   window.empDb.count().then(n=>{
     if(typeof n!=='number'||!(n>=0))return;
     total=n;
+    if(n>=EARLY){const hc=$('#heroCount');hc.innerHTML=t('js.soFar',{stars:t('js.starsB',{n})});hc.hidden=false}
     const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tio.disconnect();tallyShow()}},{threshold:.4});
     tio.observe(join);
   }).catch(()=>{}); // no count, no counter: the form still works
@@ -361,10 +367,34 @@ function tallyAdd(){
   },{rootMargin:'600px 0px'});
   io.observe(join);
 })();
-$('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
-// always share the canonical address, never the URL this visitor arrived on
-const url=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
-$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);
+$('#againBtn').addEventListener('click',()=>{if(myCode)invitedBy=myCode; // whoever they sign up counts as their invite
+  done.hidden=true;form.hidden=false;nameIn.focus()});
+/* ---------- sharing and invite links ---------- */
+// Share the canonical address (never the URL this visitor arrived on). After joining, it carries
+// the new member's invite code, so friends who join through it are counted for them (supabase/referrals.sql in Siipy/emp).
+const home=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
+let url=home;
+function newCode(){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return[...b].map(x=>a[x%a.length]).join('')}
+function setShare(u){url=u;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
+function setInvite(code){
+  myCode=code;
+  setShare(home+'?r='+code);
+  const note=$('#inviteNote'),own=home+'?mine='+code;
+  note.innerHTML=t('js.inviteNote',{link:'<a href="'+own+'#join">'+own.replace(/^https:\/\//,'')+'</a>'});
+  note.hidden=false;
+}
+setShare(home);
+if(invitedBy){const inv=$('#invited');$('span',inv).textContent=t('js.invited');inv.hidden=false;if(window.track)window.track('Invite visit')}
+// a member opening their own link (?mine=code): show how many joined through it, and the share buttons
+if(mine&&window.empDb&&window.empDb.ready&&window.empDb.invites){
+  window.empDb.invites(mine).then(n=>{
+    if(typeof n!=='number')return;
+    const doneT=$('#doneTitle');doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
+    doneT.textContent=n?t('js.mineTitle',{n}):t('js.mineNone');
+    form.hidden=true;$('#invited').hidden=true;done.hidden=false;setInvite(mine);
+    if(!location.hash)setTimeout(()=>join.scrollIntoView(),400);
+  }).catch(()=>{}); // no invite links in the database yet: the page works as normal
+}
 $('#shareBtn').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Federalise Europe',text:msg,url}).catch(()=>{});else $('#copyBtn').click()});
 $('#copyBtn').addEventListener('click',e=>{const b=e.currentTarget,label=b.dataset.label=b.dataset.label||b.textContent;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent=t('js.copied')},()=>{b.textContent=t('js.copyFailed')}).finally(()=>setTimeout(()=>b.textContent=label,1800))});
 })();

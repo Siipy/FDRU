@@ -124,5 +124,10 @@
   "js.soon": "De kaart licht <em>binnenkort</em> op.",
   "js.mapShareTitle": "Waar Europa's sterren zijn",
   "js.mapShareMsg": "Elk lichtje is iemand die een democratisch, federaal Europa wil. Voeg je ster toe:",
-  "js.linkCopied": "Link gekopieerd"
+  "js.linkCopied": "Link gekopieerd",
+  "js.soFar": "Tot nu toe {stars}. Voeg de jouwe toe.",
+  "js.invited": "Een vriend stuurde je hierheen. Zet jouw ster naast de zijne.",
+  "js.inviteNote": "Iedereen die via jouw links meedoet, telt voor jou. Bekijk je aantal altijd op {link}",
+  "js.mineTitle": "Sterren via jouw link: {n}",
+  "js.mineNone": "Nog geen sterren via jouw link. Stuur hem naar drie mensen."
 }

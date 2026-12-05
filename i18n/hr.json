@@ -124,5 +124,10 @@
   "js.soon": "Karta se pali <em>uskoro.</em>",
   "js.mapShareTitle": "Gdje su zvijezde Europe",
   "js.mapShareMsg": "Svako svjetlo netko je tko želi demokratsku, federalnu Europu. Dodaj svoju zvijezdu:",
-  "js.linkCopied": "Poveznica kopirana"
+  "js.linkCopied": "Poveznica kopirana",
+  "js.soFar": "Zasad {stars}. Dodaj svoju.",
+  "js.invited": "Ovamo te poslao prijatelj. Dodaj svoju zvijezdu pokraj njegove.",
+  "js.inviteNote": "Svatko tko se pridruži preko tvojih poveznica računa se tebi. Svoj broj vidi bilo kad na {link}",
+  "js.mineTitle": "Zvijezde dodane preko tvoje poveznice: {n}",
+  "js.mineNone": "Preko tvoje poveznice još nema zvijezda. Pošalji je trojici ljudi."
 }

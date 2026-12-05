@@ -81,6 +81,20 @@ main,footer{position:relative;z-index:2}
 .cue{flex:none;display:flex;align-items:center;gap:14px;text-decoration:none;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
 .cue i{display:block;width:2px;height:54px;background:linear-gradient(var(--gold) 50%,transparent 0) 0 0/2px 200%;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{from{background-position:0 100%}to{background-position:0 -100%}}
+.hero-act{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-right:auto}
+.hero-cta{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);background:var(--gold);border-radius:999px;padding:18px 24px;display:inline-flex;align-items:center;gap:14px;transition:background .3s,transform .4s var(--ease)}
+.hero-cta svg{width:20px;height:20px;transition:transform .8s var(--ease)}
+.hero-cta:hover{background:#fff}
+.hero-cta:hover svg{transform:rotate(216deg) scale(1.15)}
+.hero-cta:active{transform:scale(.98)}
+.hero-count{margin:0;font-size:15px;color:var(--mist)}
+.hero-count b{color:#fff;font-weight:600}
+.hero-count[hidden]{display:none}
+.invited{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 16px;border:1.5px solid var(--gold);border-radius:14px;color:#fff;font-size:16px;line-height:1.35}
+.invited svg{flex:none;width:18px;height:18px;color:var(--gold)}
+.invited[hidden],.invite-note[hidden]{display:none}
+.done .invite-note{margin:18px 0 0;font-size:15px;line-height:1.45;color:var(--mist)}
+.done .invite-note a{color:var(--gold);word-break:break-all}
 
 /* VETO (pinned) */
 .veto{position:relative;height:440vh}

@@ -124,5 +124,10 @@
   "js.soon": "Lasfaidh an léarscáil <em>go luath.</em>",
   "js.mapShareTitle": "Cá bhfuil réaltaí na hEorpa",
   "js.mapShareMsg": "Is duine é gach solas atá ag iarraidh Eoraip dhaonlathach chónaidhme. Cuir do réalta leis:",
-  "js.linkCopied": "Nasc cóipeáilte"
+  "js.linkCopied": "Nasc cóipeáilte",
+  "js.soFar": "{stars} go dtí seo. Cuir do cheann féin leis.",
+  "js.invited": "Chuir cara anseo thú. Cuir do réalta in aice lena réalta siúd.",
+  "js.inviteNote": "Áirítear duitse gach duine a thagann isteach trí do naisc. Feic d'uimhir am ar bith ag {link}",
+  "js.mineTitle": "Réaltaí a tháinig trí do nasc: {n}",
+  "js.mineNone": "Níl aon réalta tagtha trí do nasc fós. Seol chuig triúr é."
 }

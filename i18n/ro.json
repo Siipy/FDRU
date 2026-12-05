@@ -124,5 +124,10 @@
   "js.soon": "Harta se aprinde <em>curând.</em>",
   "js.mapShareTitle": "Unde sunt stelele Europei",
   "js.mapShareMsg": "Fiecare lumină este cineva care vrea o Europă democratică și federală. Adaugă-ți steaua:",
-  "js.linkCopied": "Link copiat"
+  "js.linkCopied": "Link copiat",
+  "js.soFar": "Până acum {stars}. Adaug-o pe a ta.",
+  "js.invited": "Un prieten te-a trimis aici. Adaugă-ți steaua lângă a lui.",
+  "js.inviteNote": "Oricine se alătură prin linkurile tale contează pentru tine. Vezi oricând numărul la {link}",
+  "js.mineTitle": "Stele adăugate prin linkul tău: {n}",
+  "js.mineNone": "Încă nicio stea prin linkul tău. Trimite-l la trei oameni."
 }

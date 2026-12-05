@@ -124,5 +124,10 @@
   "js.soon": "Zemljevid se prižge <em>kmalu.</em>",
   "js.mapShareTitle": "Kje so zvezde Evrope",
   "js.mapShareMsg": "Vsaka lučka je nekdo, ki si želi demokratično, federalno Evropo. Dodaj svojo zvezdo:",
-  "js.linkCopied": "Povezava kopirana"
+  "js.linkCopied": "Povezava kopirana",
+  "js.soFar": "Zaenkrat {stars}. Dodaj svojo.",
+  "js.invited": "Sem te je poslal prijatelj. Dodaj svojo zvezdo poleg njegove.",
+  "js.inviteNote": "Vsak, ki se pridruži prek tvojih povezav, šteje tebi. Svoje število lahko kadar koli vidiš na {link}",
+  "js.mineTitle": "Zvezde, dodane prek tvoje povezave: {n}",
+  "js.mineNone": "Prek tvoje povezave še ni nobene zvezde. Pošlji jo trem ljudem."
 }
