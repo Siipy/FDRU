@@ -1,0 +1,5 @@
+# federalise.eu: every page is open to search engines and AI answer engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://federalise.eu/sitemap.xml

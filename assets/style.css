@@ -286,3 +286,31 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .unsub-msg{font-size:18px;color:#fff}
 .unsub-msg.err{color:#FFB3A8}
 .page footer{background:rgba(0,23,77,.55)}
+
+/* question pages: /questions/ */
+.doc .crumbs{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin:0 0 22px}
+.doc .crumbs a{color:var(--mist);text-decoration:none}
+.doc .crumbs a:hover{color:#fff}
+.doc .short{margin:0 0 40px;padding:22px 24px;border-left:3px solid var(--gold);background:rgba(0,23,77,.45);border-radius:0 10px 10px 0}
+.doc .short p{margin:0;color:#fff;font-size:1.08em}
+.doc .short p+p{margin-top:12px}
+.doc .short b.lbl{display:block;font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.doc h3{font-family:var(--display);font-weight:600;font-size:clamp(17px,1.6vw,20px);letter-spacing:-.02em;line-height:1.2;margin:34px 0 10px;color:#fff}
+.doc blockquote{margin:18px 0;padding:0 0 0 20px;border-left:2px solid var(--hair);font-family:var(--serif);font-style:italic;font-size:1.2em;color:#fff}
+.doc sup a{text-decoration:none;font-size:.75em;padding:0 1px}
+.doc .sources{margin-top:56px;padding-top:24px;border-top:1px solid var(--hair);font-size:15px}
+.doc .sources h2{margin-top:0}
+.doc .sources ol{padding-left:1.4em}
+.doc .sources li{color:rgba(255,255,255,.74);overflow-wrap:anywhere}
+.doc .next{margin:56px 0 0;padding:28px 26px;border:1px solid var(--hair);border-radius:14px}
+.doc .next h2{margin:0 0 10px}
+.doc .next .btn-gold{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:14px 22px;border-radius:999px;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:700;font-size:14px;text-decoration:none}
+.doc .next .btn-gold:hover{background:#fff}
+.doc .next .btn-gold svg{width:16px;height:16px}
+.doc .more{list-style:none;padding:0;margin:14px 0 0}
+.doc .more li{margin:0;border-top:1px solid var(--hair)}
+.doc .more li:last-child{border-bottom:1px solid var(--hair)}
+.doc .more a{display:block;padding:18px 0;color:#fff;text-decoration:none}
+.doc .more a b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.025em;line-height:1.15}
+.doc .more a span{display:block;margin-top:6px;color:var(--mist);font-size:.92em}
+.doc .more a:hover b{color:var(--gold)}

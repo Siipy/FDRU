@@ -10,6 +10,10 @@ Plain static site for GitHub Pages: no build step at deploy time, no dependencie
 index.html              the homepage
 privacy.html            privacy policy
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
+questions/              plain-English answer pages with sources (English only): the veto, federation vs
+                        confederation, a European army. Plain HTML: edit them directly.
+robots.txt              lets every crawler in and points to the sitemap
+sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
@@ -78,6 +82,10 @@ Until that SQL has been run, the map page says it lights up soon and the small m
 Sign-ups go to the shared Supabase project used by all of the campaigns, under the campaign `federalise-europe`. The database schema lives in the Siipy/emp repo (`supabase/schema.sql`). This site's key can only call `join_campaign()` and `leave_campaign()`; it can't read the member list. Never put the secret or service_role key in this repo.
 
 The consent box starts unticked, and the exact consent wording is saved with each sign-up. Unsubscribe links in emails should point to `https://federalise.eu/unsubscribe.html?t=<unsubscribe token>`.
+
+## Search
+
+Each page has a description, Open Graph tags (with `og:locale` per language) and a canonical address. The homepage carries Organization and WebSite structured data, and each question page an Article and breadcrumbs. When you add a page, add its address to `EXTRA` in `tools/build-i18n.mjs` and rebuild so it's in the sitemap.
 
 ## Still to do
 
