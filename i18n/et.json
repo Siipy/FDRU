@@ -124,5 +124,10 @@
   "js.soon": "Kaart süttib <em>varsti.</em>",
   "js.mapShareTitle": "Kus on Euroopa tähed",
   "js.mapShareMsg": "Iga tuli on inimene, kes soovib demokraatlikku ja föderaalset Euroopat. Lisa oma täht:",
-  "js.linkCopied": "Link kopeeritud"
+  "js.linkCopied": "Link kopeeritud",
+  "js.soFar": "Seni {stars}. Lisa enda oma.",
+  "js.invited": "Sõber saatis su siia. Lisa oma täht tema oma kõrvale.",
+  "js.inviteNote": "Kõik, kes liituvad sinu linkide kaudu, loetakse sinu omaks. Vaata oma arvu igal ajal: {link}",
+  "js.mineTitle": "Sinu lingi kaudu lisatud tähed: {n}",
+  "js.mineNone": "Sinu lingi kaudu pole veel ühtegi tähte. Saada see kolmele inimesele."
 }

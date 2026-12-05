@@ -124,5 +124,10 @@
   "js.soon": "O mapa acende-se <em>em breve.</em>",
   "js.mapShareTitle": "Onde estão as estrelas da Europa",
   "js.mapShareMsg": "Cada luz é alguém que quer uma Europa democrática e federal. Junta a tua estrela:",
-  "js.linkCopied": "Link copiado"
+  "js.linkCopied": "Link copiado",
+  "js.soFar": "{stars} até agora. Junta a tua.",
+  "js.invited": "Um amigo enviou-te para aqui. Junta a tua estrela ao lado da dele.",
+  "js.inviteNote": "Quem se juntar pelos teus links conta como teu. Vê o teu número quando quiseres em {link}",
+  "js.mineTitle": "Estrelas juntadas pelo teu link: {n}",
+  "js.mineNone": "Ainda nenhuma estrela pelo teu link. Envia-o a três pessoas."
 }

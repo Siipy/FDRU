@@ -124,5 +124,10 @@
   "js.soon": "Mapa rozbłyśnie <em>wkrótce.</em>",
   "js.mapShareTitle": "Gdzie są gwiazdy Europy",
   "js.mapShareMsg": "Każde światło to ktoś, kto chce demokratycznej, federalnej Europy. Dodaj swoją gwiazdę:",
-  "js.linkCopied": "Link skopiowany"
+  "js.linkCopied": "Link skopiowany",
+  "js.soFar": "Na razie {stars}. Dodaj swoją.",
+  "js.invited": "Przysłał cię tu znajomy. Dodaj swoją gwiazdę obok jego.",
+  "js.inviteNote": "Każdy, kto dołączy przez twoje linki, liczy się dla ciebie. Swój wynik zobaczysz w każdej chwili pod adresem {link}",
+  "js.mineTitle": "Gwiazdy dodane przez twój link: {n}",
+  "js.mineNone": "Przez twój link nie dołączyła jeszcze żadna gwiazda. Wyślij go trzem osobom."
 }

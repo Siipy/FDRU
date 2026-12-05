@@ -124,5 +124,10 @@
   "js.soon": "Kortið kviknar <em>bráðum.</em>",
   "js.mapShareTitle": "Hvar stjörnur Evrópu eru",
   "js.mapShareMsg": "Hvert ljós er manneskja sem vill lýðræðislegt sambandsríki Evrópu. Bættu við stjörnu:",
-  "js.linkCopied": "Tengill afritaður"
+  "js.linkCopied": "Tengill afritaður",
+  "js.soFar": "{stars} hingað til. Bættu þinni við.",
+  "js.invited": "Vinur sendi þig hingað. Bættu stjörnunni þinni við hlið hans.",
+  "js.inviteNote": "Allir sem skrá sig í gegnum hlekkina þína teljast þínir. Sjáðu fjöldann hvenær sem er á {link}",
+  "js.mineTitle": "Stjörnur í gegnum hlekkinn þinn: {n}",
+  "js.mineNone": "Engar stjörnur enn í gegnum hlekkinn þinn. Sendu hann á þrjá."
 }

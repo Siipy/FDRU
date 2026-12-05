@@ -124,5 +124,10 @@
   "js.soon": "Žemėlapis nušvis <em>netrukus.</em>",
   "js.mapShareTitle": "Kur yra Europos žvaigždės",
   "js.mapShareMsg": "Kiekviena šviesa yra žmogus, norintis demokratinės, federacinės Europos. Pridėk savo žvaigždę:",
-  "js.linkCopied": "Nuoroda nukopijuota"
+  "js.linkCopied": "Nuoroda nukopijuota",
+  "js.soFar": "Kol kas {stars}. Pridėk savąją.",
+  "js.invited": "Tave čia atsiuntė draugas. Pridėk savo žvaigždę šalia jo.",
+  "js.inviteNote": "Visi, prisijungę per tavo nuorodas, skaičiuojami tau. Savo skaičių bet kada matysi čia: {link}",
+  "js.mineTitle": "Per tavo nuorodą pridėtos žvaigždės: {n}",
+  "js.mineNone": "Per tavo nuorodą dar nėra žvaigždžių. Nusiųsk ją trims žmonėms."
 }

@@ -124,5 +124,10 @@
   "js.soon": "Kartan tänds <em>snart.</em>",
   "js.mapShareTitle": "Var Europas stjärnor finns",
   "js.mapShareMsg": "Varje ljus är någon som vill ha ett demokratiskt, federalt Europa. Lägg till din stjärna:",
-  "js.linkCopied": "Länken kopierad"
+  "js.linkCopied": "Länken kopierad",
+  "js.soFar": "{stars} hittills. Lägg till din.",
+  "js.invited": "En vän skickade dig hit. Lägg din stjärna bredvid deras.",
+  "js.inviteNote": "Alla som går med via dina länkar räknas som dina. Se ditt antal när som helst på {link}",
+  "js.mineTitle": "Stjärnor via din länk: {n}",
+  "js.mineNone": "Inga stjärnor via din länk än. Skicka den till tre personer."
 }
