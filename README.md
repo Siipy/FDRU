@@ -4,7 +4,7 @@ Campaign site for a democratic, federal Europe: end the national veto, a Europea
 
 An independent citizens' campaign. Not affiliated with or endorsed by the European Union or any of its institutions.
 
-Plain static site for GitHub Pages: no build step, no dependencies.
+Plain static site for GitHub Pages: no build step at deploy time, no dependencies. The site is in 29 languages (see Languages below).
 
 ```
 index.html              the homepage
@@ -24,6 +24,11 @@ assets/europe-map.js    country borders (Natural Earth 1:50m, public domain), pr
 tools/build-map.mjs     rebuilds europe-map.js (needs node with mapshaper and d3-geo; see the file)
 assets/social-card.png  link preview image (1200×630)
 assets/icons/           favicons
+assets/i18n.js          looks up words for the page's language, runs the language menu, offers a visitor their own language
+i18n/<code>.json        translations, one file per language (i18n/en.json holds the English words used by the scripts)
+i18n/_english.json      every English string on the site, written by the build script, for translators
+tools/build-i18n.mjs    builds the translated pages from the English ones (node tools/build-i18n.mjs)
+<code>/                 generated translated pages, e.g. de/index.html and de/map/index.html. Don't edit these by hand.
 ```
 
 ## Run locally
@@ -40,6 +45,21 @@ Then open http://localhost:8000.
 - **The mark:** white stars threaded on a gold ring with a gold star at the centre. The hero shows it in 3D. It is deliberately not the flag (the flag has gold stars and no ring or centre star), so the site doesn't read as official EU material.
 - **Type:** Unbounded (display), Instrument Serif italic (accents), Bricolage Grotesque (body), from Google Fonts.
 - **Motion:** respects `prefers-reduced-motion` (shows each section's end state).
+
+## Languages
+
+The homepage and the star map are in English plus 28 other languages: all 24 official EU languages, and Norwegian (Bokmål), Icelandic, Ukrainian, Serbian (Cyrillic) and Albanian. Each language has its own address (`federalise.eu/de/`, `federalise.eu/fr/map/` …) with `hreflang` links between them, so search engines and link previews pick up the right one.
+
+- **The menu:** the globe button in the header lists every language in its own name. It's a plain `<details>`, so it works without JavaScript.
+- **No redirect, nothing stored:** a visitor to the English page whose browser prefers another language we have gets a small "Read this page in …" pill. It never redirects and remembers nothing, so the privacy policy's "nothing is stored on your device" still holds.
+- **Sign-ups:** the consent box is translated, and the exact text the visitor saw (in their language) is what's saved with the sign-up.
+- **Analytics:** each language is its own page path (`/de/`, `/pl/map/`), and clicks in the menu are tracked as the event `Language`.
+- **Fonts:** the Greek, Bulgarian, Ukrainian and Serbian pages also load Commissioner, Manrope and EB Garamond for the letters the main fonts lack.
+- **Still in English:** the privacy policy and the unsubscribe page. Translated pages link to the policy marked "(in English)".
+
+**To change any text:** edit the English page (`index.html` or `map/index.html`) or `i18n/<code>.json`, then run `node tools/build-i18n.mjs` and commit the regenerated folders. New text needs a `data-i="key"` (or `data-ia="attribute:key"`) attribute in the English page and a translation in each `i18n/*.json`; `node tools/build-i18n.mjs --check` lists missing keys, and untranslated text falls back to English. To add a language, add it to `LANGS` in the build script and create its JSON file.
+
+The translations were written to read naturally rather than word for word. A native speaker's read-through is still worth having before promoting a language, especially Irish, Maltese and Icelandic.
 
 ## Facts used
 

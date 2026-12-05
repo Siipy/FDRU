@@ -231,7 +231,7 @@ StarMap.demo = function () {
   return { counts: w, unknown: 23, demo: true };
 };
 StarMap.countryName = (function () {
-  let dn = null; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  let dn = null; try { dn = new Intl.DisplayNames([(window.I18N && window.I18N.locale) || 'en', 'en'], { type: 'region' }); } catch (e) {}
   return code => { try { return (dn && dn.of(code)) || code; } catch (e) { return code; } };
 })();
 

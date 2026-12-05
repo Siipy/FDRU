@@ -8,6 +8,7 @@ try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const TAU=Math.PI*2;
+const t=window.t||(k=>k); // words for this page's language (assets/i18n.js)
 
 /* ---------- kinetic word split ---------- */
 function split(el){let i=0;const walk=n=>{[...n.childNodes].forEach(ch=>{
@@ -18,6 +19,12 @@ function split(el){let i=0;const walk=n=>{[...n.childNodes].forEach(ch=>{
     ch.replaceWith(f)}
   else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(el)}
 $$('.kin').forEach(split);
+// Some languages have words longer than a phone is wide (Finnish, German, Hungarian…). Words can't wrap
+// inside the animation spans, so shrink just that heading until its longest word fits.
+function fitWords(){$$('.kin').forEach(el=>{el.style.fontSize='';const room=el.clientWidth;if(!room)return;
+  const widest=Math.max(0,...$$('.w',el).map(w=>w.getBoundingClientRect().width));
+  if(widest>room){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.floor(fs*room/widest*.97)+'px'}})}
+fitWords();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -8% 0px'});
 $$('.kin').forEach(el=>{if(!el.closest('.step'))io.observe(el)});
@@ -25,8 +32,7 @@ $$('.ask-list li').forEach(el=>io.observe(el));
 
 /* ---------- ticker ---------- */
 const starSvg='<svg viewBox="-1 -1 2 2"><use href="#star" fill="#FFCC00" style="color:#FFCC00"/></svg>';
-const T1=['27 <span class="o">member states</span>','450 million <span class="o">people</span>','24 <span class="o">languages</span>'];
-const T2=['720 <span class="o">elected MEPs</span>','12 <span class="o">stars</span>','1 <em>veto</em> <span class="o">stops all</span>'];
+const T1=t('js.tick1'),T2=t('js.tick2');
 $$('.ticker .row').forEach((r,k)=>{const items=(k?T2:T1);let h='';for(let n=0;n<4;n++)items.forEach(t=>h+=`<span>${t}${starSvg}</span>`);r.innerHTML=h});
 
 /* ---------- veto steps ---------- */
@@ -253,9 +259,9 @@ function render(now){
 let lastFrame=0;
 function loop(now){render(now);requestAnimationFrame(loop)}
 resize(true);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>resize(true));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitWords();resize(true)});
 addEventListener('load',()=>resize(true));
-addEventListener('resize',()=>resize(false));
+addEventListener('resize',()=>{fitWords();resize(false)});
 if('ResizeObserver'in window)new ResizeObserver(()=>measure()).observe(document.body);
 if(RM){render(performance.now());addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});setInterval(()=>render(performance.now()),1000)}
 else requestAnimationFrame(loop);
@@ -274,13 +280,13 @@ form.addEventListener('submit',async e=>{
   const badEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err',badEmail);
   consentBox.closest('label').classList.toggle('err',!consentBox.checked);
-  if(badEmail){say('Please enter a valid email address.',1);emailIn.focus();return}
-  if(!consentBox.checked){say('Please tick the box so we can email you.',1);consentBox.focus();return}
-  if(!window.empDb||!window.empDb.ready){say('Sign-ups open very soon. Nothing has been saved.',1);return}
+  if(badEmail){say(t('js.errEmail'),1);emailIn.focus();return}
+  if(!consentBox.checked){say(t('js.errConsent'),1);consentBox.focus();return}
+  if(!window.empDb||!window.empDb.ready){say(t('js.notOpen'),1);return}
   const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
-  fbtn.disabled=true;say('Adding your star…');
+  fbtn.disabled=true;say(t('js.adding'));
   try{await window.empDb.join(email,first,consentText)}
-  catch(_){fbtn.disabled=false;say("Something went wrong and you weren't signed up. Please try again in a minute.",1);return}
+  catch(_){fbtn.disabled=false;say(t('js.failed'),1);return}
   fbtn.disabled=false;say('');
   if(window.track)window.track('Sign-up',{campaign:'federalise-europe'},true);
   const b=fbtn.getBoundingClientRect();
@@ -291,8 +297,9 @@ form.addEventListener('submit',async e=>{
   d.sort((a,b)=>a[0]-b[0]);
   if(phone){scrollTo({top:M.joinT,behavior:RM?'auto':'smooth'});userStars.push({x,y,sx:W*.5,sy:H*1.05,born:performance.now()+500,links:[d[0][1],d[1][1]]})}
   else userStars.push({x,y,sx:b.right-30,sy:b.top+b.height/2,born:performance.now(),links:[d[0][1],d[1][1]]});
-  const name=first.split(' ')[0];
-  $('#doneTitle').textContent=name?`${name}, your star is up.`:'Your star is up.';
+  const name=first.split(' ')[0],doneT=$('#doneTitle');
+  doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
+  doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
   done.hidden=false;form.reset();form.hidden=true;
   tallyAdd();
 });
@@ -300,7 +307,7 @@ form.addEventListener('submit',async e=>{
 // The database returns sign-ups before the current hour, rounded down to 10 (see supabase/star-count.sql).
 const tally=$('#tally'),tN=$('#tallyN'),tBar=$('.tally-bar i'),tNext=$('#tallyNext');
 const EARLY=50, MILES=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,500000,1000000];
-const fmt=n=>n.toLocaleString('en-GB');
+const fmt=window.fmtNum||(n=>n.toLocaleString('en-GB'));
 let shown=0, total=null;
 function tallyDraw(n,animate){
   const from=shown, t0=performance.now(), dur=animate&&!RM?Math.min(2400,900+Math.log10(Math.max(n-from,1))*500):0;
@@ -308,14 +315,14 @@ function tallyDraw(n,animate){
     shown=Math.round(lerp(from,n,e));tN.textContent=fmt(shown);if(p<1)requestAnimationFrame(step)})(t0);
   const next=MILES.find(m=>m>n)||Math.ceil((n+1)/1e6)*1e6, prev=[0,...MILES].filter(m=>m<=n).pop()||0;
   tBar.style.width=(100*(n-prev)/(next-prev)).toFixed(1)+'%';
-  tNext.textContent=`Next stop: ${fmt(next)} stars.`;
+  tNext.textContent=t('js.next',{n:next});
 }
 function tallyShow(){
   if(total===null)return;
   tally.hidden=false;
   if(total<EARLY){
     tally.classList.add('early');
-    $('.tally-n',tally).innerHTML='The sky is just starting to fill. Be one of the <em>first hundred</em> stars.';
+    $('.tally-n',tally).innerHTML=t('js.early');
     tBar.style.width=Math.max(total,4)+'%';tNext.textContent='';
   }else tallyDraw(total,true);
   requestAnimationFrame(()=>tally.classList.add('in'));
@@ -343,9 +350,9 @@ function tallyAdd(){
   const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
   const io=new IntersectionObserver(es=>{
     if(!es.some(e=>e.isIntersecting))return;io.disconnect();
-    load('assets/europe-map.js').then(()=>load('assets/starmap.js')).then(()=>window.StarMap.load()).then(d=>{
+    load('/assets/europe-map.js').then(()=>load('/assets/starmap.js')).then(()=>window.StarMap.load()).then(d=>{
       const total=Object.values(d.counts).reduce((a,b)=>a+b,0)+d.unknown;
-      if(!total)$('.minimap-cap',box).firstChild.textContent='Be the first star on the map ';
+      if(!total)$('.minimap-cap span',box).textContent=t('js.mapFirst');
       box.hidden=false;
       new window.StarMap($('canvas',box),{mode:'mini',counts:d.counts,unknown:d.unknown,
         region:(w,h)=>({x:-w*.16,y:-h*.06,w:w*1.36,h:h*1.2,fill:1})});
@@ -356,8 +363,8 @@ function tallyAdd(){
 })();
 $('#againBtn').addEventListener('click',()=>{done.hidden=true;form.hidden=false;nameIn.focus()});
 // always share the canonical address, never the URL this visitor arrived on
-const url=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg='Twelve stars. Twenty-seven vetoes. I just added my star for a federal Europe:';
+const url=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
 $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url);
 $('#shareBtn').addEventListener('click',()=>{if(navigator.share)navigator.share({title:'Federalise Europe',text:msg,url}).catch(()=>{});else $('#copyBtn').click()});
-$('#copyBtn').addEventListener('click',e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>b.textContent='Copy link',1800))});
+$('#copyBtn').addEventListener('click',e=>{const b=e.currentTarget,label=b.dataset.label=b.dataset.label||b.textContent;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent=t('js.copied')},()=>{b.textContent=t('js.copyFailed')}).finally(()=>setTimeout(()=>b.textContent=label,1800))});
 })();
