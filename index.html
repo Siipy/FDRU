@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/map.css">
+  <script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -41,7 +42,7 @@
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Federalise Europe, back to top"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
-  <a class="top-cta" href="#join"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
+  <a class="top-cta" href="#join" data-track="Add your star click" data-track-place="header"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
 </header>
 
 <main>
@@ -144,12 +145,12 @@
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
         </div>
-        <a class="minimap" id="minimap" href="map/" hidden aria-label="See where the stars are: a map of Europe with a light for every member">
+        <a class="minimap" id="minimap" href="map/" data-track="Star map opened" hidden aria-label="See where the stars are: a map of Europe with a light for every member">
           <canvas aria-hidden="true"></canvas>
           <span class="minimap-cap">See where the stars are <i aria-hidden="true">→</i></span>
         </a>
       </div>
-      <form id="joinForm" novalidate>
+      <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -162,10 +163,10 @@
         <h3 id="doneTitle">Your star is up.</h3>
         <p>A sky fills one star at a time. Ask someone to add theirs.</p>
         <div class="share">
-          <button class="btn" type="button" id="shareBtn">Share</button>
-          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
-          <button class="btn" type="button" id="copyBtn">Copy link</button>
-          <button class="btn again" type="button" id="againBtn">Sign up someone else</button>
+          <button class="btn" type="button" id="shareBtn" data-track="Share" data-track-method="share sheet">Share</button>
+          <a class="btn" id="waBtn" href="#" data-track="Share" data-track-method="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Copy link</button>
+          <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Sign up someone else</button>
         </div>
       </div>
     </div>
