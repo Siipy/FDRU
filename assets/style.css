@@ -9,9 +9,9 @@
   --hair:rgba(255,255,255,.22);
   --ink:#001A57;
   --pad:clamp(20px,5.2vw,84px);
-  --display:"Unbounded",system-ui,sans-serif;
-  --body:"Bricolage Grotesque",system-ui,sans-serif;
-  --serif:"Instrument Serif",Georgia,serif;
+  --display:"Unbounded","Commissioner",system-ui,sans-serif;
+  --body:"Bricolage Grotesque","Manrope",system-ui,sans-serif;
+  --serif:"Instrument Serif","EB Garamond",Georgia,serif;
   --ease:cubic-bezier(.2,.8,.1,1);
 }
 *{box-sizing:border-box}
@@ -36,6 +36,30 @@ main,footer{position:relative;z-index:2}
 .top-cta svg{width:14px;height:14px;transition:transform .6s var(--ease)}
 .top-cta:hover{background:#fff}
 .top-cta:hover svg{transform:rotate(144deg)}
+
+/* language menu (markup written by tools/build-i18n.mjs) */
+.top-r{display:flex;align-items:center;gap:10px}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;height:41px;padding:0 13px 0 11px;border-radius:999px;border:1px solid var(--hair);background:rgba(0,23,77,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.06em;color:#fff;transition:background .3s,border-color .3s}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+.lang summary:hover,.lang[open] summary{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+.lang summary:focus-visible,.lang-menu a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(500px,calc(100vw - 2 * var(--pad)));max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;padding:18px 14px 14px;border-radius:22px;background:rgba(0,16,56,.97);border:1px solid var(--hair);box-shadow:0 30px 80px rgba(0,8,30,.55);animation:langIn .35s var(--ease)}
+@keyframes langIn{from{opacity:0;transform:translateY(-6px)}}
+.lang-menu p{margin:0 8px 10px;font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.lang-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.lang-menu a{display:flex;align-items:baseline;gap:9px;padding:8px;border-radius:10px;text-decoration:none;font-size:15px;line-height:1.2;color:#fff;transition:background .2s}
+.lang-menu a b{flex:none;width:2.1em;font-family:var(--display);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--mist)}
+.lang-menu a:hover{background:rgba(255,255,255,.1)}
+.lang-menu a[aria-current]{background:var(--gold);color:var(--ink)}
+.lang-menu a[aria-current] b{color:var(--ink)}
+.lang-hint{position:fixed;z-index:19;top:84px;right:var(--pad);display:flex;align-items:center;gap:2px;max-width:calc(100vw - 2 * var(--pad));padding:4px 4px 4px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 14px 40px rgba(0,8,30,.35);font-family:var(--display);font-weight:600;font-size:13px;opacity:0;transform:translateY(-8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.lang-hint.in{opacity:1;transform:none}
+.lang-hint a{text-decoration:none;padding:8px 4px}
+.lang-hint a:hover{text-decoration:underline}
+.lang-hint button{flex:none;width:34px;height:34px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font-size:20px;font-weight:400;justify-content:center}
+.lang-hint button:hover{background:rgba(0,26,87,.08)}
 
 .kicker{font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:28px;height:2px;background:currentColor}
@@ -181,6 +205,14 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 /* PHONE */
 @media (max-width:760px){
   .brand{font-size:10.5px;gap:10px}
+  .top-r{gap:8px;flex:none}
+  .top-r .top-cta{white-space:nowrap}
+  .top.tight .brand span{display:none}
+  .lang summary{height:37px;padding:0 10px 0 9px;font-size:11px}
+  .lang summary svg{width:15px;height:15px}
+  .lang-menu{position:fixed;left:var(--pad);right:var(--pad);top:66px;width:auto;max-height:calc(100svh - 90px)}
+  .lang-menu ul{grid-template-columns:repeat(2,1fr)}
+  .lang-hint{top:70px;left:var(--pad);right:auto;font-size:12px}
   .brand svg{width:32px;height:32px}
   .top{padding-top:14px}
   .top-cta{font-size:12px;padding:10px 13px 10px 12px}
