@@ -124,5 +124,10 @@
   "js.soon": "Il-mappa tixgħel <em>dalwaqt.</em>",
   "js.mapShareTitle": "Fejn huma l-istilel tal-Ewropa",
   "js.mapShareMsg": "Kull dawl huwa persuna li trid Ewropa demokratika u federali. Żid l-istilla tiegħek:",
-  "js.linkCopied": "Il-link ġiet ikkupjata"
+  "js.linkCopied": "Il-link ġiet ikkupjata",
+  "js.soFar": "{stars} s'issa. Żid tiegħek.",
+  "js.invited": "Bagħtek hawn xi ħabib. Żid l-istilla tiegħek ħdejn tiegħu.",
+  "js.inviteNote": "Kull min jingħaqad permezz tal-links tiegħek jingħadd għalik. Ara n-numru tiegħek meta trid fuq {link}",
+  "js.mineTitle": "Stilel miżjuda permezz tal-link tiegħek: {n}",
+  "js.mineNone": "Għad m'hemm l-ebda stilla permezz tal-link tiegħek. Ibagħtu lil tliet persuni."
 }

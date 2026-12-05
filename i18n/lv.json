@@ -124,5 +124,10 @@
   "js.soon": "Karte iedegsies <em>drīz.</em>",
   "js.mapShareTitle": "Kur ir Eiropas zvaigznes",
   "js.mapShareMsg": "Katra gaismiņa ir cilvēks, kas vēlas demokrātisku, federālu Eiropu. Pievieno savu zvaigzni:",
-  "js.linkCopied": "Saite nokopēta"
+  "js.linkCopied": "Saite nokopēta",
+  "js.soFar": "Līdz šim {stars}. Pievieno savu.",
+  "js.invited": "Tevi šeit atsūtīja draugs. Pievieno savu zvaigzni blakus viņējai.",
+  "js.inviteNote": "Ikviens, kas pievienojas ar tavām saitēm, tiek pieskaitīts tev. Savu skaitu vari redzēt jebkurā laikā: {link}",
+  "js.mineTitle": "Ar tavu saiti pievienotās zvaigznes: {n}",
+  "js.mineNone": "Ar tavu saiti vēl nav nevienas zvaigznes. Nosūti to trim cilvēkiem."
 }

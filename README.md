@@ -50,6 +50,12 @@ Then open http://localhost:8000.
 - **Type:** Unbounded (display), Instrument Serif italic (accents), Bricolage Grotesque (body), from Google Fonts.
 - **Motion:** respects `prefers-reduced-motion` (shows each section's end state).
 
+## Invite links
+
+After joining, a member's Share, WhatsApp and Copy link buttons share `federalise.eu/?r=<their code>` (the code is made in their browser). A friend who joins from that link is counted for them, and `federalise.eu/?mine=<code>` shows the member how many have joined through it, with the share buttons again. The hero shows the live star count next to an "Add your star" button.
+
+Needs `supabase/referrals.sql` from the Siipy/emp repo, run once in Supabase. Until then sign-ups work exactly as before (the site notices and falls back), and `?mine=` links just show the normal page. In analytics, `Sign-up` events carry `invited: yes/no`, and visits from an invite link log an `Invite visit` event.
+
 ## Languages
 
 The homepage and the star map are in English plus 28 other languages: all 24 official EU languages, and Norwegian (Bokmål), Icelandic, Ukrainian, Serbian (Cyrillic) and Albanian. Each language has its own address (`federalise.eu/de/`, `federalise.eu/fr/map/` …) with `hreflang` links between them, so search engines and link previews pick up the right one.

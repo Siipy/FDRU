@@ -124,5 +124,10 @@
   "js.soon": "Mapa se rozsvítí <em>brzy.</em>",
   "js.mapShareTitle": "Kde jsou hvězdy Evropy",
   "js.mapShareMsg": "Každé světlo je člověk, který chce demokratickou, federální Evropu. Přidej svou hvězdu:",
-  "js.linkCopied": "Odkaz zkopírován"
+  "js.linkCopied": "Odkaz zkopírován",
+  "js.soFar": "Zatím {stars}. Přidej svou.",
+  "js.invited": "Poslal tě sem přítel. Přidej svou hvězdu vedle jeho.",
+  "js.inviteNote": "Každý, kdo se přidá přes tvé odkazy, se počítá tobě. Svůj počet uvidíš kdykoli na {link}",
+  "js.mineTitle": "Hvězdy přidané přes tvůj odkaz: {n}",
+  "js.mineNone": "Přes tvůj odkaz zatím nepřibyla žádná hvězda. Pošli ho třem lidem."
 }

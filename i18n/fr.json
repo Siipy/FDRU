@@ -124,5 +124,10 @@
   "js.soon": "La carte s'allume <em>bientôt.</em>",
   "js.mapShareTitle": "Où sont les étoiles de l'Europe",
   "js.mapShareMsg": "Chaque lumière est une personne qui veut une Europe démocratique et fédérale. Ajoutez votre étoile :",
-  "js.linkCopied": "Lien copié"
+  "js.linkCopied": "Lien copié",
+  "js.soFar": "{stars} pour l'instant. Ajoutez la vôtre.",
+  "js.invited": "Quelqu'un vous a envoyé ici. Ajoutez votre étoile à côté de la sienne.",
+  "js.inviteNote": "Chaque personne qui rejoint par vos liens compte pour vous. Voyez votre total à tout moment sur {link}",
+  "js.mineTitle": "Étoiles ajoutées grâce à votre lien : {n}",
+  "js.mineNone": "Pas encore d'étoile grâce à votre lien. Envoyez-le à trois personnes."
 }
