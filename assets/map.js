@@ -2,9 +2,9 @@
 (function () {
 'use strict';
 const $ = s => document.querySelector(s);
-const fmt = n => n.toLocaleString('en-GB');
+const t = window.t || (k => k), fmt = window.fmtNum || (n => n.toLocaleString('en-GB'));
 const cv = $('#map'), tip = $('#mapTip'), name = StarMap.countryName;
-const stars = n => fmt(n) + (n === 1 ? ' star' : ' stars');
+const stars = n => t('js.stars', { n });
 
 // leave room for the words: a left column on wide screens, top and bottom bands on phones
 function region(w, h) {
@@ -26,26 +26,26 @@ function show(data) {
   const sm = new StarMap(cv, { mode: 'full', counts, unknown: data.unknown, region });
 
   if (!total) {
-    $('#mapTotal').innerHTML = 'The sky is waiting for its <em>first star.</em>';
+    $('#mapTotal').innerHTML = t('js.waiting');
     return sm;
   }
-  $('#mapTotal').innerHTML = `<b>${fmt(total)}</b> ${total === 1 ? 'star' : 'stars'} from <b>${fmt(places)}</b> ${places === 1 ? 'country' : 'countries'}` + (data.demo ? ' <small>(example numbers)</small>' : '');
+  $('#mapTotal').innerHTML = t('js.totalLine', { stars: t('js.starsB', { n: total }), countries: t('js.countriesB', { n: places }) }) + (data.demo ? ` <small>${t('js.example')}</small>` : '');
   $('#mapTopList').innerHTML = ranked.slice(0, 5).map(([c, n]) =>
     `<li data-c="${c}"><span>${name(c)}</span><b>${fmt(n)}</b><i style="--w:${(100 * n / ranked[0][1]).toFixed(1)}%"></i></li>`).join('');
   const extra = [];
-  if (beyond) extra.push(`${stars(beyond)} from beyond Europe`);
-  if (data.unknown) extra.push(`${stars(data.unknown)} still finding their country, drifting in the open sky`);
+  if (beyond) extra.push(t('js.beyond', { stars: stars(beyond) }));
+  if (data.unknown) extra.push(t('js.unknown', { stars: stars(data.unknown) }));
   $('#mapExtra').textContent = extra.join(' · ');
   $('#mapTop').hidden = false;
   $('#mapList').innerHTML = ranked.map(([c, n]) => `<li>${name(c)}: ${stars(n)}</li>`).join('');
-  cv.setAttribute('aria-label', `Map of Europe: ${stars(total)} from ${places} countries. The full list follows.`);
+  cv.setAttribute('aria-label', t('js.mapAria', { stars: stars(total), countries: t('js.countries', { n: places }) }));
 
   // hover a country (or a name in the list) to light it up
   function point(code, x, y) {
     sm.setHover(code);
     if (!code) { tip.hidden = true; return; }
     tip.querySelector('b').textContent = name(code);
-    tip.querySelector('span').textContent = counts[code] ? stars(counts[code]) : 'No stars yet. Be the first.';
+    tip.querySelector('span').textContent = counts[code] ? stars(counts[code]) : t('js.noStars');
     tip.hidden = false;
     const r = tip.getBoundingClientRect();
     tip.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + 'px';
@@ -64,16 +64,16 @@ function show(data) {
 
 StarMap.load().then(show).catch(() => {
   new StarMap(cv, { mode: 'full', counts: {}, unknown: 0, region });
-  $('#mapTotal').innerHTML = 'The map lights up <em>soon.</em>';
+  $('#mapTotal').innerHTML = t('js.soon');
 });
 
 const url = ($('link[rel="canonical"]') || {}).href || 'https://federalise.eu/map/';
-const msg = 'Every light is someone who wants a democratic, federal Europe. Add your star:';
+const msg = t('js.mapShareMsg'), shareLabel = $('#mapShare').textContent;
 $('#mapShare').addEventListener('click', e => {
   const b = e.currentTarget;
-  if (navigator.share) { navigator.share({ title: "Where Europe's stars are", text: msg, url }).catch(() => {}); return; }
+  if (navigator.share) { navigator.share({ title: t('js.mapShareTitle'), text: msg, url }).catch(() => {}); return; }
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-    .then(() => { b.textContent = 'Link copied'; }, () => { b.textContent = url; })
-    .finally(() => setTimeout(() => { b.textContent = 'Share the map'; }, 2200));
+    .then(() => { b.textContent = t('js.linkCopied'); }, () => { b.textContent = url; })
+    .finally(() => setTimeout(() => { b.textContent = shareLabel; }, 2200));
 });
 })();
