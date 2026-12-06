@@ -16,6 +16,8 @@ contributor/          "Contribute" page for volunteer helpers (English only): si
 assets/contributor.js   sign-in, editor and submit logic; events "Contributor link requested", "Contributor signed in", "Contribution sent" and others
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
+articles/               longer sourced explainers (English only), same look as questions/. Plain HTML: edit directly,
+                        and add new ones to EXTRA in tools/build-i18n.mjs so they reach the sitemap.
 robots.txt              lets every crawler in and points to the sitemap
 sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
