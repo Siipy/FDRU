@@ -37,8 +37,10 @@
 </header>
 <main class="doc">
   <p class="crumbs"><a href="/">Federalise Europe</a> / <a href="/help/">Join the team</a> / Contribute</p>
+  <div id="cIntro">
   <h1>Contribute.</h1>
   <p>For approved volunteers. <a href="/help/">Join the team</a> first and we'll email you once you're approved. Then pick a translation job or an article topic, or suggest your own, and send us a draft. A person reads every draft before anything is published, and nothing goes live automatically.</p>
+  </div>
 
   <!-- 1. signed out -->
   <section id="cSignin" hidden>
@@ -73,53 +75,111 @@
     </div>
   </section>
 
-  <!-- 3. signed in helper -->
+  <!-- 3. signed in helper: the dashboard -->
   <section id="cApp" hidden>
-    <p class="who"><span id="cWho"></span> · <button class="linkbtn" type="button" data-signout>Sign out</button></p>
-
-    <h2>Open jobs</h2>
-    <div id="cTasks" class="tasks"></div>
-
-    <h2 id="send">Send a draft</h2>
-    <form id="cForm" class="contrib-form" novalidate>
-      <fieldset class="kind">
-        <legend>What are you sending?</legend>
-        <label class="check"><input type="radio" name="kind" value="translation"><span class="opt">A translation</span></label>
-        <label class="check"><input type="radio" name="kind" value="article" checked><span class="opt">An article</span></label>
-      </fieldset>
-      <p class="task-picked" id="cPicked" hidden></p>
-      <label id="cLangRow" hidden><span>Language you translated into</span><select id="c-lang" name="language"></select></label>
-      <label class="req"><span>Title</span><input id="c-title" name="title" maxlength="150" placeholder="A short, clear title" required></label>
-      <div class="field">
-        <span class="lbl" id="c-body-label">Text</span>
-        <div class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="c-body">
-          <button type="button" data-cmd="h2" title="Heading" aria-label="Heading"><b>H</b></button>
-          <button type="button" data-cmd="h3" title="Subheading" aria-label="Subheading"><b>h</b></button>
-          <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
-          <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
-          <button type="button" data-cmd="link" title="Add link" aria-label="Add link">Link</button>
-          <button type="button" data-cmd="ul" title="Bulleted list" aria-label="Bulleted list">• List</button>
-          <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list">1. List</button>
-          <button type="button" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting">Clear</button>
-        </div>
-        <div class="linkbar" id="cLinkBar" hidden><input id="c-linkurl" type="url" placeholder="https://…" aria-label="Link address" maxlength="500"><button type="button" id="c-linkok">Add link</button><button type="button" id="c-linkcancel">Cancel</button></div>
-        <div id="c-body" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="c-body-label" spellcheck="true"></div>
-        <p class="count" id="cCount" aria-live="off"></p>
+    <!-- 3a. home -->
+    <div id="vHome">
+      <p class="who"><span id="cWho"></span> · <button class="linkbtn" type="button" data-signout>Sign out</button></p>
+      <h1 class="dash-h">Welcome back, <em id="cName"></em>.</h1>
+      <p class="lead" id="cLead">Everything you've written for Federalise Europe is here: its status, our notes, and a thread where we can talk about it.</p>
+      <div class="stats" id="cStats" aria-label="Your numbers">
+        <div><b id="sSent">0</b><span>Sent</span></div>
+        <div><b id="sApproved">0</b><span>Approved</span></div>
+        <div><b id="sPublished">0</b><span>Published</span></div>
       </div>
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-      <label class="check"><input type="checkbox" name="consent"><span class="consent-text">I wrote or translated this myself. Federalise Europe can store it, edit it and publish it on its website, and I can ask for it to be removed at any time.</span></label>
-      <button class="submit" type="submit"><span>Send for review</span><svg aria-hidden="true"><use href="#star"/></svg></button>
-      <p class="form-msg" aria-live="polite"></p>
-      <p class="fine">Drafts go to a review queue and are never published automatically. <a href="/privacy.html#contributors">Privacy policy</a>.</p>
-    </form>
-    <div class="help-done" id="cDone" hidden aria-live="polite">
-      <h2>Thank you.</h2>
-      <p>Your draft is in the review queue. We'll read it and get back to you by email if we have questions.</p>
-      <p><button class="linkbtn" type="button" id="cAgain">Send another</button></p>
+      <p class="notice" id="cNotice" hidden></p>
+
+      <h2>My contributions</h2>
+      <div class="chips" id="cChips" role="group" aria-label="Show">
+        <button type="button" class="chip on" data-f="all">All</button>
+        <button type="button" class="chip" data-f="draft">Drafts</button>
+        <button type="button" class="chip" data-f="pending">Waiting for review</button>
+        <button type="button" class="chip" data-f="changes_requested">Changes requested</button>
+        <button type="button" class="chip" data-f="approved">Approved</button>
+        <button type="button" class="chip" data-f="published">Published</button>
+      </div>
+      <div id="cMine" class="mine"></div>
+
+      <h2 id="new">Start something new</h2>
+      <div class="startgrid">
+        <button type="button" class="start" data-new="article"><span class="tag">Article</span><b>Write an article</b><span>On a topic of your own, or one from the open jobs below.</span></button>
+        <button type="button" class="start" data-new="translation"><span class="tag">Translation</span><b>Translate something</b><span>Help people read us in their own language.</span></button>
+      </div>
+
+      <h2>Open jobs</h2>
+      <div id="cTasks" class="tasks"></div>
+
+      <h2>Settings</h2>
+      <label class="check"><input type="checkbox" id="cNotify"><span class="consent-text">Email me when there's news about my contributions (a reply, or a change of status). The email never contains your text or our messages, only a link back here.</span></label>
+      <p class="form-msg" id="cNotifyMsg" aria-live="polite"></p>
     </div>
 
-    <h2>Your drafts</h2>
-    <div id="cMine" class="mine"></div>
+    <!-- 3b. one contribution -->
+    <div id="vDetail" hidden>
+      <p class="who"><button class="linkbtn" type="button" data-back>← All my contributions</button></p>
+      <div class="dhead">
+        <p class="tag" id="dTag"></p>
+        <h2 id="dTitle"></h2>
+        <p><span class="status" id="dStatus"></span> <span class="muted" id="dDates"></span></p>
+      </div>
+      <div class="fb fbx" id="dFeedback" hidden><b class="lbl">Feedback from Dylan</b><p id="dFeedbackText"></p></div>
+      <p class="live" id="dLive" hidden>It's live: <a id="dLiveLink" target="_blank" rel="noopener">see it on the site ↗</a></p>
+      <div class="read" id="dBody"></div>
+      <div class="dactions" id="dActions"></div>
+      <h3 id="dThreadHead">Conversation</h3>
+      <div class="thread" id="dThread" aria-live="polite"></div>
+      <form id="cReplyForm" class="replyform" novalidate>
+        <label><span class="lbl">Write to Dylan</span><textarea id="c-reply" maxlength="2000" rows="3" placeholder="Ask a question, or tell me what you changed…"></textarea></label>
+        <div class="replyrow"><button class="pick" type="submit">Send</button><span class="count" id="cReplyCount"></span></div>
+        <p class="form-msg" id="cReplyMsg" aria-live="polite"></p>
+      </form>
+      <p class="muted" id="dNoThread" hidden>Once you send this draft for review, you'll be able to talk to us here.</p>
+    </div>
+
+    <!-- 3c. write or edit -->
+    <div id="vEdit" hidden>
+      <p class="who"><button class="linkbtn" type="button" data-back>← Back to my contributions</button></p>
+      <h2 id="eHead" class="ehead">Write something</h2>
+      <form id="cForm" class="contrib-form" novalidate>
+        <fieldset class="kind" id="cKindSet">
+          <legend>What are you sending?</legend>
+          <label class="check"><input type="radio" name="kind" value="translation"><span class="opt">A translation</span></label>
+          <label class="check"><input type="radio" name="kind" value="article" checked><span class="opt">An article</span></label>
+        </fieldset>
+        <p class="task-picked" id="cPicked" hidden></p>
+        <label id="cLangRow" hidden><span>Language you translated into</span><select id="c-lang" name="language"></select></label>
+        <label class="req"><span>Title</span><input id="c-title" name="title" maxlength="150" placeholder="A short, clear title" required></label>
+        <div class="field">
+          <span class="lbl" id="c-body-label">Text</span>
+          <div class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="c-body">
+            <button type="button" data-cmd="h2" title="Heading" aria-label="Heading"><b>H</b></button>
+            <button type="button" data-cmd="h3" title="Subheading" aria-label="Subheading"><b>h</b></button>
+            <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+            <button type="button" data-cmd="link" title="Add link" aria-label="Add link">Link</button>
+            <button type="button" data-cmd="ul" title="Bulleted list" aria-label="Bulleted list">• List</button>
+            <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list">1. List</button>
+            <button type="button" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting">Clear</button>
+          </div>
+          <div class="linkbar" id="cLinkBar" hidden><input id="c-linkurl" type="url" placeholder="https://…" aria-label="Link address" maxlength="500"><button type="button" id="c-linkok">Add link</button><button type="button" id="c-linkcancel">Cancel</button></div>
+          <div id="c-body" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="c-body-label" spellcheck="true"></div>
+          <p class="count" id="cCount" aria-live="off"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consent"><span class="consent-text">I wrote or translated this myself. Federalise Europe can store it, edit it and publish it on its website, and I can ask for it to be removed at any time.</span></label>
+        <div class="btnrow">
+          <button class="submit" type="submit" id="cSubmit"><span>Send for review</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+          <button class="ghost" type="button" id="cSave">Save draft</button>
+        </div>
+        <p class="form-msg" aria-live="polite"></p>
+        <p class="fine">A saved draft is only for you: we don't see it until you send it. Sent drafts go to a review queue and are never published automatically. <a href="/privacy.html#contributors">Privacy policy</a>.</p>
+      </form>
+      <div class="help-done" id="cDone" hidden aria-live="polite">
+        <h2 id="cDoneHead">Thank you.</h2>
+        <p id="cDoneText">Your draft is in the review queue. We'll read it and answer here, on your dashboard.</p>
+        <p><button class="linkbtn" type="button" data-back>Back to my contributions</button></p>
+      </div>
+    </div>
   </section>
 </main>
 <footer>

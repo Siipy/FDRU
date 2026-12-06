@@ -1,11 +1,15 @@
-/* Contributor page (/contributor/). Volunteer helpers sign in with an emailed link (Supabase Auth),
-   see open jobs, and send a translation or article draft to the REVIEW QUEUE. Nothing is published
-   from here. Database side: supabase/contributions.sql in the Siipy/emp repo.
+/* Contributor dashboard (/contributor/). Approved volunteer helpers sign in with an emailed link (Supabase Auth),
+   see their contributions with status, our feedback and a conversation thread, save drafts, edit and resubmit
+   when changes are requested, pick open jobs and send translation or article drafts to the REVIEW QUEUE.
+   Nothing is published from here. Database side: supabase/contributions.sql in the Siipy/emp repo.
    Stores one thing on the device: the sign-in session (localStorage "feContributor"), removed on sign-out.
    Events: "Contributor link requested", "Contributor signed in", "Contributor not a helper", "Contributor awaiting approval",
    "Contributor approval link opened" (arrived from the approval email, utm_medium=approval),
    "Contribution form submitted", "Contribution sent" (conversion), "Contribution blocked" / "Contribution failed"
-   with a reason, "Contribution job picked". English only, like the help page. */
+   with a reason, "Contribution job picked",
+   "Contribution new started" (kind, from), "Contribution draft saved", "Contribution draft deleted",
+   "Contribution opened" (status), "Contribution resubmitted", "Contribution reply sent",
+   "Contributor notifications changed" (on). Never any names, titles or message text. English only, like the help page. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const cfg = window.EMP_CONFIG || {};
@@ -16,10 +20,10 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const LANGS = { en: "English", bg: "Bulgarian", hr: "Croatian", cs: "Czech", da: "Danish", nl: "Dutch", et: "Estonian", fi: "Finnish", fr: "French", de: "German", el: "Greek", hu: "Hungarian", is: "Icelandic", ga: "Irish", it: "Italian", lv: "Latvian", lt: "Lithuanian", mt: "Maltese", nb: "Norwegian", pl: "Polish", pt: "Portuguese", ro: "Romanian", sk: "Slovak", sl: "Slovenian", sr: "Serbian", sq: "Albanian", es: "Spanish", sv: "Swedish", uk: "Ukrainian" };
   const KIND = { translation: "Translation", article: "Article" };
-  const STATUS = { pending: "Waiting for review", approved: "Approved", changes_requested: "Changes requested", rejected: "Not used" };
+  const STATUS = { draft: "Draft", pending: "Waiting for review", changes_requested: "Changes requested", approved: "Approved", published: "Published", rejected: "Not used" };
 
   const views = { signin: $("#cSignin"), notHelper: $("#cNotHelper"), awaiting: $("#cAwaiting"), app: $("#cApp") };
-  const show = k => { for (const n in views) views[n].hidden = n !== k; };
+  const show = k => { for (const n in views) views[n].hidden = n !== k; $("#cIntro").hidden = k === "app"; $(".doc").classList.toggle("wide", k === "app"); };
 
   // ── Session (Supabase Auth over REST, no library) ───────────────────────────
   const store = {
@@ -189,106 +193,251 @@
     updateCount();
   });
 
-  // ── Form ────────────────────────────────────────────────────────────────────
-  const form = $("#cForm"), msg = $(".form-msg", form), btn = $(".submit", form), done = $("#cDone");
+  // ── Helpers ─────────────────────────────────────────────────────────────────
+  const fmtDay = d => d ? new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const fmtTime = d => new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const sameDay = (a, b) => fmtDay(a) === fmtDay(b);
+  const errText = m => /too many waiting/.test(m) ? "You already have five drafts waiting for review. Please wait until we've looked at some."
+    : /too many drafts/.test(m) ? "You have twenty saved drafts. Please send or delete some first."
+    : /too many today/.test(m) ? "That's a lot for one day. Please try again tomorrow."
+    : /wait for reply/.test(m) ? "Please wait for an answer before sending more messages."
+    : /locked/.test(m) ? "This one can't be edited any more. Reload the page to see where it stands."
+    : /not allowed/.test(m) ? "That text has something we can't accept. Please remove any code and try again."
+    : /not a helper/.test(m) ? "This email address isn't on our approved list (any more), so we can't take this. Please join the team again with this address, or email us."
+    : /too short/.test(m) ? `Please write a little more (at least ${LIMITS.min} characters).`
+    : /bad title/.test(m) ? "Please check the title (1 to 150 characters)."
+    : /consent required/.test(m) ? "Please tick the box so we can store and review your draft."
+    : "Something went wrong" + (m && m.length < 80 ? " (" + m + ")" : "") + ". Please try again.";
+  const mailBadge = x => x.unread ? `<span class="newdot">New</span>` : "";
+
+  // ── Views and routes: #c/<id> one contribution · #new or #edit/<id> editor · nothing = home ──
+  const V = { home: $("#vHome"), detail: $("#vDetail"), edit: $("#vEdit") };
+  const showV = k => { for (const n in V) V[n].hidden = n !== k; };
+  let mine = [], tasks = [], filter = "all", current = null, editId = null, taskId = null, dirty = false, me = null;
+  addEventListener("beforeunload", e => { if (dirty && !V.edit.hidden) { e.preventDefault(); e.returnValue = ""; } });
+  function go(hash) {
+    if (dirty && !V.edit.hidden && !confirm("You have changes that aren't saved. Leave without saving?")) return;
+    dirty = false; const before = location.hash; location.hash = hash;
+    if (location.hash === before) route();   // same address: no hashchange will fire
+  }
+  addEventListener("hashchange", () => { if (me) route(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-back]")) { e.preventDefault(); go("#"); } });
+  async function route() {
+    const h = location.hash.slice(1);
+    window.scrollTo(0, 0);
+    try {
+      if (h.startsWith("c/")) return await openDetail(h.slice(2));
+      if (h.startsWith("edit/")) return await openEdit(h.slice(5));
+      if (h === "new") return openNew({ kind: "article" }, "start");
+    } catch (err) { if (err.message === "signed-out") { store.del(); session = null; me = null; show("signin"); return; } }
+    showV("home"); await loadLists();
+  }
+
+  // ── Home: stats, my contributions, jobs ─────────────────────────────────────
+  const FILTERS = { all: () => true, draft: x => x.status === "draft", pending: x => x.status === "pending", changes_requested: x => x.status === "changes_requested", approved: x => x.status === "approved", published: x => x.status === "published" };
+  function renderMine() {
+    document.querySelectorAll("#cChips .chip").forEach(b => b.classList.toggle("on", b.dataset.f === filter));
+    const list = mine.filter(FILTERS[filter]);
+    $("#cMine").innerHTML = list.length ? list.map(x => {
+      const dates = x.status === "draft" ? `Saved ${fmtDay(x.updated_at)}`
+        : `Sent ${fmtDay(x.submitted_at || x.created_at)}` + (sameDay(x.updated_at, x.submitted_at || x.created_at) ? "" : ` · Updated ${fmtDay(x.updated_at)}`);
+      return `<a class="mine-row ${x.unread ? "unread" : ""}" href="#c/${esc(x.id)}" data-open="${esc(x.id)}">
+        <div><h3>${esc(x.title)}${mailBadge(x)}</h3>
+        <p class="tag">${esc(KIND[x.kind] || x.kind)}${x.language ? " into " + esc(LANGS[x.language] || x.language) : ""}</p>
+        <p class="meta">${esc(dates)}${x.messages ? ` · ${x.messages} message${x.messages === 1 ? "" : "s"}` : ""}</p>
+        ${x.status === "changes_requested" && x.feedback ? `<p class="fb">${esc(x.feedback.length > 140 ? x.feedback.slice(0, 140) + "…" : x.feedback)}</p>` : ""}</div>
+        <span class="status s-${esc(x.status)}">${esc(STATUS[x.status] || x.status)}</span></a>`;
+    }).join("") : `<p class="muted">${mine.length ? "Nothing in this group." : "Nothing here yet. Start something new below. You can save it as a draft and come back to it."}</p>`;
+  }
+  async function loadLists() {
+    const [t, m] = await Promise.all([rpc("contributor_tasks", { p_campaign: CAMPAIGN }), rpc("my_contributions", { p_campaign: CAMPAIGN })]);
+    tasks = t || []; mine = m || [];
+    const sent = mine.filter(x => x.status !== "draft");
+    $("#sSent").textContent = sent.length;
+    $("#sApproved").textContent = mine.filter(x => x.status === "approved" || x.status === "published").length;
+    $("#sPublished").textContent = mine.filter(x => x.status === "published").length;
+    const news = mine.filter(x => x.unread).length;
+    $("#cNotice").hidden = !news;
+    $("#cNotice").textContent = news ? `You have news on ${news} contribution${news === 1 ? "" : "s"}. Look for the yellow “New” tag.` : "";
+    renderMine();
+    $("#cTasks").innerHTML = tasks.length ? tasks.map((x, i) => `<article class="task">
+        <div><p class="tag">${esc(KIND[x.kind] || x.kind)}${x.language ? " into " + esc(LANGS[x.language] || x.language) : ""}</p>
+        <h3>${esc(x.title)}</h3>${x.brief ? `<p>${esc(x.brief)}</p>` : ""}
+        ${x.source_url ? `<p><a href="${esc(safeHref(x.source_url))}" target="_blank" rel="noopener">Source text ↗</a></p>` : ""}</div>
+        <button type="button" class="pick" data-task="${i}">I'll do this</button></article>`).join("")
+      : `<p class="muted">There are no open jobs right now. You're welcome to start an article or translation of your own above.</p>`;
+  }
+  $("#cChips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderMine(); } });
+  $("#cTasks").addEventListener("click", e => { const b = e.target.closest("[data-task]"); if (b) { const t = tasks[+b.dataset.task]; track("Contribution job picked", { kind: t.kind }); openNew(t, "job"); } });
+  document.querySelector(".startgrid").addEventListener("click", e => { const b = e.target.closest("[data-new]"); if (b) openNew({ kind: b.dataset.new }, "start"); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && me && !V.home.hidden) loadLists().catch(() => {}); });
+  $("#cNotify").addEventListener("change", async e => {
+    const on = e.target.checked, m = $("#cNotifyMsg");
+    try { await rpc("set_my_notifications", { p_campaign: CAMPAIGN, p_on: on }); m.classList.remove("err"); m.textContent = on ? "We'll email you when there's news." : "No more emails. You'll still see everything here."; track("Contributor notifications changed", { on }); }
+    catch (_) { e.target.checked = !on; m.classList.add("err"); m.textContent = "That didn't save. Please try again."; }
+  });
+
+  // ── One contribution ────────────────────────────────────────────────────────
+  async function openDetail(id) {
+    const c = current = await rpc("get_my_contribution", { p_campaign: CAMPAIGN, p_id: id });
+    track("Contribution opened", { status: c.status });
+    showV("detail");
+    $("#dTag").textContent = `${KIND[c.kind] || c.kind}${c.language ? " into " + (LANGS[c.language] || c.language) : ""}`;
+    $("#dTitle").textContent = c.title;
+    $("#dStatus").className = "status s-" + c.status; $("#dStatus").textContent = STATUS[c.status] || c.status;
+    $("#dDates").textContent = c.status === "draft" ? `Saved ${fmtDay(c.updated_at)}` : `Sent ${fmtDay(c.submitted_at || c.created_at)}` + (c.status_changed_at ? ` · Status changed ${fmtDay(c.status_changed_at)}` : "");
+    $("#dFeedback").hidden = !c.feedback; $("#dFeedbackText").textContent = c.feedback || "";
+    const live = safeHref(c.published_url || "");
+    $("#dLive").hidden = !(c.status === "published" && live);
+    if (live) $("#dLiveLink").href = live;
+    $("#dBody").innerHTML = clean(c.body_html);
+    const act = $("#dActions");
+    act.innerHTML = c.status === "changes_requested" ? `<button class="pick" type="button" data-edit>Edit and send again</button>`
+      : c.status === "draft" ? `<button class="pick" type="button" data-edit>Edit draft</button> <button class="ghost" type="button" data-del>Delete draft</button>`
+      : c.status === "pending" ? `<p class="muted">We're reading it. You can't edit it while it's waiting, but you can write to us below.</p>` : "";
+    const talk = c.status !== "draft";
+    $("#cReplyForm").hidden = !talk; $("#dNoThread").hidden = talk; $("#dThreadHead").hidden = !talk; $("#dThread").hidden = !talk;
+    renderThread(c.messages || []);
+    $("#c-reply").value = ""; $("#cReplyCount").textContent = ""; $("#cReplyMsg").textContent = "";
+  }
+  function renderThread(msgs) {
+    $("#dThread").innerHTML = msgs.length ? msgs.map(m => `<div class="msg ${m.sender === "admin" ? "them" : "me"}"><small>${m.sender === "admin" ? "Dylan" : "You"} · ${esc(fmtTime(m.created_at))}</small>${esc(m.body)}</div>`).join("")
+      : `<p class="muted">No messages yet. Ask a question or say hello.</p>`;
+  }
+  $("#c-reply").addEventListener("input", e => { const n = e.target.value.length; $("#cReplyCount").textContent = n > 1700 ? `${n} / 2000` : ""; });
+  $("#cReplyForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const body = $("#c-reply").value.trim(), m = $("#cReplyMsg"), btn = $(".pick", e.target);
+    if (!body) { m.classList.add("err"); m.textContent = "Write a message first."; return; }
+    btn.disabled = true; m.classList.remove("err"); m.textContent = "Sending…";
+    try {
+      const row = await rpc("contribution_reply", { p_campaign: CAMPAIGN, p_id: current.id, p_body: body });
+      current.messages = [...(current.messages || []), row]; renderThread(current.messages);
+      $("#c-reply").value = ""; m.textContent = "Sent. We'll answer here."; track("Contribution reply sent");
+    } catch (err) {
+      if (err.message === "signed-out") { show("signin"); return; }
+      m.classList.add("err"); m.textContent = errText(err.message || "");
+    } finally { btn.disabled = false; }
+  });
+  $("#dActions").addEventListener("click", async e => {
+    if (e.target.closest("[data-edit]")) go("#edit/" + current.id);
+    if (e.target.closest("[data-del]")) {
+      if (!confirm("Delete this draft? This can't be undone.")) return;
+      try { await rpc("delete_my_draft", { p_campaign: CAMPAIGN, p_id: current.id }); track("Contribution draft deleted"); go("#"); }
+      catch (_) { $("#dActions").insertAdjacentHTML("beforeend", `<p class="form-msg err">That didn't work. Please try again.</p>`); }
+    }
+  });
+
+  // ── Write or edit ───────────────────────────────────────────────────────────
+  const form = $("#cForm"), msg = $(".form-msg", form), btn = $("#cSubmit"), saveBtn = $("#cSave"), done = $("#cDone");
   const say = (t, err) => { msg.textContent = t; msg.classList.toggle("err", !!err); };
   $("#c-lang").innerHTML = `<option value="">Choose a language</option>` + Object.entries(LANGS).map(([c, n]) => `<option value="${c}">${n}</option>`).join("");
-  let taskId = null;
   const kindVal = () => form.elements.kind.value;
   function syncKind() { $("#cLangRow").hidden = kindVal() !== "translation"; }
-  form.addEventListener("change", e => { if (e.target.name === "kind") { clearTask(); syncKind(); } });
+  form.addEventListener("change", e => { if (e.target.name === "kind") { clearTask(); syncKind(); } dirty = true; });
+  form.addEventListener("input", () => { dirty = true; });
+  ed.addEventListener("input", () => { dirty = true; });
   function clearTask() { taskId = null; $("#cPicked").hidden = true; }
-  function pickTask(t) {
-    taskId = t.id;
-    form.elements.kind.value = t.kind; syncKind();
-    if (t.language) $("#c-lang").value = t.language;
-    if (!form.elements.title.value) form.elements.title.value = t.title;
-    $("#cPicked").hidden = false;
-    $("#cPicked").innerHTML = `Working on: <strong>${esc(t.title)}</strong> · <button type="button" class="linkbtn" id="cUnpick">Not this one</button>`;
-    track("Contribution job picked", { kind: t.kind });
-    $("#send").scrollIntoView({ behavior: "smooth", block: "start" });
+  function resetForm() {
+    form.reset(); ed.innerHTML = ""; clearTask(); syncKind(); updateCount(); say("");
+    btn.disabled = saveBtn.disabled = false; done.hidden = true; form.hidden = false; dirty = false; editId = null;
   }
-  $("#cPicked").addEventListener("click", e => { if (e.target.id === "cUnpick") clearTask(); });
-
-  addEventListener("submit", async e => {
-    if (e.target !== form) return;
-    e.preventDefault(); e.stopImmediatePropagation();
+  function openNew(t, from) {
+    resetForm(); showV("edit"); $("#eHead").textContent = t.id ? "Write for this job" : t.kind === "translation" ? "Translate something" : "Write an article";
+    $("#cKindSet").hidden = !!t.id; form.elements.kind.value = t.kind; syncKind();
+    saveBtn.hidden = false; $("#cSubmit span").textContent = "Send for review"; saveBtn.textContent = "Save draft";
+    if (t.id) {
+      taskId = t.id; if (t.language) $("#c-lang").value = t.language; form.elements.title.value = t.title;
+      $("#cPicked").hidden = false; $("#cPicked").innerHTML = `Working on: <strong>${esc(t.title)}</strong>${t.brief ? `<br><span class="muted">${esc(t.brief)}</span>` : ""}`;
+    }
+    track("Contribution new started", { kind: t.kind, from });
+    window.scrollTo(0, 0); dirty = false;
+  }
+  async function openEdit(id) {
+    const c = current && current.id === id ? current : await rpc("get_my_contribution", { p_campaign: CAMPAIGN, p_id: id });
+    if (!["draft", "changes_requested"].includes(c.status)) { location.hash = "c/" + id; return; }
+    resetForm(); showV("edit"); editId = c.id; taskId = c.task_id || null;
+    const resend = c.status === "changes_requested";
+    $("#eHead").textContent = resend ? "Edit and send again" : "Edit your draft";
+    $("#cKindSet").hidden = true; form.elements.kind.value = c.kind; syncKind();
+    if (c.language) $("#c-lang").value = c.language;
+    form.elements.title.value = c.title; ed.innerHTML = clean(c.body_html); updateCount();
+    form.elements.consent.checked = resend;   // they ticked it when they first sent it
+    $("#cSubmit span").textContent = resend ? "Send again for review" : "Send for review";
+    saveBtn.textContent = resend ? "Save changes" : "Save draft";
+    if (resend && c.feedback) { $("#cPicked").hidden = false; $("#cPicked").innerHTML = `<strong>Feedback from Dylan:</strong> ${esc(c.feedback)}`; }
+    dirty = false;
+  }
+  // Both buttons share the checks that apply to a draft; sending adds the stricter ones.
+  async function save(send) {
     if (btn.disabled) return;
     const title = form.elements.title.value.trim(), lang = $("#c-lang").value, kind = kindVal();
     const html = clean(ed.innerHTML), n = plainLen(html);
     const consent = form.elements.consent;
     const block = (why, text, focus) => { say(text, 1); if (focus) focus.focus(); track("Contribution blocked", { reason: why }); };
     $("#c-title").closest("label").classList.toggle("err", !title);
-    consent.closest("label").classList.toggle("err", !consent.checked);
+    consent.closest("label").classList.toggle("err", send && !consent.checked);
     if (form.elements.fe_hp.value) return block("honeypot", "Something went wrong. Please try again.");
     if (!title) return block("title", "Please add a title.", $("#c-title"));
     if (title.length > LIMITS.title) return block("title-long", `Please keep the title under ${LIMITS.title} characters.`, $("#c-title"));
-    if (kind === "translation" && !lang) return block("language", "Please choose the language you translated into.", $("#c-lang"));
-    if (n < LIMITS.min) return block("short", `Please write a little more (at least ${LIMITS.min} characters).`, ed);
     if (html.length > LIMITS.html) return block("long", "That's too long for one draft. Please split it into two.", ed);
-    if (!consent.checked) return block("consent", "Please tick the box so we can store and review your draft.", consent);
-    const consentText = $(".consent-text", form).textContent.replace(/\s+/g, " ").trim();
-    btn.disabled = true; say("Sending…");
-    track("Contribution form submitted", { kind });
-    try {
-      await rpc("submit_contribution", { p_campaign: CAMPAIGN, p_task: taskId, p_kind: kind, p_language: kind === "translation" ? lang : null, p_title: title, p_body_html: html, p_consent_text: consentText });
-    } catch (err) {
-      btn.disabled = false;
-      if (err.message === "signed-out") { show("signin"); return; }
-      const m = err.message || "";
-      const text = /too many waiting/.test(m) ? "You already have five drafts waiting for review. Please wait until we've looked at some."
-        : /too many today/.test(m) ? "That's a lot for one day. Please try again tomorrow."
-        : /not allowed/.test(m) ? "That text has something we can't accept. Please remove any code and try again."
-        : "Something went wrong. Please try again.";
-      say(text, 1);
-      track("Contribution failed", { error: m.slice(0, 40) });
-      return;
+    if (send) {
+      if (kind === "translation" && !lang) return block("language", "Please choose the language you translated into.", $("#c-lang"));
+      if (n < LIMITS.min) return block("short", `Please write a little more (at least ${LIMITS.min} characters).`, ed);
+      if (!consent.checked) return block("consent", "Please tick the box so we can store and review your draft.", consent);
     }
-    track("Contribution sent", { kind, language: lang || "", length: n }, true);
-    form.hidden = true; done.hidden = false; done.scrollIntoView({ block: "center" });
-    loadLists();
-  }, true);
-  $("#cAgain").addEventListener("click", () => {
-    form.reset(); ed.innerHTML = ""; clearTask(); syncKind(); updateCount(); say("");
-    btn.disabled = false; done.hidden = true; form.hidden = false; ed.focus();
-  });
-
-  // ── Lists ───────────────────────────────────────────────────────────────────
-  let tasks = [];
-  async function loadLists() {
-    const [t, mine] = await Promise.all([rpc("contributor_tasks", { p_campaign: CAMPAIGN }), rpc("my_contributions", { p_campaign: CAMPAIGN })]);
-    tasks = t || [];
-    $("#cTasks").innerHTML = tasks.length ? tasks.map((x, i) => `<article class="task">
-        <div><p class="tag">${esc(KIND[x.kind] || x.kind)}${x.language ? " into " + esc(LANGS[x.language] || x.language) : ""}</p>
-        <h3>${esc(x.title)}</h3>${x.brief ? `<p>${esc(x.brief)}</p>` : ""}
-        ${x.source_url ? `<p><a href="${esc(safeHref(x.source_url))}" target="_blank" rel="noopener">Source text ↗</a></p>` : ""}</div>
-        <button type="button" class="pick" data-task="${i}">I'll do this</button></article>`).join("")
-      : `<p class="muted">There are no open jobs right now. You're welcome to send an article on a topic of your own below.</p>`;
-    $("#cMine").innerHTML = (mine || []).length ? mine.map(x => `<article class="mine-row">
-        <div><h3>${esc(x.title)}</h3><p class="tag">${esc(KIND[x.kind] || x.kind)} · ${new Date(x.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</p>
-        ${x.feedback ? `<p class="fb">${esc(x.feedback)}</p>` : ""}</div>
-        <span class="status s-${esc(x.status)}">${esc(STATUS[x.status] || x.status)}</span></article>`).join("")
-      : `<p class="muted">Nothing sent yet.</p>`;
+    const consentText = consent.checked ? $(".consent-text", form).textContent.replace(/\s+/g, " ").trim() : "";
+    const resend = send && current && editId && current.status === "changes_requested";
+    btn.disabled = saveBtn.disabled = true; say(send ? "Sending…" : "Saving…");
+    if (send) track("Contribution form submitted", { kind });
+    try {
+      const id = await rpc("save_contribution", { p_campaign: CAMPAIGN, p_id: editId, p_task: taskId, p_kind: kind, p_language: kind === "translation" ? lang || null : null, p_title: title, p_body_html: html || "<p></p>", p_consent_text: consentText, p_submit: send });
+      if (!send) {
+        const first = !editId; editId = id; dirty = false; btn.disabled = saveBtn.disabled = false;
+        if (first && current) current = null;
+        say(`${current && current.status === "changes_requested" ? "Changes saved" : "Draft saved"} at ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}. It's on your dashboard.`);
+        track("Contribution draft saved", { kind }); return;
+      }
+      dirty = false; current = null;
+      if (resend) track("Contribution resubmitted", { kind });
+      else track("Contribution sent", { kind, language: lang || "", length: n }, true);
+      $("#cDoneHead").textContent = resend ? "Sent again. Thank you." : "Thank you.";
+      $("#cDoneText").textContent = resend ? "Your changes are with us. We'll read them and answer here on your dashboard." : "Your draft is in the review queue. We'll read it and answer here on your dashboard.";
+      form.hidden = true; done.hidden = false; done.scrollIntoView({ block: "center" });
+    } catch (err) {
+      btn.disabled = saveBtn.disabled = false;
+      if (err.message === "signed-out") { show("signin"); return; }
+      say(errText(err.message || ""), 1);
+      track("Contribution failed", { error: (err.message || "").slice(0, 40) });
+    }
   }
-  $("#cTasks").addEventListener("click", e => { const b = e.target.closest("[data-task]"); if (b) pickTask(tasks[+b.dataset.task]); });
+  addEventListener("submit", e => { if (e.target !== form) return; e.preventDefault(); e.stopImmediatePropagation(); save(true); }, true);
+  saveBtn.addEventListener("click", () => save(false));
 
   // ── Start ───────────────────────────────────────────────────────────────────
   (async () => {
     if (/(^|[?&])utm_medium=approval(&|$)/.test(location.search)) track("Contributor approval link opened");
+    if (/(^|[?&])utm_medium=notification(&|$)/.test(location.search)) track("Contributor notification link opened");
     const problem = await takeLinkTokens();
     if (problem) { show("signin"); sayLink("That sign-in link didn't work or has expired. Please ask for a new one.", 1); track("Contributor link failed", { error: "expired" }); return; }
     if (!session) { show("signin"); return; }
     try {
-      const me = await rpc("contributor_me", { p_campaign: CAMPAIGN });
-      if (!me || !me.helper) { show("notHelper"); track("Contributor not a helper"); return; }
+      me = await rpc("contributor_me", { p_campaign: CAMPAIGN });
+      if (!me || !me.helper) { me = null; show("notHelper"); track("Contributor not a helper"); return; }
       // On the helper list but not approved yet: only approved helpers can see jobs or send drafts.
-      if (me.approved === false) { show("awaiting"); track("Contributor awaiting approval"); return; }
-      $("#cWho").textContent = `Signed in as ${me.name}`;
+      if (me.approved === false) { me = null; show("awaiting"); track("Contributor awaiting approval"); return; }
+      const first = (me.name || "").trim().split(/\s+/)[0] || "friend";
+      $("#cName").textContent = first;
+      $("#cWho").textContent = `Signed in as ${session.email || me.name}`;
+      $("#cNotify").checked = me.notify !== false;
       syncKind(); updateCount(); show("app");
-      await loadLists();
+      // An email link can point straight at one contribution (?c=<id>).
+      const q = new URLSearchParams(location.search).get("c");
+      if (q && /^[0-9a-f-]{36}$/i.test(q) && !location.hash) history.replaceState(null, "", location.pathname + "#c/" + q);
+      await route();
     } catch (err) {
-      if (err.message === "signed-out") { store.del(); session = null; show("signin"); return; }
-      show("app"); $("#cTasks").innerHTML = `<p class="muted">We couldn't load this page's data. This feature may not be switched on yet.</p>`;
+      if (err.message === "signed-out") { store.del(); session = null; me = null; show("signin"); return; }
+      show("app"); showV("home"); $("#cMine").innerHTML = `<p class="muted">We couldn't load your dashboard. This feature may not be switched on yet.</p>`;
     }
   })();
 })();
