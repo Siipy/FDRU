@@ -333,3 +333,20 @@ textarea:focus{border-color:var(--gold);background-color:rgba(0,23,77,.6)}
 .doc .help-form .submit{justify-self:start}
 .doc .help-done{margin:28px 0 0;padding:22px 24px;border-left:3px solid var(--gold);background:rgba(0,23,77,.45);border-radius:0 10px 10px 0}
 .doc .help-done h2{margin:0 0 8px}
+
+/* Support running costs (/donate/) */
+.donate-options{display:flex;flex-direction:column;gap:14px;align-items:flex-start;margin:10px 0 0}
+.donate-opt{width:100%}
+.donate-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .3s,transform .4s var(--ease)}
+.donate-btn svg{width:20px;height:20px}
+.donate-btn:hover{background:#fff}
+.donate-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.doc a.donate-btn{color:var(--ink)}
+.bank{margin-top:16px;padding:20px 22px;border:1px solid var(--hair);border-radius:12px;background:rgba(0,23,77,.45)}
+.bank dl{margin:0}
+.bank dl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.bank dt{flex:0 0 70px;font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.bank dd{margin:0;flex:1 1 220px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#fff;overflow-wrap:anywhere}
+.bank .copy{flex:none;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:600 13px var(--body);cursor:pointer}
+.bank .copy:hover,.bank .copy.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.bank .fine{margin-top:12px}

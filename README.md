@@ -10,6 +10,8 @@ Plain static site for GitHub Pages: no build step at deploy time, no dependencie
 index.html              the homepage
 privacy.html            privacy policy
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
+donate/                 "Support running costs" page (English only): bank details behind a reveal button, estimated monthly costs. To add a platform such as Ko-fi, copy the commented-out button in donate/index.html
+assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 robots.txt              lets every crawler in and points to the sitemap
