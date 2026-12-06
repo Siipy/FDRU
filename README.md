@@ -12,6 +12,8 @@ privacy.html            privacy policy
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
 donate/                 "Support running costs" page (English only): bank details behind a reveal button, estimated monthly costs. To add a platform such as Ko-fi, copy the commented-out button in donate/index.html
 assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
+contributor/          "Contribute" page for volunteer helpers (English only): sign in by emailed link, see open jobs, send a translation or article draft to a review queue. Never publishes. Needs supabase/contributions.sql in Siipy/emp and the redirect URL https://federalise.eu/contributor/ in Supabase Auth
+assets/contributor.js   sign-in, editor and submit logic; events "Contributor link requested", "Contributor signed in", "Contribution sent" and others
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 robots.txt              lets every crawler in and points to the sitemap
