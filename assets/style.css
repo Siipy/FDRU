@@ -322,3 +322,14 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .doc .more a b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.025em;line-height:1.15}
 .doc .more a span{display:block;margin-top:6px;color:var(--mist);font-size:.92em}
 .doc .more a:hover b{color:var(--gold)}
+
+/* HELP FORM (/help/) */
+textarea{width:100%;font:inherit;font-size:18px;color:#fff;background:rgba(0,23,77,.35);border:0;border-bottom:2px solid rgba(255,255,255,.5);border-radius:6px 6px 0 0;padding:12px 14px;outline:none;resize:vertical;min-height:110px;transition:border-color .3s,background .3s}
+textarea:focus{border-color:var(--gold);background-color:rgba(0,23,77,.6)}
+.doc .help-form{margin:28px 0 0}
+.doc fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
+.doc legend{padding:0;margin:0 0 6px;font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.check span.opt{font-family:var(--body);font-size:17px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
+.doc .help-form .submit{justify-self:start}
+.doc .help-done{margin:28px 0 0;padding:22px 24px;border-left:3px solid var(--gold);background:rgba(0,23,77,.45);border-radius:0 10px 10px 0}
+.doc .help-done h2{margin:0 0 8px}
