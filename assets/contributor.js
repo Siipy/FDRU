@@ -2,7 +2,8 @@
    see open jobs, and send a translation or article draft to the REVIEW QUEUE. Nothing is published
    from here. Database side: supabase/contributions.sql in the Siipy/emp repo.
    Stores one thing on the device: the sign-in session (localStorage "feContributor"), removed on sign-out.
-   Events: "Contributor link requested", "Contributor signed in", "Contributor not a helper",
+   Events: "Contributor link requested", "Contributor signed in", "Contributor not a helper", "Contributor awaiting approval",
+   "Contributor approval link opened" (arrived from the approval email, utm_medium=approval),
    "Contribution form submitted", "Contribution sent" (conversion), "Contribution blocked" / "Contribution failed"
    with a reason, "Contribution job picked". English only, like the help page. */
 (() => {
@@ -17,7 +18,7 @@
   const KIND = { translation: "Translation", article: "Article" };
   const STATUS = { pending: "Waiting for review", approved: "Approved", changes_requested: "Changes requested", rejected: "Not used" };
 
-  const views = { signin: $("#cSignin"), notHelper: $("#cNotHelper"), app: $("#cApp") };
+  const views = { signin: $("#cSignin"), notHelper: $("#cNotHelper"), awaiting: $("#cAwaiting"), app: $("#cApp") };
   const show = k => { for (const n in views) views[n].hidden = n !== k; };
 
   // ── Session (Supabase Auth over REST, no library) ───────────────────────────
@@ -264,12 +265,15 @@
 
   // ── Start ───────────────────────────────────────────────────────────────────
   (async () => {
+    if (/(^|[?&])utm_medium=approval(&|$)/.test(location.search)) track("Contributor approval link opened");
     const problem = await takeLinkTokens();
     if (problem) { show("signin"); sayLink("That sign-in link didn't work or has expired. Please ask for a new one.", 1); track("Contributor link failed", { error: "expired" }); return; }
     if (!session) { show("signin"); return; }
     try {
       const me = await rpc("contributor_me", { p_campaign: CAMPAIGN });
       if (!me || !me.helper) { show("notHelper"); track("Contributor not a helper"); return; }
+      // On the helper list but not approved yet: only approved helpers can see jobs or send drafts.
+      if (me.approved === false) { show("awaiting"); track("Contributor awaiting approval"); return; }
       $("#cWho").textContent = `Signed in as ${me.name}`;
       syncKind(); updateCount(); show("app");
       await loadLists();
