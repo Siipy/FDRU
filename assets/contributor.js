@@ -88,10 +88,19 @@
       const r = await fetch(`${BASE}/auth/v1/otp?redirect_to=${encodeURIComponent(location.origin + "/contributor/")}`, {
         method: "POST", headers: keyHeaders(), body: JSON.stringify({ email, create_user: true })
       });
-      if (!r.ok) throw new Error("http-" + r.status);
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        const e = new Error(j.error_code || j.msg || "http-" + r.status); e.status = r.status; e.code = j.error_code || ""; throw e;
+      }
     } catch (err) {
-      linkBtn.disabled = false; sayLink("We couldn't send the link. Please try again in a minute.", 1);
-      track("Contributor link failed", { error: String(err && err.message || err).slice(0, 40) });
+      linkBtn.disabled = false; lastLink = 0;
+      // Tell the person what actually went wrong, and record the reason so it shows in analytics.
+      const rate = err.status === 429 || /rate_limit/.test(err.code || "");
+      const off = err.status === 422 || /signup|disabled/.test(err.code || "");
+      sayLink(rate ? "Too many sign-in emails have been sent in a short time. Please try again in about an hour."
+        : off ? "Email sign-in isn't switched on yet. Please try again soon."
+        : "We couldn't send the link. Please try again in a minute.", 1);
+      track("Contributor link failed", { error: String((err && (err.code || err.status || err.message)) || err).slice(0, 40) });
       return;
     }
     track("Contributor link requested");
