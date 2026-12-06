@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contribute · Federalise Europe</title>
+<meta name="description" content="For volunteer helpers: send Federalise Europe a translation or an article draft for review.">
+<meta name="theme-color" content="#003399">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://federalise.eu/contributor/">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#FFCC00" stroke-width="3.2"/>
+      <g fill="#fff">
+        <circle cx="50" cy="14" r="5.4"/><circle cx="68" cy="18.8" r="5.4"/><circle cx="81.2" cy="32" r="5.4"/><circle cx="86" cy="50" r="5.4"/><circle cx="81.2" cy="68" r="5.4"/><circle cx="68" cy="81.2" r="5.4"/><circle cx="50" cy="86" r="5.4"/><circle cx="32" cy="81.2" r="5.4"/><circle cx="18.8" cy="68" r="5.4"/><circle cx="14" cy="50" r="5.4"/><circle cx="18.8" cy="32" r="5.4"/><circle cx="32" cy="18.8" r="5.4"/>
+      </g>
+      <path transform="translate(50 50) scale(13)" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="#FFCC00"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="Federalise Europe, home"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
+  <a class="top-cta" href="/#join" data-track="Add your star click" data-track-place="contributor page header"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
+</header>
+<main class="doc">
+  <p class="crumbs"><a href="/">Federalise Europe</a> / <a href="/help/">Join the team</a> / Contribute</p>
+  <h1>Contribute.</h1>
+  <p>For volunteers who have already <a href="/help/">joined the team</a>. Pick a translation job or an article topic, or suggest your own, and send us a draft. A person reads every draft before anything is published, and nothing goes live automatically.</p>
+
+  <!-- 1. signed out -->
+  <section id="cSignin" hidden>
+    <form id="cLinkForm" novalidate>
+      <label class="req"><span>The email you gave when you joined the team</span><input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.eu" required></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
+      <button class="submit" type="submit"><span>Email me a sign-in link</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+      <p class="form-msg" aria-live="polite"></p>
+      <p class="fine">We'll email you a one-time link, so there's no password. It keeps you signed in on this device until you sign out. <a href="/privacy.html#contributors">Privacy policy</a>.</p>
+    </form>
+    <div class="help-done" id="cSent" hidden aria-live="polite">
+      <h2>Check your email.</h2>
+      <p>If that address can receive mail, a sign-in link is on its way. Open it on this device. It can take a minute to arrive, so check your spam folder too.</p>
+    </div>
+  </section>
+
+  <!-- 2. signed in, but not on the helper list -->
+  <section id="cNotHelper" hidden>
+    <div class="help-done">
+      <h2>You're not on the team list yet.</h2>
+      <p>This email address isn't one we have as a volunteer helper. <a href="/help/">Join the team</a> with this address first, or sign out and use the one you gave us.</p>
+      <p><button class="linkbtn" type="button" data-signout>Sign out</button></p>
+    </div>
+  </section>
+
+  <!-- 3. signed in helper -->
+  <section id="cApp" hidden>
+    <p class="who"><span id="cWho"></span> · <button class="linkbtn" type="button" data-signout>Sign out</button></p>
+
+    <h2>Open jobs</h2>
+    <div id="cTasks" class="tasks"></div>
+
+    <h2 id="send">Send a draft</h2>
+    <form id="cForm" class="contrib-form" novalidate>
+      <fieldset class="kind">
+        <legend>What are you sending?</legend>
+        <label class="check"><input type="radio" name="kind" value="translation"><span class="opt">A translation</span></label>
+        <label class="check"><input type="radio" name="kind" value="article" checked><span class="opt">An article</span></label>
+      </fieldset>
+      <p class="task-picked" id="cPicked" hidden></p>
+      <label id="cLangRow" hidden><span>Language you translated into</span><select id="c-lang" name="language"></select></label>
+      <label class="req"><span>Title</span><input id="c-title" name="title" maxlength="150" placeholder="A short, clear title" required></label>
+      <div class="field">
+        <span class="lbl" id="c-body-label">Text</span>
+        <div class="toolbar" role="toolbar" aria-label="Formatting" aria-controls="c-body">
+          <button type="button" data-cmd="h2" title="Heading" aria-label="Heading"><b>H</b></button>
+          <button type="button" data-cmd="h3" title="Subheading" aria-label="Subheading"><b>h</b></button>
+          <button type="button" data-cmd="bold" title="Bold" aria-label="Bold"><b>B</b></button>
+          <button type="button" data-cmd="italic" title="Italic" aria-label="Italic"><i>I</i></button>
+          <button type="button" data-cmd="link" title="Add link" aria-label="Add link">Link</button>
+          <button type="button" data-cmd="ul" title="Bulleted list" aria-label="Bulleted list">• List</button>
+          <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list">1. List</button>
+          <button type="button" data-cmd="clear" title="Clear formatting" aria-label="Clear formatting">Clear</button>
+        </div>
+        <div class="linkbar" id="cLinkBar" hidden><input id="c-linkurl" type="url" placeholder="https://…" aria-label="Link address" maxlength="500"><button type="button" id="c-linkok">Add link</button><button type="button" id="c-linkcancel">Cancel</button></div>
+        <div id="c-body" class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="c-body-label" spellcheck="true"></div>
+        <p class="count" id="cCount" aria-live="off"></p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" name="consent"><span class="consent-text">I wrote or translated this myself. Federalise Europe can store it, edit it and publish it on its website, and I can ask for it to be removed at any time.</span></label>
+      <button class="submit" type="submit"><span>Send for review</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+      <p class="form-msg" aria-live="polite"></p>
+      <p class="fine">Drafts go to a review queue and are never published automatically. <a href="/privacy.html#contributors">Privacy policy</a>.</p>
+    </form>
+    <div class="help-done" id="cDone" hidden aria-live="polite">
+      <h2>Thank you.</h2>
+      <p>Your draft is in the review queue. We'll read it and get back to you by email if we have questions.</p>
+      <p><button class="linkbtn" type="button" id="cAgain">Send another</button></p>
+    </div>
+
+    <h2>Your drafts</h2>
+    <div id="cMine" class="mine"></div>
+  </section>
+</main>
+<footer>
+  <div class="foot-grid">
+    <div class="foot-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span>Federalise<br>Europe</span></div>
+    <p class="disclaimer">An independent citizens' campaign. Not affiliated with or endorsed by the European Union or any of its institutions.</p>
+    <p class="imprint">Published by Federalise Europe. Contact: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="/privacy.html">Privacy policy</a></p>
+    <div class="foot-meta"><span>federalise.eu</span><span><a href="/#veto">The veto</a> · <a href="/questions/">Questions</a> · <a href="/map/">Star map</a> · <a href="/#join">Join</a> · <a href="/help/">Help the campaign</a> · <a href="/contributor/" data-track="Contribute link click" data-track-place="footer">Contribute</a> · <a href="/donate/">Support running costs</a></span><span>© 2026 Federalise Europe</span></div>
+  </div>
+</footer>
+<script src="/assets/config.js" defer></script>
+<script src="/assets/supabase.js" defer></script>
+<script src="/assets/contributor.js" defer></script>
+</body>
+</html>
