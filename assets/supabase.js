@@ -25,6 +25,8 @@ window.empDb = (function () {
       return rpc("join_campaign", Object.assign({ p_invite_code: inviteCode || null, p_invited_by: invitedBy || null }, base))
         .catch(e => { if (e.message === "http-404") return rpc("join_campaign", base); throw e; });
     },
+    // The "Join the team" form (federalise.eu/help/). Needs supabase/helpers.sql in Siipy/emp.
+    helper: h => rpc("join_helper", { p_campaign: cfg.campaign, p_name: h.name, p_email: h.email, p_country: h.country || null, p_skills: h.skills, p_message: h.message || null, p_consent_text: h.consentText }),
     invites: code => rpc("invite_count", { p_code: code }),
     leave: token => rpc("leave_campaign", { p_token: token }),
     count: () => rpc("campaign_star_count", { p_campaign: cfg.campaign }),
