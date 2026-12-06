@@ -276,21 +276,36 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 const form=$('#joinForm'),done=$('#done');
 const fmsg=$('.form-msg',form),fbtn=$('.submit',form),nameIn=$('#j-name'),emailIn=$('#j-email'),consentBox=form.elements.consent;
 const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
-form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(form.elements.website.value)return; // honeypot: bots fill hidden fields
-  const email=emailIn.value.trim(),first=nameIn.value.trim();
+// Every press of "Add my star" used to be logged as "Form submitted", even when it was turned back
+// (box not ticked, email mistyped), so most members showed 2 or 3 submits. Presses that are turned
+// back are now stopped here, before the analytics script sees them, and logged as "Sign-up blocked"
+// with the reason. "Form submitted" now means a sign-up that was actually sent to the database.
+// (A window capture listener runs before analytics.js's document listener.)
+const blocked=reason=>{if(window.track)window.track('Sign-up blocked',{reason})};
+addEventListener('submit',e=>{
+  if(e.target!==form)return;
+  const email=emailIn.value.trim();
   const badEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err',badEmail);
   consentBox.closest('label').classList.toggle('err',!consentBox.checked);
-  if(badEmail){say(t('js.errEmail'),1);emailIn.focus();return}
-  if(!consentBox.checked){say(t('js.errConsent'),1);consentBox.focus();return}
-  if(!window.empDb||!window.empDb.ready){say(t('js.notOpen'),1);return}
+  let why='';
+  if(fbtn.disabled)why='busy'; // already sending: a second press does nothing
+  else if(form.elements.fe_hp.value){why='honeypot';say(t('js.failed'),1)} // bots fill hidden fields
+  else if(badEmail){why='email';say(t('js.errEmail'),1);emailIn.focus()}
+  else if(!consentBox.checked){why='consent';say(t('js.errConsent'),1);consentBox.focus()}
+  else if(!window.empDb||!window.empDb.ready){why='not-open';say(t('js.notOpen'),1)}
+  if(!why)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(why!=='busy')blocked(why);
+},true);
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=emailIn.value.trim(),first=nameIn.value.trim();
   const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
   fbtn.disabled=true;say(t('js.adding'));
   const code=newCode();
   try{await window.empDb.join(email,first,consentText,code,invitedBy)}
-  catch(_){fbtn.disabled=false;say(t('js.failed'),1);return}
+  catch(err){fbtn.disabled=false;say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
   fbtn.disabled=false;say('');
   if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no'},true);
   const b=fbtn.getBoundingClientRect();
