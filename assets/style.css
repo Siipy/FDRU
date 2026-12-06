@@ -350,3 +350,46 @@ textarea:focus{border-color:var(--gold);background-color:rgba(0,23,77,.6)}
 .bank .copy{flex:none;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:600 13px var(--body);cursor:pointer}
 .bank .copy:hover,.bank .copy.done{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .bank .fine{margin-top:12px}
+
+/* Contributor page (/contributor/) */
+.doc .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--gold);text-decoration:underline;cursor:pointer}
+.doc .who{font-size:15px;color:var(--mist);margin:26px 0 0}
+.doc #cApp h2{margin-top:44px}
+.doc #cApp .who+h2{margin-top:18px}
+.tasks,.mine{display:grid;gap:12px}
+.task,.mine-row{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;padding:18px 20px;border:1px solid var(--hair);border-radius:12px;background:rgba(0,23,77,.35)}
+.task h3,.mine-row h3{margin:2px 0 6px;font-size:19px}
+.task p,.mine-row p{margin:4px 0;font-size:16px}
+.tag{font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)!important}
+.pick{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--gold);border:0;border-radius:99px;padding:10px 18px;cursor:pointer;transition:background .3s}
+.pick:hover{background:#fff}
+.status{flex:none;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--hair);white-space:nowrap}
+.status.s-approved{background:#BFF0CF;color:#06381A;border-color:transparent}
+.status.s-changes_requested{background:var(--gold);color:var(--ink);border-color:transparent}
+.status.s-rejected{color:var(--mist)}
+.fb{padding:8px 12px;border-left:3px solid var(--gold);background:rgba(0,0,0,.18);border-radius:0 6px 6px 0}
+.muted{color:var(--mist)}
+.contrib-form{margin:22px 0 0}
+.contrib-form .field{display:grid;gap:6px}
+.contrib-form .lbl{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.contrib-form fieldset.kind{display:flex;flex-wrap:wrap;gap:12px 28px}
+.contrib-form fieldset.kind legend{width:100%}
+.contrib-form input[type=radio]{border-radius:50%}
+.task-picked{margin:0;padding:10px 14px;border-left:3px solid var(--gold);background:rgba(0,23,77,.45);border-radius:0 8px 8px 0;font-size:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:rgba(0,23,77,.6);border-radius:8px 8px 0 0}
+.toolbar button,.linkbar button{font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--hair);border-radius:6px;padding:6px 12px;min-width:40px;cursor:pointer}
+.toolbar button:hover,.linkbar button:hover{background:rgba(255,255,255,.22)}
+.toolbar button:focus-visible,.linkbar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.linkbar{display:flex;gap:6px;padding:8px;background:rgba(0,23,77,.6)}
+.linkbar[hidden]{display:none}
+.linkbar input{font-size:16px;padding:7px 10px}
+.editor{min-height:300px;max-height:70vh;overflow:auto;padding:16px 18px;font-size:18px;line-height:1.6;color:#fff;background:rgba(0,23,77,.35);border-bottom:2px solid rgba(255,255,255,.5);border-radius:0 0 6px 6px;outline:none}
+.editor:focus{border-color:var(--gold);background:rgba(0,23,77,.6)}
+.editor h2,.editor h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.15;margin:1.1em 0 .4em}
+.editor h2{font-size:1.35em}.editor h3{font-size:1.12em}
+.editor p{margin:0 0 .9em}.editor a{color:var(--gold)}
+.editor:empty::before{content:"Write or paste your text here…";color:rgba(255,255,255,.4)}
+.count{margin:0;font-size:13px;color:var(--mist)}
+.contrib-form .consent-text{display:block}
+@media(max-width:560px){.task,.mine-row{flex-direction:column}.pick{align-self:flex-start}}
+.contrib-form [hidden],.doc [hidden]{display:none!important}
