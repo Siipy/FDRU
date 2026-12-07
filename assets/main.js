@@ -338,7 +338,7 @@ form.addEventListener('submit',async e=>{
   try{result=await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined,kind)}
   catch(err){setBusy(false);say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
   setBusy(false);say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},true);
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},kind==='member');
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
