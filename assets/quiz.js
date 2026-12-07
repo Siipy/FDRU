@@ -17,7 +17,7 @@
 
   async function init() {
     try { D = lang === "en" ? await load("en") : await load(lang).catch(() => load("en")); }
-    catch (_) { const e = $("#qErr"); e.hidden = false; e.textContent = "The quiz couldn't load. Please refresh the page."; return; }
+    catch (_) { const e = $("#qErr"); e.hidden = false; e.textContent = lang === "fr" ? "Le quiz n'a pas pu se charger. Veuillez actualiser la page." : "The quiz couldn't load. Please refresh the page."; return; }
     U = D.ui; Q = D.questions;
     text("qIntroText", U.intro); text("qTime", U.time); text("qWhoH", U.whoH); text("qWhoT", U.whoText);
     $("#qStart span").textContent = U.start;
@@ -134,7 +134,7 @@
     const bg = g.createLinearGradient(bx, 0, bx + bw, 0); bg.addColorStop(0, "#fff"); bg.addColorStop(1, "#FFCC00");
     g.fillStyle = bg; g.beginPath(); g.roundRect(bx, by, bw, 18, 9); g.fill();
     g.fillStyle = "#003399"; g.strokeStyle = "#fff"; g.lineWidth = 7; g.beginPath(); g.arc(bx + bw * pct / 100, by + 9, 22, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = "rgba(255,255,255,.8)"; g.font = "600 38px 'Bricolage Grotesque',sans-serif"; g.fillText("federalise.eu/quiz", cx, 1250);
+    g.fillStyle = "rgba(255,255,255,.8)"; g.font = "600 38px 'Bricolage Grotesque',sans-serif"; g.fillText(location.host + location.pathname.replace(/\/$/, ""), cx, 1250);
     return new Promise(res => c.toBlob(res, "image/png"));
   }
 
