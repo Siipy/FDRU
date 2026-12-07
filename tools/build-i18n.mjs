@@ -216,7 +216,7 @@ console.log('Built', (LANGS.length - 1) * PAGES.length, 'translated pages.');
 // ── sitemap.xml ─────────────────────────────────────────────────────────────
 // Every language version of the translated pages, with hreflang links between them, plus the
 // English-only pages listed in EXTRA. Add new pages to EXTRA so search engines find them.
-const EXTRA = ['/articles/', '/articles/what-is-qualified-majority-voting/', '/articles/how-the-veto-lets-one-government-stall-europe/', '/articles/can-one-government-block-the-eu/', '/articles/what-would-marine-le-pens-national-rally-mean-for-the-eu/', '/articles/what-could-the-uk-look-like-back-in-a-reformed-eu/', '/articles/how-a-federal-europe-would-work/', '/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/', '/quiz/', '/fr/quiz/', '/petition/'];
+const EXTRA = ['/articles/', '/articles/what-is-qualified-majority-voting/', '/articles/how-the-veto-lets-one-government-stall-europe/', '/articles/can-one-government-block-the-eu/', '/articles/what-would-marine-le-pens-national-rally-mean-for-the-eu/', '/articles/what-could-the-uk-look-like-back-in-a-reformed-eu/', '/articles/how-a-federal-europe-would-work/', '/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/', '/quiz/', '/fr/quiz/', '/nl/quiz/', '/es/quiz/', '/de/quiz/', '/it/quiz/', '/petition/'];
 const sm = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
 for (const p of PAGES) for (const [c] of LANGS) {

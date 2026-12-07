@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Quanto sei federalista?",
+    "intro": "Dieci affermazioni su come dovrebbe essere governata l'Europa. Indica quanto sei d'accordo con ciascuna. Non ci sono risposte giuste e nessuno vede le tue risposte: restano nel tuo browser.",
+    "start": "Inizia il quiz",
+    "time": "Circa due minuti",
+    "of": "{n} di {total}",
+    "agree5": "Del tutto d'accordo",
+    "agree4": "D'accordo",
+    "agree3": "Neutrale",
+    "agree2": "In disaccordo",
+    "agree1": "Del tutto in disaccordo",
+    "skip": "Non so, salta",
+    "skipped": "Saltata",
+    "back": "Indietro",
+    "fact": "Cosa dicono le regole oggi",
+    "source": "Fonte",
+    "resultKicker": "Il tuo risultato",
+    "resultLine": "Sei federalista al {pct}%",
+    "resultSkipped": "Affermazioni saltate: {n} su {total}. Il risultato si basa sulle altre.",
+    "tooFew": "Hai saltato troppe affermazioni per avere un risultato affidabile. Riprova e rispondi ad almeno cinque.",
+    "scale": "Da 0% (le decisioni restano ai governi nazionali) a 100% (le decisioni passano alle istituzioni europee).",
+    "howScored": "Come si calcola il punteggio",
+    "howScoredText": "Ogni risposta vale da 0 a 4 punti in direzione federale. Quattro delle dieci affermazioni sono formulate di proposito al contrario, così essere d'accordo su tutto non fa salire il punteggio. Il tuo punteggio è il totale ottenuto, in percentuale sul massimo possibile per le affermazioni a cui hai risposto.",
+    "yourAnswers": "Le tue risposte e le ragioni dell'altra parte",
+    "otherSide": "L'argomento migliore dell'altra parte",
+    "youSaid": "La tua risposta",
+    "shareH": "Condividi il tuo risultato",
+    "shareText": "Sono federalista al {pct}%. E tu, quanto sei federalista?",
+    "shareImage": "Condividi come immagine",
+    "shareLink": "Copia il link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link copiato",
+    "downloaded": "Immagine salvata",
+    "retake": "Rifai il quiz",
+    "friend": "Un amico ha totalizzato il {pct}%. E tu dove ti collochi?",
+    "ctaH": "Vuoi un'Europa in cui a decidere siano i cittadini?",
+    "ctaP": "Federalise Europe è una campagna civica indipendente per un'Europa democratica e federale. Per aggiungere la tua stella bastano dieci secondi.",
+    "ctaBtn": "Aggiungi la tua stella",
+    "whoH": "Chi ha realizzato questo quiz",
+    "whoText": "Federalise Europe è una campagna per un'Europa federale, quindi abbiamo un punto di vista. Abbiamo scritto le affermazioni in modo equo verso entrambe le parti, e ognuna indica, con la sua fonte, cosa dicono le regole oggi. Se pensi che un'affermazione sia di parte o che un dato sia sbagliato, scrivici a hello@federalise.eu e lo correggeremo.",
+    "loadError": "Non è stato possibile caricare il quiz. Ricarica la pagina.",
+    "bands": [
+      { "max": 20, "name": "Decisamente nazionale", "text": "Vuoi che le decisioni restino ai governi e ai parlamenti nazionali, e sei diffidente all'idea di cedere altri poteri a Bruxelles." },
+      { "max": 40, "name": "Tendenzialmente nazionale", "text": "Preferisci che la maggior parte del potere resti a livello nazionale, con una cooperazione europea dove i paesi la scelgono." },
+      { "max": 60, "name": "A metà strada", "text": "Vedi buone ragioni da entrambe le parti. Alcune cose funzionano meglio insieme, altre più vicino a casa." },
+      { "max": 80, "name": "Tendenzialmente federale", "text": "Pensi che l'Europa debba poter agire unita sulle grandi questioni, con un controllo democratico più chiaro." },
+      { "max": 100, "name": "Decisamente federale", "text": "Vuoi che l'Europa sia governata come un'unica democrazia, con i veti nazionali sostituiti dal voto." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "In politica estera e sulle sanzioni, l'UE dovrebbe decidere a maggioranza, anche se il governo di un paese non è d'accordo.",
+      "reverse": false,
+      "fact": "Oggi queste decisioni richiedono l'accordo di tutti i 27 governi (unanimità), quindi basta un solo paese per bloccarle. La maggior parte delle altre leggi dell'UE è approvata a maggioranza qualificata: almeno il 55% dei paesi, che rappresentino almeno il 65% della popolazione dell'UE.",
+      "source": { "label": "Articoli 24 e 31 TUE; articolo 16 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "La politica estera di un paese è legata alla sua sicurezza e alla sua storia. Un governo messo in minoranza su sanzioni o guerra potrebbe essere costretto a sostenere una politica che i suoi elettori rifiutano, e questo potrebbe spaccare l'Unione."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Ogni paese dovrebbe mantenere il diritto di veto sulle norme fiscali valide in tutta l'UE.",
+      "reverse": true,
+      "fact": "Oggi le norme fiscali dell'UE, come l'armonizzazione dell'IVA, richiedono l'unanimità. I paesi possono ancora fissare le proprie aliquote sui redditi e sulle società, a meno che tutti non accettino di cambiare questa regola.",
+      "source": { "label": "Articoli 113 e 115 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Con le tasse un paese paga scuole, ospedali e pensioni. Gli elettori si aspettano che sia il loro parlamento a deciderle, e la concorrenza fiscale tiene in riga i governi."
+    },
+    {
+      "id": "defence",
+      "text": "La difesa dovrebbe restare una competenza nazionale, con i paesi che cooperano solo quando lo scelgono.",
+      "reverse": true,
+      "fact": "L'UE non ha un esercito permanente. 23 dei 27 Stati membri fanno parte della NATO e la difesa si decide paese per paese; i paesi dell'UE possono cooperare su progetti di difesa, se lo scelgono.",
+      "source": { "label": "Articolo 42 TUE; elenco dei membri della NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Mandare dei giovani a combattere è la decisione più grave che uno Stato possa prendere. Molti ritengono che debba dipendere solo da un parlamento nazionale, e la NATO garantisce già la difesa collettiva."
+    },
+    {
+      "id": "commission-president",
+      "text": "Il capo dell'esecutivo dell'UE, il presidente della Commissione, dovrebbe essere scelto democraticamente, direttamente dagli elettori o dal Parlamento europeo eletto, anziché essere designato dai leader nazionali.",
+      "reverse": false,
+      "fact": "Oggi sono i leader nazionali riuniti nel Consiglio europeo a proporre il presidente della Commissione, e il Parlamento europeo lo approva o lo respinge. Gli elettori non lo scelgono direttamente.",
+      "source": { "label": "Articolo 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Anche i leader nazionali sono eletti, e il loro ruolo fa sì che la Commissione risponda ai paesi che devono attuarne le decisioni. Un presidente scelto dal Parlamento o con un voto europeo potrebbe entrare in conflitto con loro o rendere meno conto ai paesi più piccoli."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Il Parlamento europeo dovrebbe poter proporre direttamente le leggi, come possono fare i parlamenti nazionali.",
+      "reverse": false,
+      "fact": "Solo la Commissione europea può proporre formalmente le leggi dell'UE. Il Parlamento e il Consiglio possono chiederle di farlo, ma non possono redigere la proposta da soli.",
+      "source": { "label": "Articolo 17 TUE; articolo 225 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Un unico organo che propone le leggi le rende coerenti e attente all'interesse dell'intera Unione. Un parlamento di 700 persone farebbe fatica a scrivere testi equilibrati."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Le decisioni dovrebbero essere prese a livello nazionale ogni volta che è possibile, anche se così l'UE fa meno sui problemi che superano i confini, come il clima o le migrazioni.",
+      "reverse": true,
+      "fact": "Il principio di sussidiarietà prevede già che l'UE intervenga solo quando gli obiettivi non possono essere raggiunti in misura sufficiente dai soli Stati membri.",
+      "source": { "label": "Articolo 5 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Un paese da solo non può risolvere problemi che superano i confini, e 27 regole diverse significano lacune e ritardi. Agire insieme è spesso l'unico modo per ottenere risultati."
+    },
+    {
+      "id": "own-taxes",
+      "text": "L'UE dovrebbe poter riscuotere imposte proprie, invece di dipendere soprattutto dai versamenti dei governi nazionali.",
+      "reverse": false,
+      "fact": "Il bilancio dell'UE vale circa l'1% dell'economia complessiva dell'Unione. È finanziato da dazi doganali, una quota dell'IVA, un prelievo sulla plastica e contributi dei governi nazionali. Cambiare il modo in cui è finanziato richiede l'accordo di tutti i 27 governi e la ratifica nazionale.",
+      "source": { "label": "Bilancio dell'UE: da dove vengono i fondi", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Il potere di tassare i cittadini è il cuore della sovranità di uno Stato. Se i governi nazionali non controllano il denaro, gli elettori non possono più chiedere conto a nessuno di come viene speso."
+    },
+    {
+      "id": "court-last-word",
+      "text": "La costituzione e i tribunali di un paese dovrebbero sempre avere l'ultima parola sul diritto dell'UE.",
+      "reverse": true,
+      "fact": "Dal 1964 la Corte di giustizia dell'UE afferma il primato del diritto dell'Unione sul diritto nazionale. Alcune corti costituzionali nazionali lo accettano solo entro certi limiti.",
+      "source": { "label": "Costa/ENEL (1964), causa 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Se il diritto nazionale può essere scavalcato ogni volta che il diritto dell'UE dispone diversamente, le costituzioni dei cittadini perdono significato. L'ultima parola dovrebbe spettare al popolo e ai giudici che gli elettori si sono dati."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Per modificare i trattati dell'UE dovrebbe bastare l'approvazione di una maggioranza, non quella di ogni singolo paese.",
+      "reverse": false,
+      "fact": "Oggi per modificare i trattati serve l'accordo di tutti i governi, e poi ogni paese deve ratificarli, talvolta con un referendum.",
+      "source": { "label": "Articolo 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "I trattati sono il patto che ogni paese ha sottoscritto. Lasciare che una maggioranza li riscriva potrebbe imporre cambiamenti a un paese che non li ha mai accettati, senza altra via d'uscita che lasciare l'Unione."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Un'eventuale nuova costituzione europea dovrebbe essere scritta con il coinvolgimento diretto dei cittadini, non solo dai governi.",
+      "reverse": false,
+      "fact": "La Conferenza sul futuro dell'Europa (2021-2022) ha riunito cittadini e politici e ha prodotto 49 proposte. Qualsiasi modifica dei trattati deve comunque essere approvata dai governi.",
+      "source": { "label": "Conferenza sul futuro dell'Europa, relazione finale", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "I governi e i parlamenti eletti rappresentano già i cittadini, e da sempre sono loro a scrivere le costituzioni. È difficile rendere un'assemblea di cittadini davvero rappresentativa, e potrebbe rallentare o scavalcare gli organi eletti."
+    }
+  ]
+}

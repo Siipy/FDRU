@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quanto sei federalista? Un quiz europeo di 2 minuti · Federalise Europe</title>
+<meta name="description" content="Dieci affermazioni su come dovrebbe essere governata l'Europa, ciascuna con ciò che dicono oggi le regole dell'UE. Scopri quanto sei federalista e condividi il risultato.">
+<meta name="theme-color" content="#003399">
+<link rel="canonical" href="https://federalise.eu/it/quiz/">
+<link rel="alternate" hreflang="en" href="https://federalise.eu/quiz/">
+<link rel="alternate" hreflang="fr" href="https://federalise.eu/fr/quiz/">
+<link rel="alternate" hreflang="nl" href="https://federalise.eu/nl/quiz/">
+<link rel="alternate" hreflang="es" href="https://federalise.eu/es/quiz/">
+<link rel="alternate" hreflang="de" href="https://federalise.eu/de/quiz/">
+<link rel="alternate" hreflang="it" href="https://federalise.eu/it/quiz/">
+<link rel="alternate" hreflang="x-default" href="https://federalise.eu/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Federalise Europe">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://federalise.eu/it/quiz/">
+<meta property="og:title" content="Quanto sei federalista? Un quiz europeo di 2 minuti">
+<meta property="og:description" content="Dieci affermazioni equilibrate su veto, tasse, difesa e su chi decide. Ottieni il tuo punteggio e confrontalo con quello dei tuoi amici.">
+<meta property="og:image" content="https://federalise.eu/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/quiz.css">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#FFCC00" stroke-width="3.2"/>
+      <g fill="#fff">
+        <circle cx="50" cy="14" r="5.4"/><circle cx="68" cy="18.8" r="5.4"/><circle cx="81.2" cy="32" r="5.4"/><circle cx="86" cy="50" r="5.4"/><circle cx="81.2" cy="68" r="5.4"/><circle cx="68" cy="81.2" r="5.4"/><circle cx="50" cy="86" r="5.4"/><circle cx="32" cy="81.2" r="5.4"/><circle cx="18.8" cy="68" r="5.4"/><circle cx="14" cy="50" r="5.4"/><circle cx="18.8" cy="32" r="5.4"/><circle cx="32" cy="18.8" r="5.4"/>
+      </g>
+      <path transform="translate(50 50) scale(13)" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="#FFCC00"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/it/" aria-label="Federalise Europe, home"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
+  <a class="top-cta" href="/it/#join" data-track="Add your star click" data-track-place="quiz page header"><svg aria-hidden="true"><use href="#star"/></svg>Aggiungi la tua stella</a>
+</header>
+<main class="doc quiz" id="quiz">
+  <p class="crumbs"><a href="/it/">Federalise Europe</a> / Quiz</p>
+  <div id="qFriend" class="q-friend" hidden></div>
+  <section id="qIntro">
+    <h1>Quanto <em>sei federalista?</em></h1>
+    <p id="qIntroText">Dieci affermazioni su come dovrebbe essere governata l'Europa. Indica quanto sei d'accordo con ciascuna. Non ci sono risposte giuste e nessuno vede le tue risposte: restano nel tuo browser.</p>
+    <p class="fine" id="qTime">Circa due minuti</p>
+    <button class="q-btn" id="qStart" type="button"><svg aria-hidden="true"><use href="#star"/></svg><span>Inizia il quiz</span></button>
+    <div class="short q-who"><b class="lbl" id="qWhoH">Chi ha realizzato questo quiz</b><p id="qWhoT">Federalise Europe è una campagna per un'Europa federale, quindi abbiamo un punto di vista. Abbiamo scritto le affermazioni in modo equo verso entrambe le parti, e ognuna indica, con la sua fonte, cosa dicono le regole oggi. Se pensi che un'affermazione sia di parte o che un dato sia sbagliato, scrivici a hello@federalise.eu e lo correggeremo.</p></div>
+    <noscript><p>Questo quiz richiede JavaScript. Le nostre <a href="/questions/">domande e risposte</a> (in inglese) coprono gli stessi temi senza.</p></noscript>
+  </section>
+  <section id="qAsk" hidden aria-live="polite">
+    <div class="q-bar"><span id="qCount"></span><div class="q-track"><i id="qFill"></i></div></div>
+    <h2 id="qText" tabindex="-1"></h2>
+    <div class="q-opts" id="qOpts" role="group" aria-labelledby="qText"></div>
+    <div class="q-nav"><button class="q-link" id="qBack" type="button"></button><button class="q-link" id="qSkip" type="button"></button></div>
+    <details class="q-fact" id="qFact"><summary id="qFactH"></summary><p id="qFactT"></p><p class="fine" id="qFactS"></p></details>
+  </section>
+  <section id="qResult" hidden>
+    <p class="q-kicker" id="rKicker"></p>
+    <h1 id="rLine" tabindex="-1"></h1>
+    <div class="q-meter" role="img" id="rMeter"><i id="rDot"></i></div>
+    <div class="q-scale"><span>0%</span><span>100%</span></div>
+    <h2 id="rBand"></h2>
+    <p id="rBandText"></p>
+    <p class="fine" id="rSkipped"></p>
+    <h2 id="rShareH"></h2>
+    <div class="q-share">
+      <button class="q-btn" id="shImg" type="button"></button>
+      <a class="q-btn alt" id="shWa" rel="noopener" target="_blank"></a>
+      <button class="q-btn alt" id="shLink" type="button"></button>
+    </div>
+    <p class="form-msg" id="shMsg" role="status" aria-live="polite"></p>
+    <div class="next q-cta"><h2 id="rCtaH"></h2><p id="rCtaP"></p><a class="btn-gold" id="rCta" href="/it/?utm_source=quiz&amp;utm_medium=result#join" data-track="Quiz sign-up click" data-track-goal="1"><svg aria-hidden="true" width="16" height="16"><use href="#star"/></svg><span></span></a></div>
+    <h2 id="rAnsH"></h2>
+    <ol class="q-review" id="rReview"></ol>
+    <details class="q-how"><summary id="rHowH"></summary><p id="rHowT"></p></details>
+    <p><button class="q-link" id="rRetake" type="button"></button></p>
+    <p class="fine" id="rWho"></p>
+  </section>
+  <p class="form-msg err" id="qErr" hidden></p>
+</main>
+<footer>
+  <div class="foot-grid">
+    <div class="foot-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span>Federalise<br>Europe</span></div>
+    <p class="disclaimer">Una campagna civica indipendente. Non affiliata né sostenuta dall'Unione europea o da alcuna delle sue istituzioni.</p>
+    <p class="imprint">Pubblicato da Federalise Europe. Contatti: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="/privacy.html">Privacy (in inglese)</a></p>
+    <div class="foot-meta"><span>federalise.eu</span><span><a href="/it/#veto">Il veto</a> · <a href="/it/map/">Mappa delle stelle</a> · <a href="/it/#join">Unisciti</a> · <a href="/questions/">Domande (in inglese)</a></span><span>© 2026 Federalise Europe</span></div>
+  </div>
+</footer>
+<script src="/assets/config.js"></script>
+<script src="/assets/quiz.js" defer></script>
+</body>
+</html>
