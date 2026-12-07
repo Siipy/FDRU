@@ -1,0 +1,36 @@
+/* The open letter (/petition/). Only loaded there. */
+.petition .lede{font-size:1.15em;color:#fff;margin:0 0 28px}
+.pt-count{margin:0 0 34px;max-width:520px}
+.pt-count[hidden]{display:none}
+.pt-n{margin:0;display:grid;line-height:1}
+.pt-n span{font-family:var(--display);font-weight:800;font-size:clamp(48px,7vw,84px);letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
+.pt-n small{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-top:10px}
+.pt-bar{height:4px;margin-top:20px;background:var(--hair);border-radius:4px;overflow:hidden}
+.pt-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:inherit;transition:width 1.6s var(--ease)}
+.pt-sub{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.7)}
+.pt-letter{margin:0 0 44px;padding:26px 28px;border-left:3px solid var(--gold);background:rgba(0,23,77,.45);border-radius:0 12px 12px 0}
+.pt-letter p,.pt-letter li{color:#fff}
+.pt-letter p:first-child{margin-top:0}
+.pt-letter p:last-child{margin-bottom:0}
+.pt-letter ol{padding-left:1.3em;margin:14px 0}
+.pt-letter li{margin:8px 0}
+.pt-form{display:grid;gap:18px;max-width:640px}
+.pt-form h2{margin:0}
+.pt-form fieldset{border:1px solid var(--hair);border-radius:10px;padding:14px 16px;margin:0;display:grid;gap:12px}
+.pt-form legend{padding:0 8px;font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pt-form .check .opt{font-size:16px;line-height:1.4;color:#fff}
+.pt-form label>span:first-child:not(.opt):not(.consent-text){display:block;font-family:var(--display);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin-bottom:6px}
+.pt-form .req>span:first-child::after{content:" *";color:var(--gold)}
+.pt-form .submit{background:var(--gold);color:var(--ink);justify-self:start}
+.pt-form .submit:hover{background:#fff}
+.pt-form .submit svg{width:18px;height:18px}
+.pt-done{max-width:640px}
+.pt-done h3{margin:28px 0 10px}
+.pt-done .btn-gold{display:inline-flex;margin:6px 8px 0 0;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:700;font-size:14px;text-decoration:none}
+.pt-done .btn-gold:hover{background:#fff}
+.pt-recent{margin-top:56px;max-width:640px}
+.pt-recent ul{list-style:none;padding:0;margin:14px 0 0}
+.pt-recent li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--hair);color:#fff}
+.pt-recent li small{color:var(--mist);white-space:nowrap}
+.pt-fine{margin-top:48px;max-width:640px}
+@media (prefers-reduced-motion:reduce){.pt-bar i{transition:none}}
