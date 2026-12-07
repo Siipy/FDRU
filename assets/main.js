@@ -281,6 +281,30 @@ const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
 // back are now stopped here, before the analytics script sees them, and logged as "Sign-up blocked"
 // with the reason. "Form submitted" now means a sign-up that was actually sent to the database.
 // (A window capture listener runs before analytics.js's document listener.)
+/* Country box. Pre-filled from the visitor's connection (the database answers with a country code only),
+   so a VPN can't silently give a wrong country; the member can change it or choose not to say.
+   If the database can't say (supabase/member-country-choice.sql not run yet), the box stays hidden
+   and sign-up works the old way. */
+const countrySel=$('#j-country'),countryBox=$('#countryField');
+let countryGuess='',countryReady=false;
+(function(){
+  if(!countrySel||!window.empDb||!window.empDb.ready)return;
+  const ALL='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  let dn=null;try{dn=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'})}catch(_){}
+  const nm=c=>c==='XK'?'Kosovo':(dn&&dn.of(c))||c;
+  const loc=document.documentElement.lang||'en';
+  const list=ALL.map(c=>[c,nm(c)]).sort((a,b)=>a[1].localeCompare(b[1],loc));
+  window.empDb.visitorCountry().then(code=>{
+    code=String(code||'').toUpperCase();
+    if(!/^[A-Z]{2}$/.test(code)||!ALL.includes(code))code='';
+    countryGuess=code;
+    const add=(v,txt,sel)=>{const o=document.createElement('option');o.value=v;o.textContent=txt;if(sel)o.setAttribute('selected','');countrySel.appendChild(o)};
+    list.forEach(([c,n])=>add(c,n,c===code));
+    add('ZZ',t('js.countryNone'),!code); // "prefer not to say": nothing is stored
+    countryBox.hidden=false;countryReady=true;
+  }).catch(()=>{}); // not set up yet, or offline: leave the box hidden
+  countrySel.addEventListener('change',()=>{if(window.track)window.track('Sign-up country changed',{to:countrySel.value==='ZZ'?'none':(countrySel.value===countryGuess?'same':'other')})});
+})();
 const blocked=reason=>{if(window.track)window.track('Sign-up blocked',{reason})};
 addEventListener('submit',e=>{
   if(e.target!==form)return;
@@ -304,10 +328,10 @@ form.addEventListener('submit',async e=>{
   const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
   fbtn.disabled=true;say(t('js.adding'));
   const code=newCode();
-  try{await window.empDb.join(email,first,consentText,code,invitedBy)}
+  try{await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined)}
   catch(err){fbtn.disabled=false;say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
   fbtn.disabled=false;say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no'},true);
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},true);
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());

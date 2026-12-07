@@ -16,15 +16,27 @@ window.empDb = (function () {
   }
   return {
     ready,
-    // inviteCode: this member's own new code; invitedBy: the code of the link they arrived on.
-    // If the database doesn't have invite links yet (supabase/referrals.sql in Siipy/emp), it
-    // answers 404 and the sign-up is sent again the old way, so nobody is ever turned away.
-    join: (email, firstName, consentText, inviteCode, invitedBy) => {
+    // inviteCode: this member's own new code; invitedBy: the code of the link they arrived on;
+    // country: the two-letter code the member confirmed on the form ("ZZ" = prefer not to say).
+    // Each newer argument is dropped if the database doesn't know it yet (it answers 404 for an
+    // unknown argument), so nobody is ever turned away: first without country (supabase/
+    // member-country-choice.sql in Siipy/emp), then without invite links (referrals.sql).
+    join: async (email, firstName, consentText, inviteCode, invitedBy, country) => {
       const base = { p_campaign: cfg.campaign, p_email: email, p_first_name: firstName, p_consent_text: consentText };
-      if (!inviteCode && !invitedBy) return rpc("join_campaign", base);
-      return rpc("join_campaign", Object.assign({ p_invite_code: inviteCode || null, p_invited_by: invitedBy || null }, base))
-        .catch(e => { if (e.message === "http-404") return rpc("join_campaign", base); throw e; });
+      const withInvite = (inviteCode || invitedBy) ? Object.assign({ p_invite_code: inviteCode || null, p_invited_by: invitedBy || null }, base) : base;
+      const tries = [];
+      if (country) tries.push(Object.assign({ p_country: country }, withInvite));
+      tries.push(withInvite);
+      if (withInvite !== base) tries.push(base);
+      for (let i = 0; i < tries.length; i++) {
+        try { return await rpc("join_campaign", tries[i]); }
+        catch (e) { if (e.message !== "http-404" || i === tries.length - 1) throw e; }
+      }
     },
+    // Two-letter country of the visitor's connection (only the country, never the IP address), or null.
+    // Needs supabase/member-country-choice.sql in Siipy/emp; until it is run this answers 404 and
+    // the sign-up form hides its country box.
+    visitorCountry: () => rpc("visitor_country", {}),
     // The "Join the team" form (federalise.eu/help/). Needs supabase/helpers.sql in Siipy/emp.
     helper: h => rpc("join_helper", { p_campaign: cfg.campaign, p_name: h.name, p_email: h.email, p_country: h.country || null, p_skills: h.skills, p_message: h.message || null, p_consent_text: h.consentText }),
     invites: code => rpc("invite_count", { p_code: code }),
