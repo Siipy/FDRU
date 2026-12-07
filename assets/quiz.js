@@ -17,7 +17,7 @@
 
   async function init() {
     try { D = lang === "en" ? await load("en") : await load(lang).catch(() => load("en")); }
-    catch (_) { const e = $("#qErr"); e.hidden = false; e.textContent = lang === "fr" ? "Le quiz n'a pas pu se charger. Veuillez actualiser la page." : "The quiz couldn't load. Please refresh the page."; return; }
+    catch (_) { const e = $("#qErr"); e.hidden = false; e.textContent = ({ fr: "Le quiz n'a pas pu se charger. Veuillez actualiser la page.", nl: "De quiz kon niet worden geladen. Vernieuw de pagina.", es: "No se ha podido cargar el test. Actualiza la página.", de: "Das Quiz konnte nicht geladen werden. Bitte lade die Seite neu.", it: "Impossibile caricare il quiz. Aggiorna la pagina." })[lang] || "The quiz couldn't load. Please refresh the page."; return; }
     U = D.ui; Q = D.questions;
     text("qIntroText", U.intro); text("qTime", U.time); text("qWhoH", U.whoH); text("qWhoT", U.whoText);
     $("#qStart span").textContent = U.start;

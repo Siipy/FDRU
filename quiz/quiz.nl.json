@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Hoe federaal ben jij?",
+    "intro": "Tien stellingen over hoe Europa bestuurd zou moeten worden. Geef bij elke stelling aan in hoeverre je het ermee eens bent. Er zijn geen goede of foute antwoorden, en niemand ziet wat je invult: je antwoorden blijven in je browser.",
+    "start": "Start de quiz",
+    "time": "Ongeveer twee minuten",
+    "of": "{n} van {total}",
+    "agree5": "Helemaal eens",
+    "agree4": "Eens",
+    "agree3": "Neutraal",
+    "agree2": "Oneens",
+    "agree1": "Helemaal oneens",
+    "skip": "Weet ik niet, overslaan",
+    "skipped": "Overgeslagen",
+    "back": "Terug",
+    "fact": "Wat de regels nu zeggen",
+    "source": "Bron",
+    "resultKicker": "Je uitslag",
+    "resultLine": "Je bent voor {pct}% federalist",
+    "resultSkipped": "Je hebt {n} van de {total} stellingen overgeslagen, dus de uitslag is gebaseerd op de rest.",
+    "tooFew": "Je hebt te veel stellingen overgeslagen voor een eerlijke uitslag. Probeer het opnieuw en beantwoord er minstens vijf.",
+    "scale": "Van 0% (beslissingen blijven bij de nationale regeringen) tot 100% (beslissingen gaan naar de Europese instellingen).",
+    "howScored": "Zo wordt je score berekend",
+    "howScoredText": "Elk antwoord levert 0 tot 4 punten op in federale richting. Vier van de tien stellingen zijn bewust andersom geformuleerd, zodat je score niet stijgt als je het overal mee eens bent. Je score is je totaal als percentage van het maximum dat je kon halen op de stellingen die je hebt beantwoord.",
+    "yourAnswers": "Je antwoorden, en de argumenten van de andere kant",
+    "otherSide": "Het sterkste argument van de andere kant",
+    "youSaid": "Jouw antwoord",
+    "shareH": "Deel je uitslag",
+    "shareText": "Ik ben voor {pct}% federalist. Hoe federaal ben jij?",
+    "shareImage": "Deel als afbeelding",
+    "shareLink": "Link kopiëren",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link gekopieerd",
+    "downloaded": "Afbeelding opgeslagen",
+    "retake": "Doe de quiz opnieuw",
+    "friend": "Een vriend scoorde {pct}%. Waar kom jij uit?",
+    "ctaH": "Wil jij een Europa waar burgers beslissen?",
+    "ctaP": "Federalise Europe is een onafhankelijke burgercampagne voor een democratisch, federaal Europa. Je ster toevoegen kost tien seconden.",
+    "ctaBtn": "Voeg je ster toe",
+    "whoH": "Wie heeft deze quiz gemaakt",
+    "whoText": "Federalise Europe voert campagne voor een federaal Europa, dus we hebben een standpunt. We hebben de stellingen zo geschreven dat ze eerlijk zijn voor beide kanten, en bij elke stelling staat met bron wat de regels nu zijn. Vind je een stelling gekleurd of klopt een feit niet? Laat het ons weten via hello@federalise.eu, dan passen we het aan.",
+    "loadError": "De quiz kon niet worden geladen. Vernieuw de pagina.",
+    "bands": [
+      { "max": 20, "name": "Overtuigd nationaal", "text": "Je wilt dat beslissingen bij de nationale regeringen en parlementen blijven, en je bent huiverig om meer aan Brussel over te dragen." },
+      { "max": 40, "name": "Neigt naar nationaal", "text": "Je houdt de meeste macht liever in eigen land, met Europese samenwerking waar landen daar zelf voor kiezen." },
+      { "max": 60, "name": "In het midden", "text": "Je ziet argumenten aan beide kanten. Sommige dingen werken het best samen, andere dichter bij huis." },
+      { "max": 80, "name": "Neigt naar federaal", "text": "Je vindt dat Europa bij de grote kwesties als één geheel moet kunnen optreden, met duidelijkere democratische controle." },
+      { "max": 100, "name": "Overtuigd federaal", "text": "Je wilt dat Europa wordt bestuurd als één democratie, waarin nationale veto's plaatsmaken voor stemmingen." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Over buitenlands beleid en sancties zou de EU bij meerderheid moeten beslissen, ook als de regering van een land het er niet mee eens is.",
+      "reverse": false,
+      "fact": "Nu moeten alle 27 regeringen met deze besluiten instemmen (eenparigheid van stemmen), dus elk land kan ze blokkeren. De meeste andere EU-wetten worden aangenomen met gekwalificeerde meerderheid: minstens 55% van de landen, die samen minstens 65% van de EU-bevolking vertegenwoordigen.",
+      "source": { "label": "Artikelen 24 en 31 VEU; artikel 16 VEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Het buitenlands beleid van een land is verweven met zijn veiligheid en geschiedenis. Een regering die wordt overstemd over sancties of oorlog, kan gedwongen worden beleid te steunen dat haar kiezers afwijzen, en dat kan de Unie breken."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Elk land zou een veto moeten houden over EU-brede belastingregels.",
+      "reverse": true,
+      "fact": "Voor Europese belastingregels, zoals de harmonisatie van de btw, is nu eenparigheid van stemmen nodig. Landen bepalen nog steeds zelf hun tarieven voor inkomsten- en vennootschapsbelasting, tenzij ze allemaal instemmen met een wijziging daarvan.",
+      "source": { "label": "Artikelen 113 en 115 VWEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Met belastingen betaalt een land zijn scholen, ziekenhuizen en pensioenen. Kiezers verwachten dat hun eigen parlement daarover beslist, en belastingconcurrentie houdt regeringen scherp."
+    },
+    {
+      "id": "defence",
+      "text": "Defensie zou een nationale verantwoordelijkheid moeten blijven, waarbij landen alleen samenwerken als ze daar zelf voor kiezen.",
+      "reverse": true,
+      "fact": "De EU heeft geen eigen leger. 23 van de 27 lidstaten zijn lid van de NAVO, en over defensie beslist elk land zelf; EU-landen kunnen vrijwillig samenwerken aan defensieprojecten.",
+      "source": { "label": "Artikel 42 VEU; lijst van NAVO-lidstaten", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Jonge mensen ten strijde sturen is de zwaarste beslissing die een staat kan nemen. Velen vinden dat die alleen aan een nationaal parlement verantwoording moet afleggen, en de NAVO zorgt al voor collectieve verdediging."
+    },
+    {
+      "id": "commission-president",
+      "text": "Het hoofd van de uitvoerende macht van de EU, de voorzitter van de Commissie, zou democratisch gekozen moeten worden, rechtstreeks door de kiezers of door het gekozen Europees Parlement, in plaats van te worden aangewezen door nationale leiders.",
+      "reverse": false,
+      "fact": "Nu dragen de nationale leiders in de Europese Raad de voorzitter van de Commissie voor, en het Europees Parlement keurt de kandidaat goed of af. Kiezers kiezen de voorzitter niet rechtstreeks.",
+      "source": { "label": "Artikel 17 VEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Nationale leiders zijn zelf gekozen, en hun zeggenschap houdt de Commissie verantwoordelijk tegenover de landen die haar besluiten moeten uitvoeren. Een voorzitter die door het Parlement of via een Europese verkiezing wordt gekozen, kan met hen in botsing komen of minder verantwoording afleggen aan kleinere landen."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Het Europees Parlement zou zelf wetten moeten kunnen voorstellen, zoals nationale parlementen dat kunnen.",
+      "reverse": false,
+      "fact": "Alleen de Europese Commissie kan formeel EU-wetten voorstellen. Het Parlement en de Raad kunnen haar daarom vragen, maar kunnen het voorstel niet zelf schrijven.",
+      "source": { "label": "Artikel 17 VEU; artikel 225 VWEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Als één orgaan de wetten voorstelt, blijven ze samenhangend en gericht op de Unie als geheel. Een parlement van 700 leden zou moeite hebben om evenwichtige wetgeving op te stellen."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Beslissingen zouden waar mogelijk op nationaal niveau genomen moeten worden, ook als de EU dan minder doet aan grensoverschrijdende problemen zoals klimaat of migratie.",
+      "reverse": true,
+      "fact": "Volgens het subsidiariteitsbeginsel treedt de EU nu al alleen op als de doelen niet goed genoeg door de lidstaten zelf kunnen worden bereikt.",
+      "source": { "label": "Artikel 5 VEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Grensoverschrijdende problemen kan één land niet alleen oplossen, en 27 verschillende regelingen leiden tot gaten en vertraging. Samen optreden is vaak de enige manier om resultaat te boeken."
+    },
+    {
+      "id": "own-taxes",
+      "text": "De EU zou zelf belastingen moeten kunnen heffen, in plaats van vooral afhankelijk te zijn van bijdragen van nationale regeringen.",
+      "reverse": false,
+      "fact": "De EU-begroting is ongeveer 1% van de gezamenlijke economie van de EU. Ze wordt betaald uit douanerechten, een deel van de btw, een heffing op plastic en bijdragen van nationale regeringen. Voor een andere financiering zijn alle 27 regeringen nodig, plus nationale ratificatie.",
+      "source": { "label": "EU-begroting: waar het geld vandaan komt", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Belasting heffen bij burgers is de kern van de macht van een staat. Als nationale regeringen het geld niet meer in handen hebben, kunnen kiezers niemand meer ter verantwoording roepen voor hoe het wordt uitgegeven."
+    },
+    {
+      "id": "court-last-word",
+      "text": "De eigen grondwet en rechters van een land zouden altijd het laatste woord moeten hebben boven het EU-recht.",
+      "reverse": true,
+      "fact": "Het Hof van Justitie van de EU oordeelt sinds 1964 dat het EU-recht voorrang heeft op nationaal recht. Sommige nationale constitutionele hoven aanvaarden dat alleen binnen grenzen.",
+      "source": { "label": "Costa/ENEL (1964), zaak 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Als nationaal recht opzij kan worden gezet zodra het EU-recht iets anders zegt, verliest de eigen grondwet van burgers haar betekenis. Het laatste woord hoort te liggen bij het volk en bij de rechters die de kiezers hebben gekozen."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Voor een wijziging van de EU-verdragen zou de instemming van een meerderheid genoeg moeten zijn, niet van ieder afzonderlijk land.",
+      "reverse": false,
+      "fact": "Voor een verdragswijziging moeten nu alle regeringen instemmen, en daarna moet elk land die ratificeren, soms via een referendum.",
+      "source": { "label": "Artikel 48 VEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "De verdragen zijn de afspraken waar elk land voor heeft getekend. Als een meerderheid ze mag herschrijven, kunnen veranderingen worden opgelegd aan een land dat er nooit mee instemde, en dat land kan dan alleen nog uittreden."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Een eventuele nieuwe Europese grondwet zou met directe betrokkenheid van burgers moeten worden opgesteld, niet alleen door regeringen.",
+      "reverse": false,
+      "fact": "De Conferentie over de toekomst van Europa (2021–2022) bracht burgers en politici samen en leverde 49 voorstellen op. Over elke verdragswijziging moeten de regeringen het nog steeds eens worden.",
+      "source": { "label": "Conferentie over de toekomst van Europa, eindverslag", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Gekozen regeringen en parlementen vertegenwoordigen de burgers al, en grondwetten worden van oudsher door hen geschreven. Een burgerberaad is lastig echt representatief te maken, en het kan gekozen organen vertragen of omzeilen."
+    }
+  ]
+}
