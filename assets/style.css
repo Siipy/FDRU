@@ -210,6 +210,32 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .foot-meta a{text-decoration:none}
 .foot-meta a:hover{color:var(--gold)}
 
+/* header links to the quiz, open letter and countries: wide screens only, the gold button stays the loudest thing */
+.top-nav{display:none;gap:22px;align-items:center;margin-right:10px}
+.top-nav a{font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.06em;text-decoration:none;color:var(--mist);transition:color .3s}
+.top-nav a:hover{color:var(--gold)}
+@media (min-width:1080px){.top-nav{display:flex}}
+
+/* EXPLORE: three quiet doors between the asks and the sign-up */
+.explore{padding:clamp(20px,6vh,70px) var(--pad) clamp(70px,12vh,140px);max-width:calc(1200px + 2 * var(--pad))}
+.explore-h{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,56px);line-height:1;letter-spacing:-.04em;margin:0 0 clamp(26px,4vh,44px)}
+.explore-h em{font-size:1.12em}
+.explore-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(18px,2.4vw,40px)}
+.explore-list a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-top:1px solid var(--hair);padding:22px 0 8px;transition:border-color .3s}
+.explore-list h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+.explore-list p{margin:0 0 18px;color:var(--mist);font-size:.92em;max-width:30ch}
+.explore-list .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.02em;color:var(--gold)}
+.explore-list .go svg{width:13px;height:13px;transition:transform .6s var(--ease)}
+.explore-list a:hover{border-color:var(--gold)}
+.explore-list a:hover .go svg{transform:rotate(144deg)}
+.explore-list a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (max-width:760px){
+  .explore-list{grid-template-columns:1fr}
+  .explore-list a{padding:20px 0 6px}
+  .explore-list p{max-width:none;margin-bottom:12px}
+  .explore-list li{margin-bottom:6px}
+}
+
 /* PHONE */
 @media (max-width:760px){
   .brand{font-size:10.5px;gap:10px}
