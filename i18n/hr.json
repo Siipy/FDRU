@@ -67,9 +67,9 @@
   "f.name": "Ime (neobavezno)",
   "f.namePh": "Ana",
   "f.email": "E-pošta",
-  "f.consent": "Članstvo uključuje novosti o kampanji e-poštom, otprilike svaka dva tjedna. Odjava jednim klikom, u bilo kojem trenutku.",
+  "f.consent": "Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako se odlučiš postati član, da ti šaljemo e-poštu o kampanji. Nikada ih ne dijelimo niti prodajemo.",
   "f.submit": "Postani zvijezda",
-  "f.fine": "Besplatno, a adresu koristimo samo za poruke o ovoj kampanji. Tvoje podatke nikad ne dijelimo niti prodajemo. <a href=\"privacy.html\">Pravila privatnosti (na engleskom)</a>.",
+  "f.fine": "Besplatno. Skini svoju zvijezdu bilo kada: <a href=\"remove-star.html\">ukloni moju zvijezdu</a>. <a href=\"privacy.html\">Pravila privatnosti (na engleskom)</a>.",
   "done.h": "Tvoja zvijezda sja.",
   "done.p": "Nebo se puni zvijezdu po zvijezdu. Zamoli nekoga da doda svoju.",
   "b.share": "Podijeli",
@@ -128,5 +128,11 @@
   "js.invited": "Ovamo te poslao prijatelj. Dodaj svoju zvijezdu pokraj njegove.",
   "js.inviteNote": "Svatko tko se pridruži preko tvojih poveznica računa se tebi. Svoj broj vidi bilo kad na {link}",
   "js.mineTitle": "Zvijezde dodane preko tvoje poveznice: {n}",
-  "js.mineNone": "Preko tvoje poveznice još nema zvijezda. Pošalji je trojici ljudi."
+  "js.mineNone": "Preko tvoje poveznice još nema zvijezda. Pošalji je trojici ljudi.",
+  "f.why": "Zašto tvoj e-mail? Svaka zvijezda je jedna stvarna osoba, pa tražimo jedan e-mail po zvijezdi. Ako samo dodaš svoju zvijezdu, nikada ti ne pišemo.",
+  "f.star": "Dodaj moju zvijezdu",
+  "f.starNote": "Tvoja zvijezda ide na kartu. Ne šaljemo ti e-poštu.",
+  "f.member": "Dodaj moju zvijezdu i postani član",
+  "f.memberNote": "Isto, plus novosti kampanje e-poštom otprilike svaka dva tjedna. Prvo ti šaljemo poveznicu za potvrdu. Odjava jednim klikom: tvoja zvijezda ostaje na karti.",
+  "js.doneConfirm": "Još jedan korak: poslali smo ti poveznicu e-poštom. Klikni na nju za potvrdu i tvoja zvijezda ulazi na kartu i popis."
 }

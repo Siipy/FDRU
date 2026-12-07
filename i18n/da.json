@@ -67,9 +67,9 @@
   "f.name": "Fornavn (valgfrit)",
   "f.namePh": "Freja",
   "f.email": "E-mail",
-  "f.consent": "Medlemskab inkluderer nyheder om kampagnen på e-mail, cirka hver anden uge. Afmeld dig med ét klik, når som helst.",
+  "f.consent": "Når du tilmelder dig, registreres din støtte til en politisk sag, hvilket er følsomme personoplysninger. Vi bruger dem kun til at sætte din stjerne på kortet og, hvis du vælger at blive medlem, til at skrive til dig om kampagnen. Vi deler eller sælger dem aldrig.",
   "f.submit": "Bliv en stjerne",
-  "f.fine": "Gratis, og bruges kun til at skrive til dig om denne kampagne. Vi deler eller sælger aldrig dine oplysninger. <a href=\"privacy.html\">Privatlivspolitik (på engelsk)</a>.",
+  "f.fine": "Gratis. Tag din stjerne ned når som helst: <a href=\"remove-star.html\">fjern min stjerne</a>. <a href=\"privacy.html\">Privatlivspolitik (på engelsk)</a>.",
   "done.h": "Din stjerne lyser.",
   "done.p": "En himmel fyldes én stjerne ad gangen. Bed nogen om at tilføje deres.",
   "b.share": "Del",
@@ -128,5 +128,11 @@
   "js.invited": "En ven sendte dig hertil. Tilføj din stjerne ved siden af deres.",
   "js.inviteNote": "Alle, der kommer med via dine links, tæller som dine. Se dit tal når som helst på {link}",
   "js.mineTitle": "Stjerner tilføjet via dit link: {n}",
-  "js.mineNone": "Ingen stjerner via dit link endnu. Send det til tre personer."
+  "js.mineNone": "Ingen stjerner via dit link endnu. Send det til tre personer.",
+  "f.why": "Hvorfor din e-mail? Hver stjerne er ét rigtigt menneske, så vi beder om én e-mail pr. stjerne. Hvis du kun tilføjer din stjerne, skriver vi aldrig til dig.",
+  "f.star": "Tilføj min stjerne",
+  "f.starNote": "Din stjerne kommer på kortet. Vi sender dig ingen e-mails.",
+  "f.member": "Tilføj min stjerne og bliv medlem",
+  "f.memberNote": "Det samme, plus nyt fra kampagnen på e-mail cirka hver anden uge. Vi sender dig først et link til bekræftelse. Afmeld med ét klik: din stjerne bliver på kortet.",
+  "js.doneConfirm": "Ét trin mere: vi har sendt dig et link på e-mail. Klik på det for at bekræfte, så kommer din stjerne på kortet og på listen."
 }

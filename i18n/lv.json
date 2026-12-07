@@ -67,9 +67,9 @@
   "f.name": "Vārds (nav obligāts)",
   "f.namePh": "Laura",
   "f.email": "E-pasts",
-  "f.consent": "Dalība ietver kampaņas jaunumus e-pastā aptuveni reizi divās nedēļās. Atrakstīties var jebkurā brīdī ar vienu klikšķi.",
+  "f.consent": "Pievienojoties tiek reģistrēts jūsu atbalsts politiskam mērķim, kas ir sensitīvi personas dati. Mēs tos izmantojam tikai, lai novietotu jūsu zvaigzni kartē un, ja izvēlēsieties kļūt par biedru, lai sūtītu e-pastus par kampaņu. Mēs tos nekad nedalāmies ar citiem un nepārdodam.",
   "f.submit": "Kļūsti par zvaigzni",
-  "f.fine": "Bez maksas, un tikai lai rakstītu tev par šo kampaņu. Mēs nekad nenododam un nepārdodam tavus datus. <a href=\"privacy.html\">Privātuma politika (angļu valodā)</a>.",
+  "f.fine": "Bez maksas. Noņemiet savu zvaigzni jebkurā laikā: <a href=\"remove-star.html\">noņemt manu zvaigzni</a>. <a href=\"privacy.html\">Privātuma politika (angļu valodā)</a>.",
   "done.h": "Tava zvaigzne mirdz.",
   "done.p": "Debesis piepildās zvaigzni pa zvaigznei. Palūdz kādu pievienot savu.",
   "b.share": "Dalīties",
@@ -128,5 +128,11 @@
   "js.invited": "Tevi šeit atsūtīja draugs. Pievieno savu zvaigzni blakus viņējai.",
   "js.inviteNote": "Ikviens, kas pievienojas ar tavām saitēm, tiek pieskaitīts tev. Savu skaitu vari redzēt jebkurā laikā: {link}",
   "js.mineTitle": "Ar tavu saiti pievienotās zvaigznes: {n}",
-  "js.mineNone": "Ar tavu saiti vēl nav nevienas zvaigznes. Nosūti to trim cilvēkiem."
+  "js.mineNone": "Ar tavu saiti vēl nav nevienas zvaigznes. Nosūti to trim cilvēkiem.",
+  "f.why": "Kāpēc jūsu e-pasts? Katra zvaigzne ir viens īsts cilvēks, tāpēc lūdzam vienu e-pastu uz zvaigzni. Ja pievienosiet tikai savu zvaigzni, mēs jums nekad nerakstīsim.",
+  "f.star": "Pievienot manu zvaigzni",
+  "f.starNote": "Jūsu zvaigzne nonāk kartē. Mēs jums nesūtām e-pastus.",
+  "f.member": "Pievienot manu zvaigzni un kļūt par biedru",
+  "f.memberNote": "Tas pats, plus kampaņas jaunumi e-pastā apmēram reizi divās nedēļās. Vispirms nosūtīsim apstiprinājuma saiti. Atrakstīties var ar vienu klikšķi: jūsu zvaigzne paliek kartē.",
+  "js.doneConfirm": "Vēl viens solis: mēs nosūtījām jums saiti e-pastā. Noklikšķiniet uz tās, lai apstiprinātu, un jūsu zvaigzne parādīsies kartē un sarakstā."
 }

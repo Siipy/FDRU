@@ -67,9 +67,9 @@
   "f.name": "Krstné meno (nepovinné)",
   "f.namePh": "Zuzana",
   "f.email": "E-mail",
-  "f.consent": "Členstvo zahŕňa novinky o kampani e-mailom, približne raz za dva týždne. Odhlásiť sa môžete kedykoľvek jedným kliknutím.",
+  "f.consent": "Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak sa rozhodneš stať sa členom, na posielanie e-mailov o kampani. Nikdy ich nezdieľame ani nepredávame.",
   "f.submit": "Staň sa hviezdou",
-  "f.fine": "Zadarmo a len na to, aby sme ti písali o tejto kampani. Tvoje údaje nikdy nezdieľame ani nepredávame. <a href=\"privacy.html\">Zásady ochrany súkromia (po anglicky)</a>.",
+  "f.fine": "Zadarmo. Svoju hviezdu môžeš kedykoľvek zložiť: <a href=\"remove-star.html\">odstrániť moju hviezdu</a>. <a href=\"privacy.html\">Zásady ochrany súkromia (po anglicky)</a>.",
   "done.h": "Tvoja hviezda svieti.",
   "done.p": "Nebo sa plní hviezdu po hviezde. Požiadaj niekoho, nech pridá svoju.",
   "b.share": "Zdieľať",
@@ -128,5 +128,11 @@
   "js.invited": "Poslal ťa sem priateľ. Pridaj svoju hviezdu vedľa jeho.",
   "js.inviteNote": "Každý, kto sa pridá cez tvoje odkazy, sa počíta tebe. Svoj počet uvidíš kedykoľvek na {link}",
   "js.mineTitle": "Hviezdy pridané cez tvoj odkaz: {n}",
-  "js.mineNone": "Cez tvoj odkaz zatiaľ nepribudla žiadna hviezda. Pošli ho trom ľuďom."
+  "js.mineNone": "Cez tvoj odkaz zatiaľ nepribudla žiadna hviezda. Pošli ho trom ľuďom.",
+  "f.why": "Prečo tvoj e-mail? Každá hviezda je jeden skutočný človek, preto žiadame jeden e-mail na hviezdu. Ak pridáš len svoju hviezdu, nikdy ti nenapíšeme.",
+  "f.star": "Pridať moju hviezdu",
+  "f.starNote": "Tvoja hviezda sa objaví na mape. Nepošleme ti žiadne e-maily.",
+  "f.member": "Pridať moju hviezdu a stať sa členom",
+  "f.memberNote": "To isté, plus novinky z kampane e-mailom približne každé dva týždne. Najprv ti pošleme potvrdzovací odkaz. Odhlásiš sa jedným kliknutím: tvoja hviezda zostane na mape.",
+  "js.doneConfirm": "Ešte jeden krok: poslali sme ti e-mailom odkaz. Klikni naň na potvrdenie a tvoja hviezda sa objaví na mape aj v zozname."
 }
