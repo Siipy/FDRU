@@ -453,6 +453,23 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bank-form .submit{justify-self:start;margin-top:0}
 .bank-form label.err input{border-color:#FF8A7A}
 
+/* referral badges and top-inviters board */
+.referral{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#fff}
+.referral[hidden]{display:none}
+.referral .badges{display:flex;flex-wrap:wrap;gap:10px}
+.referral .badge{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:10px 12px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;opacity:.5}
+.referral .badge b{font-size:22px;line-height:1}
+.referral .badge i{font-size:13px;font-style:normal}
+.referral .badge.on{opacity:1;border-color:var(--gold);color:var(--gold)}
+.referral .ref-next{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--mist)}
+.referral h4{margin:22px 0 8px;font-size:17px}
+.referral .board{margin:0;padding:0 0 0 22px;font-size:16px}
+.referral .board li{padding:4px 0}
+.referral .board em{margin-left:8px;font-style:normal;font-family:inherit;color:var(--mist)}
+.referral .ref-opt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.referral .ref-opt .ref-next{flex:1 0 100%;margin:0}
+.referral .ref-opt input{flex:1 1 160px;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit}
+.referral .ref-opt input[hidden]{display:none}
 /* SHAREABLE MEMBER CARD (assets/card.js) */
 .card-dlg{border:0;padding:0;background:transparent;color:#fff;max-width:min(94vw,460px);max-height:94vh;overflow:auto}
 .card-dlg::backdrop{background:rgba(0,12,40,.82)}
