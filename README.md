@@ -14,6 +14,9 @@ donate/                 "Support running costs" page (English only): bank detail
 assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
 contributor/            contributor dashboard for approved volunteer helpers (English only): sign in by emailed link, see their contributions with status, our feedback and a conversation thread, save drafts, edit and resend when changes are requested, pick open jobs, send translation or article drafts to a review queue. Never publishes. Needs supabase/contributions.sql, approval.sql and contributor-dashboard.sql in Siipy/emp and the redirect URL https://federalise.eu/contributor/ in Supabase Auth
 assets/contributor.js   sign-in, dashboard, editor, drafts, thread and submit logic; events "Contributor link requested", "Contribution sent", "Contribution draft saved", "Contribution reply sent" and others (listed at the top of the file)
+petition/               the open letter with a live signature counter (English only). Edit the wording in petition/index.html. Needs supabase/petition.sql in Siipy/emp
+assets/petition.js      counter, recent signers, sign form and thank-you; events "Petition form started", "Petition signed", "Petition sign blocked", "Petition sign failed", "Petition next step"
+assets/petition.css     styles for the letter page only
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 articles/               longer sourced explainers (English only), same look as questions/. Plain HTML: edit directly,
