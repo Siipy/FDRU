@@ -14,6 +14,8 @@ donate/                 "Support running costs" page (English only): bank detail
 assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
 contributor/            contributor dashboard for approved volunteer helpers (English only): sign in by emailed link, see their contributions with status, our feedback and a conversation thread, save drafts, edit and resend when changes are requested, pick open jobs, send translation or article drafts to a review queue. Never publishes. Needs supabase/contributions.sql, approval.sql and contributor-dashboard.sql in Siipy/emp and the redirect URL https://federalise.eu/contributor/ in Supabase Auth
 assets/contributor.js   sign-in, dashboard, editor, drafts, thread and submit logic; events "Contributor link requested", "Contribution sent", "Contribution draft saved", "Contribution reply sent" and others (listed at the top of the file)
+quiz/                   "How federal are you?" quiz (English). Ten statements, 5-point answers, score 0-100% with a share picture. All wording lives in quiz/quiz.en.json; to translate, add quiz/quiz.<code>.json with the same keys (ids, reverse flags and URLs unchanged) and the page picks it up from <html lang>. Events: Quiz start, Quiz question, Quiz complete, Quiz share, Quiz sign-up click, Quiz retake
+assets/quiz.js, quiz.css  the quiz logic and styles
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 articles/               longer sourced explainers (English only), same look as questions/. Plain HTML: edit directly,
