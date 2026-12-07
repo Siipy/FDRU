@@ -1,0 +1,75 @@
+{
+ "ui": {
+  "title": "Share kit",
+  "lead": "Free pictures and ready-to-post words to help people find the quiz. Download an image, copy a caption, post it. No sign-up.",
+  "sourceH": "Tag your links",
+  "sourceP": "Type the name of your group or newsletter (letters and numbers). It is added to every link below, so we can see how many visitors came from you.",
+  "sourceLabel": "Your name or group",
+  "sourcePh": "e.g. my-newsletter",
+  "sourceDefault": "share",
+  "linkH": "The link",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "copyFail": "Couldn't copy. Select the text and copy it by hand.",
+  "download": "Download",
+  "imagesH": "Pictures",
+  "textsH": "Words to copy",
+  "licenceH": "Free to share",
+  "licence": "These pictures and words are free to use, on any channel and for any group or audience. Please link to federalise.eu when you share them. Federalise Europe is an independent citizens' campaign, not tied to any party. Questions, or want it in another language? Write to hello@federalise.eu.",
+  "err": "The kit couldn't load. Please refresh the page.",
+  "brandLabel": "Federalise Europe, home",
+  "home": "/",
+  "homeName": "Federalise Europe",
+  "cta": "Add your star",
+  "ctaHref": "/#join",
+  "foot": "Federalise Europe"
+ },
+ "kits": [
+  {
+   "id": "quiz",
+   "title": "“How federal are you?” quiz",
+   "intro": "A two-minute quiz with ten statements on how Europe should be run. It shows what EU rules say today and the best argument for the other side. There are no right answers, and answers stay in the browser.",
+   "path": "/quiz/",
+   "images": [
+    {
+     "file": "/share/img/quiz-square-en.png",
+     "label": "Square, 1080 × 1080",
+     "use": "Instagram, Facebook, LinkedIn feed",
+     "w": 1080,
+     "h": 1080,
+     "alt": "Blue card reading: How federal are you? 10 statements, 2 minutes, no right answers. federalise.eu/quiz"
+    },
+    {
+     "file": "/share/img/quiz-story-en.png",
+     "label": "Story, 1080 × 1920",
+     "use": "Stories, Reels, TikTok",
+     "w": 1080,
+     "h": 1920,
+     "alt": "Tall blue card reading: How federal are you? Ten statements about Europe, two minutes, no right answers. federalise.eu/quiz"
+    }
+   ],
+   "texts": [
+    {
+     "id": "short",
+     "label": "Short (X, Threads, Bluesky)",
+     "body": "Ten statements about how Europe should be run. Two minutes, no right answers. How federal are you? 🇪🇺\n{link}"
+    },
+    {
+     "id": "long",
+     "label": "Longer (Instagram, Facebook, LinkedIn)",
+     "body": "The national veto, tax, defence, who decides in Brussels: where do you really stand? This two-minute quiz gives you ten statements, each with what EU rules say today (with a source) and the best argument from the other side. There are no right answers, and your answers never leave your browser. At the end you get a score to compare with your friends.\n\nThe quiz is by Federalise Europe, an independent citizens' campaign not affiliated with any party.\n\n👉 {link}\n\n#Europe #EU #Federalism #Quiz"
+    },
+    {
+     "id": "story",
+     "label": "Story caption",
+     "body": "How federal are you? Ten statements, two minutes. Link in the sticker 👆"
+    },
+    {
+     "id": "newsletter",
+     "label": "Newsletter blurb",
+     "body": "How federal are you?\nTen statements about how Europe should be run, each with what EU rules say today and the best argument from the other side. Two minutes, no right answers, and your answers stay in your browser. A quiz by Federalise Europe, an independent citizens' campaign.\nTake the quiz: {link}"
+    }
+   ]
+  }
+ ]
+}
