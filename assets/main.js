@@ -390,7 +390,6 @@ $('#againBtn').addEventListener('click',()=>{if(myCode)invitedBy=myCode; // whoe
 const home=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
 let url=home;
 function newCode(){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return[...b].map(x=>a[x%a.length]).join('')}
-function setShare(u){url=u;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
 /* ---------- badges and the top-inviters board (supabase/leaderboard.sql in Siipy/emp) ---------- */
 const BADGES=[1,3,10,25];
 function referral(code){
