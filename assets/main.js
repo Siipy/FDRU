@@ -274,7 +274,11 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 
 /* ---------- join ---------- */
 const form=$('#joinForm'),done=$('#done');
-const fmsg=$('.form-msg',form),fbtn=$('.submit',form),nameIn=$('#j-name'),emailIn=$('#j-email');
+const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],nameIn=$('#j-name'),emailIn=$('#j-email');
+let fbtn=fbtns[0];const busy=()=>fbtns.some(b=>b.disabled),setBusy=v=>fbtns.forEach(b=>b.disabled=v);
+// Two choices: map only, or map + member emails. Before supabase/star-signup.sql is run, only the member button is shown.
+const ready=window.empDb&&window.empDb.ready?window.empDb.signupReady():Promise.resolve(false);
+ready.then(ok=>{if(!ok)$('.choices',form).classList.add('legacy')});
 const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
 // Every press of "Become a star" used to be logged as "Form submitted", even when it was turned back
 // (box not ticked, email mistyped), so most members showed 2 or 3 submits. Presses that are turned
@@ -312,7 +316,7 @@ addEventListener('submit',e=>{
   const badEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err',badEmail);
   let why='';
-  if(fbtn.disabled)why='busy'; // already sending: a second press does nothing
+  if(busy())why='busy'; // already sending: a second press does nothing
   else if(form.elements.fe_hp.value){why='honeypot';say(t('js.failed'),1)} // bots fill hidden fields
   else if(badEmail){why='email';say(t('js.errEmail'),1);emailIn.focus()}
   else if(!window.empDb||!window.empDb.ready){why='not-open';say(t('js.notOpen'),1)}
@@ -322,14 +326,19 @@ addEventListener('submit',e=>{
 },true);
 form.addEventListener('submit',async e=>{
   e.preventDefault();
+  const kind=(e.submitter&&e.submitter.dataset.kind)||'member';
+  fbtn=e.submitter||fbtns[1];
   const email=emailIn.value.trim(),first=nameIn.value.trim();
-  const cn=$('.consent-text',form),consentText=('[terms '+cn.dataset.terms+'] '+cn.textContent.replace(/\s+/g,' ').trim()).trim(); // the notice shown beside the button, with its version, is the record
-  fbtn.disabled=true;say(t('js.adding'));
+  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),note=form.querySelector('[data-kind-note="'+kind+'"]'),consentText=('[terms '+cn.dataset.terms+'] [choice: '+kind+'] '+squash(cn)+' '+(note?squash(note):'')).trim(); // the notice and the chosen option's wording, with the version, are the record
+  const isReady=await ready;
+  if(kind==='star'&&!isReady){say(t('js.notOpen'),1);blocked('not-open');return}
+  setBusy(true);say(t('js.adding'));
   const code=newCode();
-  try{await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined)}
-  catch(err){fbtn.disabled=false;say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
-  fbtn.disabled=false;say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},true);
+  let result;
+  try{result=await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined,kind)}
+  catch(err){setBusy(false);say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
+  setBusy(false);say('');
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},true);
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
@@ -343,7 +352,8 @@ form.addEventListener('submit',async e=>{
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
   setInvite(code);
-  tallyAdd();
+  const needsConfirm=result==='confirm';$('#doneConfirm').hidden=!needsConfirm;
+  if(!needsConfirm)tallyAdd(); // a member's star counts after they confirm
 });
 /* ---------- live star count ---------- */
 // The database returns sign-ups before the current hour, rounded down to 10 (see supabase/star-count.sql).

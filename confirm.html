@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Confirm your email · Federalise Europe</title>
+<meta name="description" content="Confirm your email to become a Federalise Europe member.">
+<meta name="theme-color" content="#003399">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+  <script src="/assets/analytics.js" defer></script>
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="-1 -1 2 2"><path d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="currentColor"/></symbol>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#FFCC00" stroke-width="3.2"/>
+      <g fill="#fff">
+        <circle cx="50" cy="14" r="5.4"/><circle cx="68" cy="18.8" r="5.4"/><circle cx="81.2" cy="32" r="5.4"/><circle cx="86" cy="50" r="5.4"/><circle cx="81.2" cy="68" r="5.4"/><circle cx="68" cy="81.2" r="5.4"/><circle cx="50" cy="86" r="5.4"/><circle cx="32" cy="81.2" r="5.4"/><circle cx="18.8" cy="68" r="5.4"/><circle cx="14" cy="50" r="5.4"/><circle cx="18.8" cy="32" r="5.4"/><circle cx="32" cy="18.8" r="5.4"/>
+      </g>
+      <path transform="translate(50 50) scale(13)" d="M0,-1 L.235,-.324 .951,-.309 .38,.124 .588,.809 0,.4 -.588,.809 -.38,.124 -.951,-.309 -.235,-.324Z" fill="#FFCC00"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Federalise Europe, home"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
+  <a class="top-cta" href="./#join"><svg aria-hidden="true"><use href="#star"/></svg>Become a star</a>
+</header>
+<main class="doc">
+  <h1>One click to confirm.</h1>
+  <div class="unsub" hidden>
+    <p>Press the button to confirm this email address. Your star joins the map and the list, and we send you a welcome email.</p>
+    <p><button type="button" class="btn go-btn">Yes, confirm my email</button></p>
+  </div>
+  <p class="unsub-msg" aria-live="polite"></p>
+  <p>Wasn't you? Close this page and nothing happens. Questions: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="privacy.html">Privacy policy</a></p>
+</main>
+<footer>
+  <div class="foot-grid">
+    <div class="foot-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span>Federalise<br>Europe</span></div>
+    <p class="disclaimer">An independent citizens' campaign. Not affiliated with or endorsed by the European Union or any of its institutions.</p>
+    <p class="imprint">Published by Federalise Europe. Contact: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="privacy.html">Privacy policy</a></p>
+    <div class="foot-meta"><span>federalise.eu</span><span><a href="./#veto">The veto</a> · <a href="./#story">The idea</a> · <a href="./#asks">What we want</a> · <a href="./#join">Join</a></span><span>© 2026 Federalise Europe</span></div>
+  </div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/supabase.js"></script>
+<script>
+(function () {
+  const box = document.querySelector(".unsub"), msg = document.querySelector(".unsub-msg"), btn = document.querySelector(".go-btn");
+  const token = new URLSearchParams(location.search).get("t") || "";
+  const say = (text, cls) => { msg.textContent = text; msg.className = "unsub-msg " + (cls || ""); };
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) { say("Please use the link from our confirmation email.", "err"); return; }
+  box.hidden = false; // needs a click, so email scanners that open links can't confirm for you
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; say("Confirming…");
+    try {
+      const ok = await window.empDb.confirm(token);
+      if (ok) { box.hidden = true; say("Confirmed. Welcome aboard: your star is on the map and your welcome email is on its way.", "ok"); if (window.track) window.track("Email confirmed"); }
+      else { btn.disabled = false; say("We couldn't find that sign-up. It may have expired (we delete unconfirmed sign-ups after 30 days). Please sign up again.", "err"); }
+    } catch (_) { btn.disabled = false; say("Something went wrong. Please try again in a minute.", "err"); }
+  });
+})();
+</script>
+</body>
+</html>

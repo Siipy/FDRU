@@ -67,12 +67,12 @@
   "f.name": "Voornaam (optioneel)",
   "f.namePh": "Sanne",
   "f.email": "E-mail",
-  "f.why": "Waarom je e-mailadres? Elke ster is een echt persoon, dus we vragen één e-mailadres per ster. We gebruiken het alleen voor campagnenieuws, en elk bericht heeft een afmeldlink met één klik.",
+  "f.why": "Waarom je e-mailadres? Elke ster is één echt mens, dus we vragen één e-mailadres per ster. Als je alleen je ster toevoegt, mailen we je nooit.",
   "f.country": "Jouw land",
   "f.countryNote": "Ingevuld op basis van je verbinding. Pas het aan als het niet klopt, bijvoorbeeld als je een VPN gebruikt. We bewaren alleen het land, nooit je exacte locatie.",
-  "f.consent": "Lidmaatschap omvat nieuws over de campagne per e-mail, ongeveer om de twee weken. Uitschrijven kan altijd met één klik.",
+  "f.consent": "Door mee te doen leggen we je steun voor een politieke zaak vast, en dat zijn gevoelige persoonsgegevens. We gebruiken ze alleen om je ster op de kaart te zetten en, als je lid wilt worden, om je te mailen over de campagne. We delen of verkopen ze nooit.",
   "f.submit": "Word een ster",
-  "f.fine": "Gratis, en alleen gebruikt om je over deze campagne te mailen. We delen of verkopen je gegevens nooit. <a href=\"privacy.html\">Privacybeleid (in het Engels)</a>.",
+  "f.fine": "Gratis. Haal je ster op elk moment weg: <a href=\"remove-star.html\">mijn ster verwijderen</a>. <a href=\"privacy.html\">Privacybeleid (in het Engels)</a>.",
   "done.h": "Je ster staat aan de hemel.",
   "done.p": "Een hemel vult zich ster voor ster. Vraag iemand om ook een ster toe te voegen.",
   "b.share": "Delen",
@@ -132,5 +132,10 @@
   "js.invited": "Een vriend stuurde je hierheen. Zet jouw ster naast de zijne.",
   "js.inviteNote": "Iedereen die via jouw links meedoet, telt voor jou. Bekijk je aantal altijd op {link}",
   "js.mineTitle": "Sterren via jouw link: {n}",
-  "js.mineNone": "Nog geen sterren via jouw link. Stuur hem naar drie mensen."
+  "js.mineNone": "Nog geen sterren via jouw link. Stuur hem naar drie mensen.",
+  "f.star": "Voeg mijn ster toe",
+  "f.starNote": "Je ster komt op de kaart. We sturen je geen e-mails.",
+  "f.member": "Voeg mijn ster toe en word lid",
+  "f.memberNote": "Hetzelfde, plus campagnenieuws per e-mail ongeveer elke twee weken. Eerst sturen we je een bevestigingslink. Afmelden met één klik: je ster blijft op de kaart.",
+  "js.doneConfirm": "Nog één stap: we hebben je een link gemaild. Klik erop om te bevestigen, dan komt je ster op de kaart en in de lijst."
 }

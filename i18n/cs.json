@@ -67,9 +67,9 @@
   "f.name": "Křestní jméno (nepovinné)",
   "f.namePh": "Tereza",
   "f.email": "E-mail",
-  "f.consent": "Členství zahrnuje novinky o kampani e-mailem, zhruba jednou za dva týdny. Odhlásit se můžete kdykoli jedním kliknutím.",
+  "f.consent": "Připojením se zaznamená tvá podpora politické věci, což jsou citlivé osobní údaje. Použijeme je jen k umístění tvé hvězdy na mapu a, pokud se rozhodneš stát se členem, k zasílání e-mailů o kampani. Nikdy je nesdílíme ani neprodáváme.",
   "f.submit": "Staň se hvězdou",
-  "f.fine": "Zdarma a jen k tomu, abychom ti psali o této kampani. Tvé údaje nikdy nesdílíme ani neprodáváme. <a href=\"privacy.html\">Zásady ochrany soukromí (anglicky)</a>.",
+  "f.fine": "Zdarma. Svou hvězdu můžeš kdykoli sundat: <a href=\"remove-star.html\">odebrat mou hvězdu</a>. <a href=\"privacy.html\">Zásady ochrany soukromí (anglicky)</a>.",
   "done.h": "Tvá hvězda svítí.",
   "done.p": "Nebe se plní hvězdu po hvězdě. Požádej někoho, ať přidá svou.",
   "b.share": "Sdílet",
@@ -128,5 +128,11 @@
   "js.invited": "Poslal tě sem přítel. Přidej svou hvězdu vedle jeho.",
   "js.inviteNote": "Každý, kdo se přidá přes tvé odkazy, se počítá tobě. Svůj počet uvidíš kdykoli na {link}",
   "js.mineTitle": "Hvězdy přidané přes tvůj odkaz: {n}",
-  "js.mineNone": "Přes tvůj odkaz zatím nepřibyla žádná hvězda. Pošli ho třem lidem."
+  "js.mineNone": "Přes tvůj odkaz zatím nepřibyla žádná hvězda. Pošli ho třem lidem.",
+  "f.why": "Proč e-mail? Každá hvězda je jeden skutečný člověk, proto chceme jeden e-mail na hvězdu. Pokud přidáš jen svou hvězdu, nikdy ti nepíšeme.",
+  "f.star": "Přidat moji hvězdu",
+  "f.starNote": "Tvá hvězda se objeví na mapě. Nepošleme ti žádné e-maily.",
+  "f.member": "Přidat moji hvězdu a stát se členem",
+  "f.memberNote": "Totéž, plus novinky z kampaně e-mailem asi každé dva týdny. Nejdřív ti pošleme odkaz k potvrzení. Odhlásíš se jedním kliknutím: tvá hvězda zůstane na mapě.",
+  "js.doneConfirm": "Ještě jeden krok: poslali jsme ti e-mailem odkaz. Klikni na něj pro potvrzení a tvá hvězda se objeví na mapě i v seznamu."
 }

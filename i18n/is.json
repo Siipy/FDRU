@@ -67,9 +67,9 @@
   "f.name": "Fornafn (valfrjálst)",
   "f.namePh": "Sigríður",
   "f.email": "Netfang",
-  "f.consent": "Aðild felur í sér fréttir af herferðinni í tölvupósti, um það bil á tveggja vikna fresti. Afskráning með einum smelli hvenær sem er.",
+  "f.consent": "Þegar þú tekur þátt skráist stuðningur þinn við pólitískt málefni, sem eru viðkvæmar persónuupplýsingar. Við notum þær aðeins til að setja stjörnuna þína á kortið og, ef þú velur að gerast félagi, til að senda þér tölvupóst um herferðina. Við deilum þeim aldrei og seljum þær aldrei.",
   "f.submit": "Gerstu stjarna",
-  "f.fine": "Ókeypis og eingöngu notað til að senda þér póst um þessa herferð. Við deilum aldrei né seljum upplýsingarnar þínar. <a href=\"privacy.html\">Persónuverndarstefna (á ensku)</a>.",
+  "f.fine": "Ókeypis. Taktu stjörnuna þína niður hvenær sem er: <a href=\"remove-star.html\">fjarlægja stjörnuna mína</a>. <a href=\"privacy.html\">Persónuverndarstefna (á ensku)</a>.",
   "done.h": "Stjarnan þín skín.",
   "done.p": "Himinninn fyllist ein stjarna í einu. Biddu einhvern um að bæta við sinni.",
   "b.share": "Deila",
@@ -128,5 +128,11 @@
   "js.invited": "Vinur sendi þig hingað. Bættu stjörnunni þinni við hlið hans.",
   "js.inviteNote": "Allir sem skrá sig í gegnum hlekkina þína teljast þínir. Sjáðu fjöldann hvenær sem er á {link}",
   "js.mineTitle": "Stjörnur í gegnum hlekkinn þinn: {n}",
-  "js.mineNone": "Engar stjörnur enn í gegnum hlekkinn þinn. Sendu hann á þrjá."
+  "js.mineNone": "Engar stjörnur enn í gegnum hlekkinn þinn. Sendu hann á þrjá.",
+  "f.why": "Af hverju netfangið þitt? Hver stjarna er ein raunveruleg manneskja, svo við biðjum um eitt netfang á stjörnu. Ef þú bætir bara stjörnunni þinni við sendum við þér aldrei póst.",
+  "f.star": "Bæta við stjörnunni minni",
+  "f.starNote": "Stjarnan þín fer á kortið. Við sendum þér engan tölvupóst.",
+  "f.member": "Bæta við stjörnunni minni og gerast félagi",
+  "f.memberNote": "Það sama, auk frétta af herferðinni í tölvupósti um það bil á tveggja vikna fresti. Fyrst sendum við þér staðfestingartengil. Afskráning með einum smelli: stjarnan þín helst á kortinu.",
+  "js.doneConfirm": "Eitt skref í viðbót: við sendum þér tengil í tölvupósti. Smelltu á hann til að staðfesta og stjarnan þín fer á kortið og á listann."
 }
