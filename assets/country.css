@@ -1,0 +1,67 @@
+/* Country pages (/countries/…). Built on style.css: header, language menu, form, buttons and footer come from there. */
+.cpage .sec-head{margin:0 0 clamp(28px,5vw,54px)}
+.cpage .big{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,80px);line-height:.95;letter-spacing:-.045em;margin:0}
+.cpage .kicker{display:flex;align-items:center;gap:12px}
+.c-flag{width:40px;height:30px;border-radius:4px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 14px rgba(0,8,30,.4);object-fit:cover}
+
+/* hero: words on the left, the country on the right */
+.c-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(40px,9vh,110px) var(--pad) clamp(30px,6vh,70px);min-height:min(86vh,820px);background:radial-gradient(70% 70% at 78% 45%,rgba(0,38,122,.75),transparent 75%)}
+.c-h{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,64px);line-height:.95;letter-spacing:-.05em;margin:18px 0 0;hyphens:none}
+@media (min-width:861px){.c-h{font-size:clamp(40px,5vw,84px)}}
+.c-h em{font-size:1.14em;letter-spacing:-.02em}
+.c-name{white-space:nowrap}
+.c-count{margin:26px 0 0;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.01em;color:var(--mist)}
+.c-count b{color:#fff;font-weight:800;font-size:1.9em;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-right:.1em}
+.c-count small{font-size:.65em;opacity:.7}
+.c-count.c-empty{color:var(--gold)}
+.c-count[hidden]{display:none}
+.c-hero .lede{margin:22px 0 0;max-width:46ch;color:var(--mist)}
+.c-btn{display:inline-flex;align-items:center;gap:14px;margin-top:30px;padding:17px 24px 17px 26px;border-radius:999px;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em;text-decoration:none;transition:background .3s}
+.c-btn svg{width:20px;height:20px;transition:transform .8s var(--ease)}
+.c-btn:hover{background:#fff}
+.c-btn:hover svg{transform:rotate(216deg) scale(1.15)}
+.c-map{margin:0;min-width:0}
+.c-map canvas{display:block;width:100%;height:auto;aspect-ratio:1.1;border-radius:28px;background:linear-gradient(180deg,rgba(0,16,52,.55),rgba(0,10,36,.75));border:1px solid var(--hair)}
+
+/* two plain facts about this country */
+.c-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);padding:0 var(--pad) clamp(50px,9vh,100px)}
+.c-fact{display:flex;gap:16px;align-items:flex-start;margin:0;padding:22px 24px;border-radius:20px;border:1px solid var(--hair);background:rgba(0,23,77,.5);font-size:clamp(16px,1.3vw,19px);line-height:1.4}
+.c-fact svg{flex:none;width:22px;height:22px;margin-top:.15em;color:var(--gold)}
+
+/* the five asks (list styling comes from style.css) */
+.c-asks{padding:clamp(30px,6vh,70px) var(--pad) clamp(50px,9vh,110px)}
+.c-asks .ask-list{margin:0;padding:0}
+
+/* sign-up */
+.c-join{padding:clamp(50px,10vh,120px) var(--pad);background:rgba(0,23,77,.55);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.c-join-copy{max-width:560px}
+.c-join-copy>p:not(.kicker){color:var(--mist);margin:22px 0 32px;max-width:40ch}
+
+/* other countries */
+.c-others{padding:clamp(50px,9vh,100px) var(--pad)}
+.c-others h2{font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.c-others ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c-others a{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:999px;border:1px solid var(--hair);text-decoration:none;font-size:15px;line-height:1.2;transition:border-color .25s,color .25s}
+.c-others a:hover{border-color:var(--gold);color:var(--gold)}
+.c-others img,.c-grid img{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.22);flex:none;object-fit:cover}
+
+/* /countries/ */
+.c-index{padding:clamp(40px,9vh,100px) var(--pad) clamp(60px,10vh,120px)}
+.c-index .lede{max-width:46ch;color:var(--mist);margin:22px 0 0}
+.c-index .c-count{margin-top:18px}
+.c-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.c-grid a{display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:16px;border:1px solid var(--hair);background:rgba(0,23,77,.45);text-decoration:none;transition:border-color .25s,background .25s}
+.c-grid a:hover{border-color:var(--gold);background:rgba(0,23,77,.8)}
+.ci-name{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.02em;flex:1;min-width:0}
+.ci-n{font-size:13px;color:var(--gold);white-space:nowrap}
+.ci-n[hidden]{display:none}
+.c-more{margin:36px 0 0}
+
+@media (max-width:860px){
+  .c-hero{grid-template-columns:1fr;min-height:0;padding-top:34px}
+  .c-map{order:2}
+  .c-map canvas{aspect-ratio:1.15}
+  .c-facts{grid-template-columns:1fr}
+  .c-btn{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.c-btn svg{transition:none}}

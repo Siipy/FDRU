@@ -470,3 +470,20 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .referral .ref-opt .ref-next{flex:1 0 100%;margin:0}
 .referral .ref-opt input{flex:1 1 160px;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit}
 .referral .ref-opt input[hidden]{display:none}
+/* SHAREABLE MEMBER CARD (assets/card.js) */
+.card-dlg{border:0;padding:0;background:transparent;color:#fff;max-width:min(94vw,460px);max-height:94vh;overflow:auto}
+.card-dlg::backdrop{background:rgba(0,12,40,.82)}
+.card-box{position:relative;background:var(--night);border:1px solid var(--hair);border-radius:24px;padding:26px 22px 22px}
+.card-box h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.03em;margin:0 0 6px}
+.card-box p{margin:0 0 14px;color:var(--mist);font-size:15px;line-height:1.4}
+.card-x{position:absolute;top:10px;right:12px;width:40px;height:40px;padding:0;justify-content:center;background:none;border:0;color:#fff;font-size:28px;line-height:1}
+.card-seg{display:flex;gap:6px;margin-bottom:12px}
+.card-seg button{padding:9px 14px;font-size:13px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.card-seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.card-cv{display:block;width:auto;height:min(54vh,460px);max-width:100%;margin:0 auto 12px;border-radius:12px;border:1px solid var(--hair)}
+.card-cv.sq{height:auto;width:100%}
+.card-name{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:14px}
+.card-act{display:flex;gap:10px}
+.card-box p.card-msg{margin:10px 0 0;min-height:1.2em;font-size:14px;color:var(--gold)}
+.card-name input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold);padding:0;border:0}
+.card-name[hidden]{display:none}
