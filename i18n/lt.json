@@ -5,7 +5,7 @@
   "og.desc": "Svarbiausiais klausimais viena vyriausybė vis dar gali pasakyti „ne“ visos Europos vardu. Nepriklausoma piliečių kampanija už federacinę Europą.",
   "brand.top": "Federalise Europe, grįžti į viršų",
   "brand.home": "Federalise Europe, pradžia",
-  "cta": "Tapk žvaigžde",
+  "cta": "Pridėk savo žvaigždę",
   "hero.kicker": "Piliečių kampanija už federacinę Europą",
   "hero.l1": "12 žvaigždžių.",
   "hero.l2": "27 <em>veto.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Gabija",
   "f.email": "El. paštas",
   "f.consent": "Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei nuspręsite tapti nariu, el. laiškams apie kampaniją siųsti. Niekada jų neteikiame kitiems ir neparduodame.",
-  "f.submit": "Tapk žvaigžde",
+  "f.submit": "Pridėti mano žvaigždę",
   "f.fine": "Nemokama. Savo žvaigždę galite nuimti bet kada: <a href=\"remove-star.html\">pašalinti mano žvaigždę</a>. <a href=\"privacy.html\">Privatumo politika (anglų k.)</a>.",
   "done.h": "Tavo žvaigždė šviečia.",
   "done.p": "Dangus pildosi po vieną žvaigždę. Paprašyk ko nors pridėti savąją.",
@@ -132,7 +132,7 @@
   "f.why": "Kodėl jūsų el. paštas? Kiekviena žvaigždė yra tikras žmogus, todėl prašome vieno el. pašto vienai žvaigždei. Jei pridėsite tik savo žvaigždę, niekada jums nerašysime.",
   "f.star": "Pridėti mano žvaigždę",
   "f.starNote": "Jūsų žvaigždė atsiduria žemėlapyje. Nesiunčiame jums el. laiškų.",
-  "f.member": "Pridėti mano žvaigždę ir tapti nariu",
+  "f.member": "Pridėti mano žvaigždę ir tapti nariu (nemokama)",
   "f.memberNote": "Tas pat, ir kampanijos naujienos el. paštu maždaug kas dvi savaites. Pirmiausia atsiųsime patvirtinimo nuorodą. Atsisakyti galite vienu paspaudimu: jūsų žvaigždė lieka žemėlapyje.",
   "js.doneConfirm": "Dar vienas žingsnis: el. paštu atsiuntėme nuorodą. Paspauskite ją patvirtinti, ir jūsų žvaigždė atsidurs žemėlapyje ir sąraše."
 }

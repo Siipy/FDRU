@@ -5,7 +5,7 @@
   "og.desc": "Svarīgākajos jautājumos viena valdība joprojām var pateikt “nē” visas Eiropas vārdā. Neatkarīga pilsoņu kampaņa par federālu Eiropu.",
   "brand.top": "Federalise Europe, atpakaļ uz augšu",
   "brand.home": "Federalise Europe, sākumlapa",
-  "cta": "Kļūsti par zvaigzni",
+  "cta": "Pievieno savu zvaigzni",
   "hero.kicker": "Pilsoņu kampaņa par federālu Eiropu",
   "hero.l1": "12 zvaigznes.",
   "hero.l2": "27 <em>veto.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Laura",
   "f.email": "E-pasts",
   "f.consent": "Pievienojoties tiek reģistrēts jūsu atbalsts politiskam mērķim, kas ir sensitīvi personas dati. Mēs tos izmantojam tikai, lai novietotu jūsu zvaigzni kartē un, ja izvēlēsieties kļūt par biedru, lai sūtītu e-pastus par kampaņu. Mēs tos nekad nedalāmies ar citiem un nepārdodam.",
-  "f.submit": "Kļūsti par zvaigzni",
+  "f.submit": "Pievienot manu zvaigzni",
   "f.fine": "Bez maksas. Noņemiet savu zvaigzni jebkurā laikā: <a href=\"remove-star.html\">noņemt manu zvaigzni</a>. <a href=\"privacy.html\">Privātuma politika (angļu valodā)</a>.",
   "done.h": "Tava zvaigzne mirdz.",
   "done.p": "Debesis piepildās zvaigzni pa zvaigznei. Palūdz kādu pievienot savu.",
@@ -132,7 +132,7 @@
   "f.why": "Kāpēc jūsu e-pasts? Katra zvaigzne ir viens īsts cilvēks, tāpēc lūdzam vienu e-pastu uz zvaigzni. Ja pievienosiet tikai savu zvaigzni, mēs jums nekad nerakstīsim.",
   "f.star": "Pievienot manu zvaigzni",
   "f.starNote": "Jūsu zvaigzne nonāk kartē. Mēs jums nesūtām e-pastus.",
-  "f.member": "Pievienot manu zvaigzni un kļūt par biedru",
+  "f.member": "Pievienot manu zvaigzni un kļūt par biedru (bez maksas)",
   "f.memberNote": "Tas pats, plus kampaņas jaunumi e-pastā apmēram reizi divās nedēļās. Vispirms nosūtīsim apstiprinājuma saiti. Atrakstīties var ar vienu klikšķi: jūsu zvaigzne paliek kartē.",
   "js.doneConfirm": "Vēl viens solis: mēs nosūtījām jums saiti e-pastā. Noklikšķiniet uz tās, lai apstiprinātu, un jūsu zvaigzne parādīsies kartē un sarakstā."
 }

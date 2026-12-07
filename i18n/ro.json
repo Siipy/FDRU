@@ -5,7 +5,7 @@
   "og.desc": "În chestiunile cele mai importante, un singur guvern poate spune încă nu în numele întregii Europe. O campanie cetățenească independentă pentru o Europă federală.",
   "brand.top": "Federalise Europe, înapoi sus",
   "brand.home": "Federalise Europe, pagina principală",
-  "cta": "Devino o stea",
+  "cta": "Adaugă-ți steaua",
   "hero.kicker": "O campanie cetățenească pentru o Europă federală",
   "hero.l1": "12 stele.",
   "hero.l2": "27 de <em>veto-uri.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Ioana",
   "f.email": "E-mail",
   "f.consent": "Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă alegi să devii membru, pentru a-ți scrie despre campanie. Nu le partajăm și nu le vindem niciodată.",
-  "f.submit": "Devino o stea",
+  "f.submit": "Adaugă steaua mea",
   "f.fine": "Gratuit. Îți poți retrage steaua oricând: <a href=\"remove-star.html\">elimină steaua mea</a>. <a href=\"privacy.html\">Politica de confidențialitate (în engleză)</a>.",
   "done.h": "Steaua ta strălucește.",
   "done.p": "Cerul se umple stea cu stea. Roagă pe cineva să-și adauge și el steaua.",
@@ -132,7 +132,7 @@
   "f.why": "De ce e-mailul tău? Fiecare stea este o persoană reală, așa că cerem un e-mail per stea. Dacă îți adaugi doar steaua, nu îți scriem niciodată.",
   "f.star": "Adaugă steaua mea",
   "f.starNote": "Steaua ta ajunge pe hartă. Nu îți trimitem e-mailuri.",
-  "f.member": "Adaugă steaua mea și devino membru",
+  "f.member": "Adaugă steaua mea și devino membru (gratuit)",
   "f.memberNote": "La fel, plus noutăți despre campanie prin e-mail aproximativ la două săptămâni. Mai întâi îți trimitem un link de confirmare. Te dezabonezi cu un clic: steaua ta rămâne pe hartă.",
   "js.doneConfirm": "Încă un pas: ți-am trimis un link prin e-mail. Dă clic pe el pentru a confirma, iar steaua ta intră pe hartă și în listă."
 }
