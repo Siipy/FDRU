@@ -62,16 +62,21 @@
   <div class="donate-options">
     <!-- To add a platform (Ko-fi, Stripe, …), copy one <a class="donate-btn"> below and change href, the label and data-track-platform. -->
     <div class="donate-opt">
-      <button class="donate-btn" id="bankReveal" type="button" aria-expanded="false" aria-controls="bankPanel" data-track="Donate bank details reveal" data-track-platform="bank-transfer"><svg aria-hidden="true"><use href="#star"/></svg><span>Bank transfer (EUR)</span></button>
+      <button class="donate-btn" id="bankReveal" type="button" aria-expanded="false" aria-controls="bankPanel" data-track="Donate bank details reveal" data-track-platform="bank-transfer"><svg aria-hidden="true"><use href="#star"/></svg><span>Support the team</span></button>
       <div class="bank" id="bankPanel" hidden>
-        <dl>
-          <div><dt>Name</dt><dd><span data-copy>Dylan Alcoy</span><button type="button" class="copy" aria-label="Copy name">Copy</button></dd></div>
-          <div><dt>IBAN</dt><dd><span data-copy>GB85 REVO 2301 2070 1052 38</span><button type="button" class="copy" aria-label="Copy IBAN">Copy</button></dd></div>
-          <div><dt>BIC</dt><dd><span data-copy>REVOGB21</span><button type="button" class="copy" aria-label="Copy BIC">Copy</button></dd></div>
-          <div><dt>Bank</dt><dd><span>Revolut Ltd, 30 South Colonnade, London E14 5HX, United Kingdom</span></dd></div>
-        </dl>
-        <p class="fine">Put "Federalise Europe" in the reference if you can. If your bank asks for a correspondent bank, it's CHASDEFX. The IBAN starts with GB, so a few banks treat this as an international transfer rather than a SEPA one.</p>
-        <p class="fine"><strong>Your name will be visible.</strong> A bank transfer shows the sender's name (and your bank details) to the account holder, Dylan Alcoy, who runs the campaign. If you'd rather not be seen, don't use this option.</p>
+        <form id="bankForm" class="bank-form" novalidate>
+          <p>Enter your email and we'll send you the bank details (EUR). We use your address once, to send them, and don't add you to any list or keep it.</p>
+          <label class="req"><span>Your email</span><input id="b-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.eu" required></label>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
+          <button class="donate-btn submit" type="submit"><svg aria-hidden="true"><use href="#star"/></svg><span>Email me the details</span></button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="bankDone" hidden>
+          <p><strong>Thank you. The bank details are on their way.</strong></p>
+          <p class="fine">Check your inbox, and your spam folder if it doesn't show up within a few minutes. It comes from hello@federalise.eu.</p>
+        </div>
+        <p class="fine"><strong>Your name will be visible.</strong> A bank transfer shows the sender's name (and bank details) to the account holder, Dylan Alcoy, who runs the campaign. If you'd rather not be seen, don't use this option.</p>
+        <p class="fine">If the email doesn't arrive, write to <a href="mailto:hello@federalise.eu">hello@federalise.eu</a> and we'll send the details by hand.</p>
       </div>
     </div>
     <!-- more platforms go here, e.g.
@@ -91,6 +96,7 @@
     <div class="foot-meta"><span>federalise.eu</span><span><a href="/#veto">The veto</a> · <a href="/questions/">Questions</a> · <a href="/map/">Star map</a> · <a href="/#join">Join</a> · <a href="/help/">Help the campaign</a> · <a href="/contributor/" data-track="Contribute link click" data-track-place="footer">Contribute</a> · <a href="/donate/">Support running costs</a></span><span>© 2026 Federalise Europe</span></div>
   </div>
 </footer>
+<script src="/assets/config.js"></script>
 <script src="/assets/donate.js" defer></script>
 </body>
 </html>

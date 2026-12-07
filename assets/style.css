@@ -448,3 +448,7 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .ehead{margin-top:14px!important}
 @media(max-width:560px){.stats{gap:8px}.stats>div{padding:14px 12px}.startgrid{grid-template-columns:1fr}.thread .msg{max-width:94%}.read{padding:16px 16px;font-size:17px}}
 .dhead p:last-child{font-size:15px;color:var(--mist)}
+.bank-form{display:grid;gap:14px}
+.bank-form p{margin:0}
+.bank-form .submit{justify-self:start;margin-top:0}
+.bank-form label.err input{border-color:#FF8A7A}
