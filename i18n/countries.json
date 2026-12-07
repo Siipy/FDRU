@@ -1,0 +1,163 @@
+{
+  "en": {
+    "c.h": "{country}, <em>add your star.</em>",
+    "c.mep": "{country}: {n} of the 720 members of the European Parliament are elected here.",
+    "c.veto": "{country}: one of 27 governments around the table. On foreign policy, tax and treaty change, any one of them can still say no for everyone.",
+    "c.map": "{country}: a map with a light for every member",
+    "c.others": "Stars in other countries"
+  },
+  "bg": {
+    "c.h": "{country}, <em>добави своята звезда.</em>",
+    "c.mep": "{country}: {n} от 720-те членове на Европейския парламент се избират тук.",
+    "c.veto": "{country}: едно от 27-те правителства около масата. По външна политика, данъци и промени в договорите всяко от тях все още може да каже „не“ от името на всички.",
+    "c.map": "{country}: карта със светлина за всеки член",
+    "c.others": "Звезди в други държави"
+  },
+  "cs": {
+    "c.h": "{country}, <em>přidej svou hvězdu.</em>",
+    "c.mep": "{country}: {n} ze 720 poslanců Evropského parlamentu se volí zde.",
+    "c.veto": "{country}: jedna z 27 vlád u stolu. U zahraniční politiky, daní a změn smluv může každá z nich pořád říct ne za všechny.",
+    "c.map": "{country}: mapa se světlem za každého člena",
+    "c.others": "Hvězdy v dalších zemích"
+  },
+  "da": {
+    "c.h": "{country}, <em>tilføj din stjerne.</em>",
+    "c.mep": "{country}: {n} af Europa-Parlamentets 720 medlemmer vælges her.",
+    "c.veto": "{country}: én af 27 regeringer rundt om bordet. På udenrigspolitik, skat og traktatændringer kan hver enkelt stadig sige nej på vegne af alle.",
+    "c.map": "{country}: kort med et lys for hvert medlem",
+    "c.others": "Stjerner i andre lande"
+  },
+  "de": {
+    "c.h": "{country}, <em>setz deinen Stern.</em>",
+    "c.mep": "{country}: {n} der 720 Abgeordneten des Europäischen Parlaments werden hier gewählt.",
+    "c.veto": "{country}: eine von 27 Regierungen am Tisch. Bei Außenpolitik, Steuern und Vertragsänderungen kann noch immer jede einzelne für alle Nein sagen.",
+    "c.map": "{country}: Karte mit einem Licht für jedes Mitglied",
+    "c.others": "Sterne in anderen Ländern"
+  },
+  "et": {
+    "c.h": "{country}, <em>lisa oma täht.</em>",
+    "c.mep": "{country}: {n} Euroopa Parlamendi 720 liikmest valitakse siin.",
+    "c.veto": "{country}: üks 27 valitsusest laua ümber. Välispoliitikas, maksudes ja aluslepingute muutmisel võib iga neist ikka veel kõigi eest veto panna.",
+    "c.map": "{country}: kaart, kus iga liikme eest põleb tuluke",
+    "c.others": "Tähed teistes riikides"
+  },
+  "el": {
+    "c.h": "{country}, <em>πρόσθεσε το αστέρι σου.</em>",
+    "c.mep": "{country}: {n} από τους 720 ευρωβουλευτές εκλέγονται εδώ.",
+    "c.veto": "{country}: μία από τις 27 κυβερνήσεις γύρω από το τραπέζι. Στην εξωτερική πολιτική, τη φορολογία και την αλλαγή των συνθηκών, καθεμία μπορεί ακόμη να πει όχι εξ ονόματος όλων.",
+    "c.map": "{country}: χάρτης με ένα φως για κάθε μέλος",
+    "c.others": "Αστέρια σε άλλες χώρες"
+  },
+  "es": {
+    "c.h": "{country}, <em>añade tu estrella.</em>",
+    "c.mep": "{country}: {n} de los 720 eurodiputados se eligen aquí.",
+    "c.veto": "{country}: uno de los 27 gobiernos en la mesa. En política exterior, impuestos y reforma de los tratados, cualquiera de ellos puede todavía decir no por todos.",
+    "c.map": "{country}: mapa con una luz por cada miembro",
+    "c.others": "Estrellas en otros países"
+  },
+  "fr": {
+    "c.h": "{country}, <em>ajoutez votre étoile.</em>",
+    "c.mep": "{country} : {n} des 720 députés européens sont élus ici.",
+    "c.veto": "{country} : l’un des 27 gouvernements autour de la table. En politique étrangère, en fiscalité et pour modifier les traités, chacun peut encore dire non pour tous.",
+    "c.map": "{country} : carte avec une lumière pour chaque membre",
+    "c.others": "Des étoiles dans d’autres pays"
+  },
+  "hr": {
+    "c.h": "{country}, <em>dodaj svoju zvijezdu.</em>",
+    "c.mep": "{country}: {n} od 720 zastupnika u Europskom parlamentu bira se ovdje.",
+    "c.veto": "{country}: jedna od 27 vlada za stolom. O vanjskoj politici, porezima i promjeni ugovora svaka od njih i dalje može reći ne u ime svih.",
+    "c.map": "{country}: karta sa svjetlom za svakog člana",
+    "c.others": "Zvijezde u drugim zemljama"
+  },
+  "it": {
+    "c.h": "{country}, <em>aggiungi la tua stella.</em>",
+    "c.mep": "{country}: {n} dei 720 eurodeputati sono eletti qui.",
+    "c.veto": "{country}: uno dei 27 governi attorno al tavolo. Su politica estera, tasse e modifica dei trattati, ognuno può ancora dire no per tutti.",
+    "c.map": "{country}: mappa con una luce per ogni membro",
+    "c.others": "Stelle in altri paesi"
+  },
+  "lv": {
+    "c.h": "{country}, <em>pievieno savu zvaigzni.</em>",
+    "c.mep": "{country}: {n} no Eiropas Parlamenta 720 deputātiem tiek ievēlēti šeit.",
+    "c.veto": "{country}: viena no 27 valdībām pie galda. Ārpolitikā, nodokļos un līgumu grozījumos jebkura no tām joprojām var pateikt nē visu vietā.",
+    "c.map": "{country}: karte ar gaismiņu katram dalībniekam",
+    "c.others": "Zvaigznes citās valstīs"
+  },
+  "lt": {
+    "c.h": "{country}, <em>pridėk savo žvaigždę.</em>",
+    "c.mep": "{country}: {n} iš 720 Europos Parlamento narių renkami čia.",
+    "c.veto": "{country}: viena iš 27 vyriausybių prie stalo. Dėl užsienio politikos, mokesčių ir sutarčių keitimo bet kuri iš jų vis dar gali pasakyti ne už visus.",
+    "c.map": "{country}: žemėlapis su šviesele kiekvienam nariui",
+    "c.others": "Žvaigždės kitose šalyse"
+  },
+  "hu": {
+    "c.h": "{country}, <em>add hozzá a csillagod.</em>",
+    "c.mep": "{country}: az Európai Parlament 720 képviselőjéből itt választják meg {n} főt.",
+    "c.veto": "{country}: egy a 27 kormány közül az asztalnál. Kül- és biztonságpolitikában, adóügyben és a szerződések módosításánál bármelyikük még mindig nemet mondhat mindenki nevében.",
+    "c.map": "{country}: térkép, minden taghoz egy fénnyel",
+    "c.others": "Csillagok más országokban"
+  },
+  "mt": {
+    "c.h": "{country}, <em>żid l-istilla tiegħek.</em>",
+    "c.mep": "{country}: {n} mit-720 membru tal-Parlament Ewropew jiġu eletti hawn.",
+    "c.veto": "{country}: waħda mis-27 gvern madwar il-mejda. Dwar il-politika barranija, it-taxxi u t-tibdil fit-trattati, kwalunkwe waħda minnhom xorta tista’ tgħid le f’isem kulħadd.",
+    "c.map": "{country}: mappa b’dawl għal kull membru",
+    "c.others": "Stilel f’pajjiżi oħra"
+  },
+  "nl": {
+    "c.h": "{country}, <em>voeg je ster toe.</em>",
+    "c.mep": "{country}: {n} van de 720 leden van het Europees Parlement worden hier gekozen.",
+    "c.veto": "{country}: een van de 27 regeringen aan tafel. Bij buitenlands beleid, belastingen en verdragswijzigingen kan elk van hen nog steeds nee zeggen voor iedereen.",
+    "c.map": "{country}: kaart met een lichtje voor elk lid",
+    "c.others": "Sterren in andere landen"
+  },
+  "pl": {
+    "c.h": "{country}, <em>dodaj swoją gwiazdę.</em>",
+    "c.mep": "{country}: {n} z 720 posłów do Parlamentu Europejskiego wybiera się tutaj.",
+    "c.veto": "{country}: jeden z 27 rządów przy stole. W polityce zagranicznej, podatkach i zmianach traktatów każdy z nich może nadal powiedzieć nie w imieniu wszystkich.",
+    "c.map": "{country}: mapa ze światłem dla każdego członka",
+    "c.others": "Gwiazdy w innych krajach"
+  },
+  "pt": {
+    "c.h": "{country}, <em>junta a tua estrela.</em>",
+    "c.mep": "{country}: {n} dos 720 eurodeputados são eleitos aqui.",
+    "c.veto": "{country}: um dos 27 governos à mesa. Em política externa, impostos e alterações aos tratados, qualquer um deles pode ainda dizer não por todos.",
+    "c.map": "{country}: mapa com uma luz por cada membro",
+    "c.others": "Estrelas noutros países"
+  },
+  "ro": {
+    "c.h": "{country}, <em>adaugă-ți steaua.</em>",
+    "c.mep": "{country}: {n} dintre cei 720 de europarlamentari sunt aleși aici.",
+    "c.veto": "{country}: unul dintre cele 27 de guverne de la masă. La politica externă, taxe și modificarea tratatelor, oricare dintre ele poate încă să spună nu în numele tuturor.",
+    "c.map": "{country}: hartă cu o lumină pentru fiecare membru",
+    "c.others": "Stele în alte țări"
+  },
+  "sk": {
+    "c.h": "{country}, <em>pridaj svoju hviezdu.</em>",
+    "c.mep": "{country}: {n} zo 720 poslancov Európskeho parlamentu sa volí tu.",
+    "c.veto": "{country}: jedna z 27 vlád pri stole. V zahraničnej politike, daniach a zmenách zmlúv môže každá z nich stále povedať nie za všetkých.",
+    "c.map": "{country}: mapa so svetlom pre každého člena",
+    "c.others": "Hviezdy v iných krajinách"
+  },
+  "sl": {
+    "c.h": "{country}, <em>dodaj svojo zvezdo.</em>",
+    "c.mep": "{country}: {n} od 720 poslancev Evropskega parlamenta izvolijo tukaj.",
+    "c.veto": "{country}: ena od 27 vlad za mizo. Pri zunanji politiki, davkih in spremembah pogodb lahko vsaka od njih še vedno reče ne v imenu vseh.",
+    "c.map": "{country}: zemljevid s lučko za vsakega člana",
+    "c.others": "Zvezde v drugih državah"
+  },
+  "fi": {
+    "c.h": "{country}, <em>lisää tähtesi.</em>",
+    "c.mep": "{country}: {n} Euroopan parlamentin 720 jäsenestä valitaan täällä.",
+    "c.veto": "{country}: yksi pöydän ääressä istuvista 27 hallituksesta. Ulkopolitiikassa, verotuksessa ja sopimusmuutoksissa jokainen niistä voi yhä sanoa ei kaikkien puolesta.",
+    "c.map": "{country}: kartta, jossa valo jokaiselle jäsenelle",
+    "c.others": "Tähtiä muissa maissa"
+  },
+  "sv": {
+    "c.h": "{country}, <em>lägg till din stjärna.</em>",
+    "c.mep": "{country}: {n} av Europaparlamentets 720 ledamöter väljs här.",
+    "c.veto": "{country}: en av 27 regeringar runt bordet. I utrikespolitik, skatter och fördragsändringar kan var och en fortfarande säga nej för alla.",
+    "c.map": "{country}: karta med ett ljus för varje medlem",
+    "c.others": "Stjärnor i andra länder"
+  }
+}
