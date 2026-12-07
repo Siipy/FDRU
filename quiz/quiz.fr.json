@@ -75,11 +75,11 @@
     },
     {
       "id": "commission-president",
-      "text": "Le chef de l'exécutif de l'UE, le président de la Commission, devrait être élu directement par les électeurs de toute l'Europe.",
+      "text": "Le chef de l'exécutif de l'UE, le président de la Commission, devrait être choisi démocratiquement, soit directement par les électeurs, soit par le Parlement européen élu, plutôt que désigné par les dirigeants nationaux.",
       "reverse": false,
       "fact": "Aujourd'hui, les dirigeants nationaux réunis au sein du Conseil européen proposent le président de la Commission, et le Parlement européen l'approuve ou le rejette. Les électeurs ne le choisissent pas directement.",
       "source": { "label": "Article 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
-      "other": "Une élection à l'échelle européenne pourrait être remportée par des candidats peu connus dans les petits pays, et un président doté d'un mandat direct pourrait entrer en conflit avec des dirigeants nationaux qui ont aussi le leur."
+      "other": "Les dirigeants nationaux sont eux-mêmes élus, et leur rôle garantit que la Commission rende des comptes aux pays qui doivent appliquer ses décisions. Un président choisi par le Parlement ou par un vote européen pourrait entrer en conflit avec eux ou être moins redevable envers les petits pays."
     },
     {
       "id": "parliament-initiative",
@@ -115,7 +115,7 @@
     },
     {
       "id": "treaty-change",
-      "text": "La modification des traités de l'UE devrait nécessiter l'approbation d'une majorité de pays, et non de chacun d'entre eux.",
+      "text": "La modification des traités de l'UE devrait nécessiter l'approbation d'une majorité, et non de chacun des pays.",
       "reverse": false,
       "fact": "Aujourd'hui, une modification des traités exige l'accord de tous les gouvernements, puis la ratification de chaque pays, parfois par référendum.",
       "source": { "label": "Article 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
@@ -123,11 +123,11 @@
     },
     {
       "id": "citizens-constitution",
-      "text": "Toute nouvelle constitution européenne devrait être rédigée par une assemblée de citoyens et d'élus, puis soumise à un vote dans toute l'Europe.",
+      "text": "Toute nouvelle constitution européenne devrait être rédigée avec la participation directe des citoyens, et pas seulement par les gouvernements.",
       "reverse": false,
       "fact": "La Conférence sur l'avenir de l'Europe (2021-2022) a réuni citoyens et responsables politiques et abouti à 49 propositions. Toute modification des traités doit encore être approuvée par les gouvernements.",
       "source": { "label": "Conférence sur l'avenir de l'Europe, rapport final", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
-      "other": "Les gouvernements et les parlements élus représentent déjà les citoyens. Un vote à l'échelle de l'Europe pourrait permettre aux grands pays de l'emporter sur les petits, et les référendums ordinaires deviennent souvent des votes sur autre chose."
+      "other": "Les gouvernements et les parlements élus représentent déjà les citoyens, et les constitutions ont longtemps été rédigées par eux. Une assemblée de citoyens est difficile à rendre vraiment représentative et pourrait ralentir ou contourner les institutions élues."
     }
   ]
 }
