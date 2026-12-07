@@ -65,3 +65,4 @@
   .c-btn{width:100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){.c-btn svg{transition:none}}
+.c-join .choices{grid-template-columns:1fr}

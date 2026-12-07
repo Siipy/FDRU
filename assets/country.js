@@ -124,7 +124,12 @@ counted.then(counts => {
 // ── sign-up ──────────────────────────────────────────────────────────────────
 const form = $('#joinForm'), done = $('#done');
 if (!form) return;
-const fmsg = $('.form-msg', form), fbtn = $('.submit', form), nameIn = $('#j-name'), emailIn = $('#j-email');
+const fmsg = $('.form-msg', form), fbtns = [...form.querySelectorAll('.submit')], nameIn = $('#j-name'), emailIn = $('#j-email');
+let fbtn = fbtns[0];
+const busy = () => fbtns.some(b => b.disabled), setBusy = v => fbtns.forEach(b => b.disabled = v);
+// Two choices (map only / map + member emails). Before supabase/star-signup.sql is run, only the member button shows.
+const ready = window.empDb && window.empDb.ready ? window.empDb.signupReady() : Promise.resolve(false);
+ready.then(ok => { if (!ok) $('.choices', form).classList.add('legacy'); });
 const say = (s, err) => { fmsg.textContent = s; fmsg.classList.toggle('err', !!err); };
 const track = (name, props, conv) => { if (window.track) window.track(name, props, conv); };
 // Presses that are turned back are stopped here, before the analytics script sees them, and logged
@@ -134,7 +139,7 @@ addEventListener('submit', e => {
   const email = emailIn.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err', bad);
   let why = '';
-  if (fbtn.disabled) why = 'busy';
+  if (busy()) why = 'busy';
   else if (form.elements.fe_hp.value) { why = 'honeypot'; say(t('js.failed'), 1); }
   else if (bad) { why = 'email'; say(t('js.errEmail'), 1); emailIn.focus(); }
   else if (!window.empDb || !window.empDb.ready) { why = 'not-open'; say(t('js.notOpen'), 1); }
@@ -144,13 +149,18 @@ addEventListener('submit', e => {
 }, true);
 form.addEventListener('submit', async e => {
   e.preventDefault();
+  const kind = (e.submitter && e.submitter.dataset.kind) || 'member';
   const email = emailIn.value.trim(), first = nameIn.value.trim();
-  const cn = $('.consent-text', form), consentText = ('[terms ' + cn.dataset.terms + '] ' + cn.textContent.replace(/\s+/g, ' ').trim()).trim();
-  fbtn.disabled = true; say(t('js.adding'));
-  try { await window.empDb.join(email, first, consentText); }
-  catch (err) { fbtn.disabled = false; say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }
-  fbtn.disabled = false; say('');
-  track('Sign-up', { campaign: 'federalise-europe', source: 'country page', country: CC }, true);
+  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), note = form.querySelector('[data-kind-note="' + kind + '"]');
+  const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + kind + '] ' + squash(cn) + ' ' + (note ? squash(note) : '')).trim();
+  if (kind === 'star' && !(await ready)) { say(t('js.notOpen'), 1); track('Sign-up blocked', { reason: 'not-open', source: 'country page', country: CC }); return; }
+  setBusy(true); say(t('js.adding'));
+  let result;
+  try { result = await window.empDb.join(email, first, consentText, undefined, undefined, undefined, kind); }
+  catch (err) { setBusy(false); say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }
+  setBusy(false); say('');
+  track('Sign-up', { campaign: 'federalise-europe', type: kind, source: 'country page', country: CC }, true);
+  $('#doneConfirm').hidden = result !== 'confirm';
   const name = first.split(' ')[0], h = $('#doneTitle');
   h.dataset.plain = h.dataset.plain || h.textContent;
   h.textContent = name ? t('js.doneName', { name }) : h.dataset.plain;

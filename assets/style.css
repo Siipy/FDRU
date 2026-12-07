@@ -299,6 +299,12 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .form-msg{margin:0;min-height:1.4em;font-size:15px;color:var(--mist)}
 .form-msg.err{color:#FFB3A8}
 .submit:disabled{opacity:.6;cursor:progress}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.choice{display:flex;flex-direction:column;gap:8px}
+.choice .submit{margin-top:0;width:100%;min-height:64px;text-align:center;justify-content:center}
+.choice-note{font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin:0}
+.choices.legacy{grid-template-columns:1fr}.choices.legacy .choice:first-child{display:none}
+@media (max-width:640px){.choices{grid-template-columns:1fr}}
 .fine a{color:#fff}
 .imprint{grid-column:1/-1;margin:0;font-size:14px;color:rgba(255,255,255,.7)}
 .imprint a{color:#fff}
@@ -517,3 +523,6 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .card-box p.card-msg{margin:10px 0 0;min-height:1.2em;font-size:14px;color:var(--gold)}
 .card-name input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold);padding:0;border:0}
 .card-name[hidden]{display:none}
+.ask label{display:grid;gap:6px;margin:14px 0;font-size:15px;max-width:420px}
+.ask input{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
+.unsub .btn+.btn,.unsub p+p .btn{margin-top:0}

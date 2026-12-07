@@ -67,12 +67,12 @@
   "f.name": "Imię (opcjonalnie)",
   "f.namePh": "Zofia",
   "f.email": "E-mail",
-  "f.why": "Dlaczego twój e-mail? Każda gwiazda to prawdziwa osoba, dlatego prosimy o jeden e-mail na gwiazdę. Używamy go tylko do wiadomości o kampanii, a w każdej jest link do rezygnacji jednym kliknięciem.",
+  "f.why": "Po co twój e-mail? Każda gwiazda to jedna prawdziwa osoba, więc prosimy o jeden e-mail na gwiazdę. Jeśli dodasz tylko swoją gwiazdę, nigdy do ciebie nie napiszemy.",
   "f.country": "Twój kraj",
   "f.countryNote": "Wypełnione na podstawie twojego połączenia. Zmień, jeśli jest błędne, na przykład gdy używasz VPN. Zapisujemy tylko kraj, nigdy dokładnej lokalizacji.",
-  "f.consent": "Członkostwo obejmuje e-mailowe wiadomości o kampanii, mniej więcej co dwa tygodnie. Wypisać się można w każdej chwili jednym kliknięciem.",
+  "f.consent": "Dołączenie zapisuje twoje poparcie dla sprawy politycznej, co jest wrażliwą daną osobową. Używamy go tylko, by umieścić twoją gwiazdę na mapie i, jeśli zdecydujesz się zostać członkiem, by wysyłać ci e-maile o kampanii. Nigdy go nie udostępniamy ani nie sprzedajemy.",
   "f.submit": "Zostań gwiazdą",
-  "f.fine": "Bezpłatnie, a adres służy wyłącznie do wiadomości o tej kampanii. Nigdy nie udostępniamy ani nie sprzedajemy twoich danych. <a href=\"privacy.html\">Polityka prywatności (po angielsku)</a>.",
+  "f.fine": "Za darmo. Zdejmij swoją gwiazdę w dowolnej chwili: <a href=\"remove-star.html\">usuń moją gwiazdę</a>. <a href=\"privacy.html\">Polityka prywatności (po angielsku)</a>.",
   "done.h": "Twoja gwiazda świeci.",
   "done.p": "Niebo wypełnia się gwiazda po gwieździe. Poproś kogoś, by dodał swoją.",
   "b.share": "Udostępnij",
@@ -132,5 +132,10 @@
   "js.invited": "Przysłał cię tu znajomy. Dodaj swoją gwiazdę obok jego.",
   "js.inviteNote": "Każdy, kto dołączy przez twoje linki, liczy się dla ciebie. Swój wynik zobaczysz w każdej chwili pod adresem {link}",
   "js.mineTitle": "Gwiazdy dodane przez twój link: {n}",
-  "js.mineNone": "Przez twój link nie dołączyła jeszcze żadna gwiazda. Wyślij go trzem osobom."
+  "js.mineNone": "Przez twój link nie dołączyła jeszcze żadna gwiazda. Wyślij go trzem osobom.",
+  "f.star": "Dodaj moją gwiazdę",
+  "f.starNote": "Twoja gwiazda trafia na mapę. Nie wysyłamy ci e-maili.",
+  "f.member": "Dodaj moją gwiazdę i zostań członkiem",
+  "f.memberNote": "To samo, plus nowości z kampanii e-mailem mniej więcej co dwa tygodnie. Najpierw wyślemy ci link potwierdzający. Wypisujesz się jednym kliknięciem: twoja gwiazda zostaje na mapie.",
+  "js.doneConfirm": "Jeszcze jeden krok: wysłaliśmy ci link e-mailem. Kliknij go, by potwierdzić, a twoja gwiazda trafi na mapę i na listę."
 }

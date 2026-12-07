@@ -67,12 +67,12 @@
   "f.name": "Prénom (facultatif)",
   "f.namePh": "Camille",
   "f.email": "E-mail",
-  "f.why": "Pourquoi votre e-mail ? Chaque étoile est une vraie personne, donc nous demandons un e-mail par étoile. Nous ne l'utilisons que pour les nouvelles de la campagne, et chaque message contient un lien de désabonnement en un clic.",
+  "f.why": "Pourquoi votre e-mail ? Chaque étoile est une vraie personne, donc nous demandons un e-mail par étoile. Si vous ajoutez seulement votre étoile, nous ne vous écrivons jamais.",
   "f.country": "Votre pays",
   "f.countryNote": "Rempli d'après votre connexion. Modifiez-le s'il est faux, par exemple si vous utilisez un VPN. Nous ne conservons que le pays, jamais votre position exacte.",
-  "f.consent": "L'adhésion inclut des nouvelles de la campagne par e-mail, environ toutes les deux semaines. Désinscription en un clic, à tout moment.",
+  "f.consent": "Rejoindre enregistre votre soutien à une cause politique, ce qui constitue des données personnelles sensibles. Nous ne les utilisons que pour placer votre étoile sur la carte et, si vous choisissez de devenir membre, pour vous écrire au sujet de la campagne. Nous ne les partageons ni ne les vendons jamais.",
   "f.submit": "Devenez une étoile",
-  "f.fine": "Gratuit, et utilisé uniquement pour vous écrire au sujet de cette campagne. Nous ne partageons ni ne vendons jamais vos données. <a href=\"privacy.html\">Politique de confidentialité (en anglais)</a>.",
+  "f.fine": "Gratuit. Retirez votre étoile à tout moment : <a href=\"remove-star.html\">retirer mon étoile</a>. <a href=\"privacy.html\">Politique de confidentialité (en anglais)</a>.",
   "done.h": "Votre étoile brille.",
   "done.p": "Un ciel se remplit étoile par étoile. Invitez quelqu'un à ajouter la sienne.",
   "b.share": "Partager",
@@ -148,5 +148,10 @@
   "explore.petition.go": "Ajouter mon nom",
   "explore.countries.t": "Trouver votre pays",
   "explore.countries.p": "Une page pour chacun des 27 États membres, dans sa propre langue.",
-  "explore.countries.go": "Choisir un pays"
+  "explore.countries.go": "Choisir un pays",
+  "f.star": "Ajouter mon étoile",
+  "f.starNote": "Votre étoile va sur la carte. Nous ne vous envoyons aucun e-mail.",
+  "f.member": "Ajouter mon étoile et devenir membre",
+  "f.memberNote": "Pareil, plus des nouvelles de la campagne par e-mail environ toutes les deux semaines. Nous vous envoyons d'abord un lien de confirmation. Désabonnement en un clic : votre étoile reste sur la carte.",
+  "js.doneConfirm": "Encore une étape : nous vous avons envoyé un lien par e-mail. Cliquez dessus pour confirmer, et votre étoile rejoindra la carte et la liste."
 }

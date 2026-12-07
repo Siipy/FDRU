@@ -67,12 +67,12 @@
   "f.name": "Vorname (optional)",
   "f.namePh": "Lena",
   "f.email": "E-Mail",
-  "f.why": "Warum deine E-Mail-Adresse? Jeder Stern ist ein echter Mensch, deshalb fragen wir pro Stern nach einer E-Mail-Adresse. Wir nutzen sie nur für Neuigkeiten zur Kampagne, und jede Nachricht enthält einen Abmeldelink mit einem Klick.",
+  "f.why": "Warum deine E-Mail? Jeder Stern ist ein echter Mensch, deshalb bitten wir um eine E-Mail pro Stern. Wenn du nur deinen Stern hinzufügst, schreiben wir dir nie.",
   "f.country": "Dein Land",
   "f.countryNote": "Aus deiner Verbindung vorausgefüllt. Ändere es, wenn es nicht stimmt, zum Beispiel bei einem VPN. Wir speichern nur das Land, niemals deinen genauen Standort.",
-  "f.consent": "Die Mitgliedschaft umfasst Neuigkeiten zur Kampagne per E-Mail, etwa alle zwei Wochen. Abmelden jederzeit mit einem Klick.",
+  "f.consent": "Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du Mitglied werden möchtest, um dir E-Mails zur Kampagne zu schicken. Wir geben sie nie weiter und verkaufen sie nie.",
   "f.submit": "Werde zum Stern",
-  "f.fine": "Kostenlos, und wir nutzen deine Adresse nur für E-Mails zu dieser Kampagne. Wir geben deine Daten niemals weiter und verkaufen sie nicht. <a href=\"privacy.html\">Datenschutzerklärung (Englisch)</a>.",
+  "f.fine": "Kostenlos. Nimm deinen Stern jederzeit herunter: <a href=\"remove-star.html\">meinen Stern entfernen</a>. <a href=\"privacy.html\">Datenschutzerklärung (Englisch)</a>.",
   "done.h": "Dein Stern leuchtet.",
   "done.p": "Ein Himmel füllt sich Stern für Stern. Bitte jemanden, auch einen zu setzen.",
   "b.share": "Teilen",
@@ -132,5 +132,10 @@
   "js.invited": "Jemand hat dich hierher geschickt. Setz deinen Stern neben seinen.",
   "js.inviteNote": "Wer über deine Links mitmacht, zählt für dich. Deine Zahl siehst du jederzeit unter {link}",
   "js.mineTitle": "Sterne über deinen Link: {n}",
-  "js.mineNone": "Über deinen Link ist noch kein Stern dazugekommen. Schick ihn an drei Leute."
+  "js.mineNone": "Über deinen Link ist noch kein Stern dazugekommen. Schick ihn an drei Leute.",
+  "f.star": "Meinen Stern hinzufügen",
+  "f.starNote": "Dein Stern kommt auf die Karte. Wir schicken dir keine E-Mails.",
+  "f.member": "Meinen Stern hinzufügen und Mitglied werden",
+  "f.memberNote": "Dasselbe, plus Neuigkeiten zur Kampagne per E-Mail etwa alle zwei Wochen. Zuerst schicken wir dir einen Bestätigungslink. Abmelden mit einem Klick: dein Stern bleibt auf der Karte.",
+  "js.doneConfirm": "Noch ein Schritt: Wir haben dir einen Link per E-Mail geschickt. Klicke darauf, um zu bestätigen, dann kommt dein Stern auf die Karte und in die Liste."
 }

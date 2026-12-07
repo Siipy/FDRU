@@ -268,16 +268,19 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Giulia"></label>
         <label class="req"><span data-i="f.email">Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Why your email? Each star is one real person, so we ask for one email per star. We only use it for campaign updates, and every message has a one-click unsubscribe.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Why your email? Each star is one real person, so we ask for one email per star. If you only add your star, we never email you.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12" data-i="f.consent">Joining includes campaign updates by email, about every two weeks. Unsubscribe in one click, any time.</p>
-        <button class="submit" type="submit"><span data-i="f.submit">Become a star</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-b" data-i="f.consent">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you choose to become a member, to email you about the campaign. We never share or sell it.</p>
+        <div class="choices">
+          <div class="choice"><button class="submit" type="submit" data-kind="star"><span data-i="f.star">Add my star</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="star" data-i="f.starNote">Your star goes on the map. We send you no emails.</p></div>
+          <div class="choice"><button class="submit" type="submit" data-kind="member"><span data-i="f.member">Add my star and become a member</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="member" data-i="f.memberNote">Same, plus campaign updates by email about every two weeks. We email you a link to confirm first. Unsubscribe in one click: your star stays on the map.</p></div>
+        </div>
         <p class="form-msg" aria-live="polite"></p>
-        <p class="fine" data-i="f.fine">Free, and only used to email you about this campaign. We never share or sell your details. <a href="privacy.html">Privacy policy</a>.</p>
+        <p class="fine" data-i="f.fine">Free. Take your star down any time: <a href="remove-star.html">remove my star</a>. <a href="privacy.html">Privacy policy</a>.</p>
       </form>
       <div class="done" id="done" hidden aria-live="polite">
         <h3 id="doneTitle" data-i="done.h">Your star is up.</h3>
@@ -290,6 +293,7 @@
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else" data-i="b.again">Sign up someone else</button>
         </div>
         <p class="invite-note" id="inviteNote" hidden></p>
+        <p class="invite-note" id="doneConfirm" hidden data-i="js.doneConfirm">One more step: we've emailed you a link. Click it to confirm, and your star joins the map and the list.</p>
         <div class="referral" id="referral" hidden></div>
       </div>
     </div>

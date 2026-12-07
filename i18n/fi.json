@@ -67,9 +67,9 @@
   "f.name": "Etunimi (vapaaehtoinen)",
   "f.namePh": "Aino",
   "f.email": "Sähköposti",
-  "f.consent": "Jäsenyyteen kuuluu kampanjan uutiset sähköpostitse noin kahden viikon välein. Voit lopettaa tilauksen milloin tahansa yhdellä napsautuksella.",
+  "f.consent": "Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos päätät liittyä jäseneksi, kampanjasta kertovien sähköpostien lähettämiseen. Emme koskaan jaa tai myy sitä.",
   "f.submit": "Ryhdy tähdeksi",
-  "f.fine": "Maksuton, ja käytämme osoitettasi vain tätä kampanjaa koskeviin viesteihin. Emme koskaan jaa tai myy tietojasi. <a href=\"privacy.html\">Tietosuojaseloste (englanniksi)</a>.",
+  "f.fine": "Ilmainen. Voit poistaa tähtesi milloin tahansa: <a href=\"remove-star.html\">poista tähteni</a>. <a href=\"privacy.html\">Tietosuojaseloste (englanniksi)</a>.",
   "done.h": "Tähtesi loistaa.",
   "done.p": "Taivas täyttyy tähti kerrallaan. Pyydä jotakuta lisäämään omansa.",
   "b.share": "Jaa",
@@ -128,5 +128,11 @@
   "js.invited": "Ystäväsi lähetti sinut tänne. Lisää tähtesi hänen tähtensä viereen.",
   "js.inviteNote": "Jokainen, joka liittyy linkkiesi kautta, lasketaan sinulle. Näet lukusi milloin vain osoitteessa {link}",
   "js.mineTitle": "Linkkisi kautta lisätyt tähdet: {n}",
-  "js.mineNone": "Linkkisi kautta ei ole vielä tullut tähtiä. Lähetä se kolmelle ihmiselle."
+  "js.mineNone": "Linkkisi kautta ei ole vielä tullut tähtiä. Lähetä se kolmelle ihmiselle.",
+  "f.why": "Miksi sähköpostisi? Jokainen tähti on yksi oikea ihminen, joten pyydämme yhden sähköpostin tähteä kohti. Jos lisäät vain tähtesi, emme kirjoita sinulle koskaan.",
+  "f.star": "Lisää tähteni",
+  "f.starNote": "Tähtesi tulee kartalle. Emme lähetä sinulle sähköposteja.",
+  "f.member": "Lisää tähteni ja liity jäseneksi",
+  "f.memberNote": "Sama, sekä kampanjan kuulumisia sähköpostilla noin kahden viikon välein. Lähetämme ensin vahvistuslinkin. Voit perua yhdellä napsautuksella: tähtesi pysyy kartalla.",
+  "js.doneConfirm": "Vielä yksi vaihe: lähetimme sinulle linkin sähköpostilla. Vahvista napsauttamalla sitä, niin tähtesi tulee kartalle ja listalle."
 }
