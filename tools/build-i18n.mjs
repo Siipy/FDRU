@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COUNTRY_PATHS } from './countries-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://federalise.eu';
@@ -223,11 +224,11 @@ for (const p of PAGES) for (const [c] of LANGS) {
   for (const [a] of LANGS) sm.push(`    <xhtml:link rel="alternate" hreflang="${a}" href="${url(a, p.path)}"/>`);
   sm.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', p.path)}"/>`, '  </url>');
 }
-for (const path of EXTRA) {
+for (const path of [...EXTRA, ...COUNTRY_PATHS]) {
   const f = join(path.slice(1), 'index.html');
   if (!existsSync(join(ROOT, f))) throw new Error(`sitemap: ${f} is listed in EXTRA but doesn't exist`);
   sm.push('  <url>', `    <loc>${SITE}${path}</loc>`, '  </url>');
 }
 sm.push('</urlset>', '');
 write('sitemap.xml', sm.join('\n'));
-console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length, 'addresses.');
+console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length + COUNTRY_PATHS.length, 'addresses.');
