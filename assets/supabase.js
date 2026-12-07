@@ -28,6 +28,10 @@ window.empDb = (function () {
     // The "Join the team" form (federalise.eu/help/). Needs supabase/helpers.sql in Siipy/emp.
     helper: h => rpc("join_helper", { p_campaign: cfg.campaign, p_name: h.name, p_email: h.email, p_country: h.country || null, p_skills: h.skills, p_message: h.message || null, p_consent_text: h.consentText }),
     invites: code => rpc("invite_count", { p_code: code }),
+    // Needs supabase/leaderboard.sql in Siipy/emp. Until it is run these answer 404 and the page hides the board.
+    summary: code => rpc("invite_summary", { p_code: code }),
+    boardName: (code, name) => rpc("set_leaderboard_name", { p_code: code, p_name: name }),
+    board: () => rpc("invite_leaderboard", { p_campaign: cfg.campaign, p_limit: 10 }),
     leave: token => rpc("leave_campaign", { p_token: token }),
     count: () => rpc("campaign_star_count", { p_campaign: cfg.campaign }),
     map: () => rpc("campaign_star_map", { p_campaign: cfg.campaign })

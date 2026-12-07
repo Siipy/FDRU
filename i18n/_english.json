@@ -151,6 +151,31 @@
   "js.soFar": "{stars} so far. Add yours.",
   "js.invited": "A friend sent you here. Add your star next to theirs.",
   "js.inviteNote": "Everyone who joins through your links counts as yours. See your count any time at {link}",
-  "js.mineTitle": "Stars added through your link: {n}",
-  "js.mineNone": "No stars through your link yet. Send it to three people."
+  "js.mineTitle": {
+    "one": "You've brought {n} friend.",
+    "other": "You've brought {n} friends."
+  },
+  "js.mineNone": "No stars through your link yet. Send it to three people.",
+  "js.badge1": "First spark",
+  "js.badge3": "Cluster",
+  "js.badge10": "Constellation",
+  "js.badge25": "Galaxy",
+  "js.refNext": {
+    "one": "{n} more friend and you earn {badge}.",
+    "other": "{n} more friends and you earn {badge}."
+  },
+  "js.refAll": "You've earned every badge. Thank you.",
+  "js.refBoardH": "Top inviters",
+  "js.refBoardEmpty": "Nobody on the board yet. Be the first.",
+  "js.refBoardCount": {
+    "one": "{n} friend",
+    "other": "{n} friends"
+  },
+  "js.refOptP": "Want to be on the board? Pick any name or nickname. Only that name and your count are shown, never your email.",
+  "js.refPlaceholder": "Name or nickname",
+  "js.refAdd": "Add me",
+  "js.refRemove": "Remove me",
+  "js.refOn": "You're on the board as {name}.",
+  "js.refBad": "That name can't be used. Use 2 to 24 letters or digits, no links.",
+  "js.refErr": "Something went wrong. Please try again."
 }

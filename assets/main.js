@@ -391,12 +391,46 @@ const home=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t
 let url=home;
 function newCode(){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return[...b].map(x=>a[x%a.length]).join('')}
 function setShare(u){url=u;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
+/* ---------- badges and the top-inviters board (supabase/leaderboard.sql in Siipy/emp) ---------- */
+const BADGES=[1,3,10,25];
+function referral(code){
+  const box=$('#referral');if(!box||!window.empDb||!window.empDb.summary)return;
+  Promise.all([window.empDb.summary(code),window.empDb.board().catch(()=>null)]).then(([me,rows])=>{
+    if(!me||typeof me.count!=='number')return;
+    const n=me.count;box.textContent='';
+    const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+    const row=el('div','badges');
+    BADGES.forEach(b=>{const x=el('span','badge'+(n>=b?' on':''));x.append(el('b',null,b),el('i',null,t('js.badge'+b)));row.append(x)});
+    box.append(row);
+    const next=BADGES.find(b=>b>n);
+    box.append(el('p','ref-next',next?t('js.refNext',{n:next-n,badge:t('js.badge'+next)}):t('js.refAll')));
+    if(rows){
+      box.append(el('h4',null,t('js.refBoardH')));
+      if(rows.length){const ol=el('ol','board');rows.forEach(r=>{const li=el('li');li.append(el('span',null,r.name),el('em',null,t('js.refBoardCount',{n:r.joined})));ol.append(li)});box.append(ol)}
+      else box.append(el('p','ref-next',t('js.refBoardEmpty')));
+      const form=el('form','ref-opt'),msg=el('p','ref-next'),inp=el('input'),go=el('button','btn',me.name?t('js.refRemove'):t('js.refAdd'));
+      inp.maxLength=24;inp.placeholder=t('js.refPlaceholder');inp.setAttribute('aria-label',t('js.refPlaceholder'));inp.autocomplete='off';
+      go.type='submit';
+      const state=name=>{msg.textContent=name?t('js.refOn',{name}):t('js.refOptP');inp.hidden=!!name;go.textContent=name?t('js.refRemove'):t('js.refAdd');form.dataset.name=name||''};
+      state(me.name);form.append(msg,inp,go);
+      form.addEventListener('submit',e=>{e.preventDefault();const clear=!!form.dataset.name;go.disabled=true;
+        window.empDb.boardName(code,clear?null:inp.value).then(ok=>{
+          if(!ok){msg.textContent=t('js.refBad');return}
+          if(window.track)window.track(clear?'Board left':'Board joined');
+          referral(code); // redraw with the new board
+        }).catch(()=>{msg.textContent=t('js.refErr')}).finally(()=>{go.disabled=false})});
+      box.append(form);
+    }
+    box.hidden=false;
+  }).catch(()=>{}); // leaderboard.sql not run yet: nothing shows
+}
 function setInvite(code){
   myCode=code;
   setShare(home+'?r='+code);
   const note=$('#inviteNote'),own=home+'?mine='+code;
   note.innerHTML=t('js.inviteNote',{link:'<a href="'+own+'#join">'+own.replace(/^https:\/\//,'')+'</a>'});
   note.hidden=false;
+  referral(code);
 }
 setShare(home);
 if(invitedBy){const inv=$('#invited');$('span',inv).textContent=t('js.invited');inv.hidden=false;if(window.track)window.track('Invite visit')}
