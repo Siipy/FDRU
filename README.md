@@ -8,6 +8,7 @@ Plain static site for GitHub Pages: no build step at deploy time, no dependencie
 
 ```
 index.html              the homepage
+                        links to the quiz, open letter and countries: a small header menu (wide screens), an "explore" band above the sign-up, and the footer. Events: "Homepage link click" with data-track-to (quiz, petition, countries) and data-track-place (header, explore, footer). The quiz link is per language via the explore.quiz.href key (French points at /fr/quiz/). /share/ is deliberately not linked.
 privacy.html            privacy policy
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
 donate/                 "Support running costs" page (English only): bank details behind a reveal button, estimated monthly costs. To add a platform such as Ko-fi, copy the commented-out button in donate/index.html

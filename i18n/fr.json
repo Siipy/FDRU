@@ -129,5 +129,21 @@
   "js.invited": "Quelqu'un vous a envoyé ici. Ajoutez votre étoile à côté de la sienne.",
   "js.inviteNote": "Chaque personne qui rejoint par vos liens compte pour vous. Voyez votre total à tout moment sur {link}",
   "js.mineTitle": "Étoiles ajoutées grâce à votre lien : {n}",
-  "js.mineNone": "Pas encore d'étoile grâce à votre lien. Envoyez-le à trois personnes."
+  "js.mineNone": "Pas encore d'étoile grâce à votre lien. Envoyez-le à trois personnes.",
+  "nav.aria": "Autres pages du site",
+  "nav.quiz": "Quiz",
+  "nav.petition": "Lettre ouverte (EN)",
+  "nav.countries": "Pays (EN)",
+  "explore.kicker": "D'autres façons d'entrer",
+  "explore.h": "Trouvez votre <em>place.</em>",
+  "explore.quiz.href": "/fr/quiz/",
+  "explore.quiz.t": "Quel fédéraliste êtes-vous ?",
+  "explore.quiz.p": "Dix affirmations, deux minutes, un score à partager.",
+  "explore.quiz.go": "Faire le quiz",
+  "explore.petition.t": "Signer la lettre ouverte (en anglais)",
+  "explore.petition.p": "Ajoutez votre nom à ceux qui demandent une Europe fédérale.",
+  "explore.petition.go": "Ajouter mon nom",
+  "explore.countries.t": "Trouver votre pays",
+  "explore.countries.p": "Une page pour chacun des 27 États membres, dans sa propre langue.",
+  "explore.countries.go": "Choisir un pays"
 }
