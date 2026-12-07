@@ -5,7 +5,7 @@
   "og.desc": "Për çështjet më të rëndësishme, një qeveri e vetme ende mund të thotë jo për gjithë Evropën. Një fushatë e pavarur qytetare për një Evropë federale.",
   "brand.top": "Federalise Europe, kthehu lart",
   "brand.home": "Federalise Europe, kreu",
-  "cta": "Bëhu yll",
+  "cta": "Shto yllin tënd",
   "hero.kicker": "Një fushatë qytetare për një Evropë federale",
   "hero.l1": "12 yje.",
   "hero.l2": "27 <em>veto.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Arta",
   "f.email": "Email",
   "f.consent": "Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse zgjedh të bëhesh anëtar, për të të shkruar për fushatën. Nuk i ndajmë dhe nuk i shesim kurrë.",
-  "f.submit": "Bëhu yll",
+  "f.submit": "Shto yllin tim",
   "f.fine": "Falas. Hiqe yllin tënd kur të duash: <a href=\"remove-star.html\">hiq yllin tim</a>. <a href=\"privacy.html\">Politika e privatësisë (në anglisht)</a>.",
   "done.h": "Ylli yt shkëlqen.",
   "done.p": "Qielli mbushet yll pas ylli. Kërkoji dikujt të shtojë yllin e vet.",
@@ -132,7 +132,7 @@
   "f.why": "Pse email-i yt? Çdo yll është një person i vërtetë, ndaj kërkojmë një email për yll. Nëse shton vetëm yllin tënd, nuk të shkruajmë kurrë.",
   "f.star": "Shto yllin tim",
   "f.starNote": "Ylli yt shkon në hartë. Nuk të dërgojmë email.",
-  "f.member": "Shto yllin tim dhe bëhu anëtar",
+  "f.member": "Shto yllin tim dhe bëhu anëtar (falas)",
   "f.memberNote": "Njësoj, plus lajme të fushatës me email afërsisht çdo dy javë. Së pari të dërgojmë një lidhje konfirmimi. Çregjistrohesh me një klikim: ylli yt mbetet në hartë.",
   "js.doneConfirm": "Edhe një hap: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar dhe ylli yt hyn në hartë dhe në listë."
 }

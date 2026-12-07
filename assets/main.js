@@ -280,7 +280,7 @@ let fbtn=fbtns[0];const busy=()=>fbtns.some(b=>b.disabled),setBusy=v=>fbtns.forE
 const ready=window.empDb&&window.empDb.ready?window.empDb.signupReady():Promise.resolve(false);
 ready.then(ok=>{if(!ok)$('.choices',form).classList.add('legacy')});
 const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
-// Every press of "Become a star" used to be logged as "Form submitted", even when it was turned back
+// Every press of "Add my star" used to be logged as "Form submitted", even when it was turned back
 // (box not ticked, email mistyped), so most members showed 2 or 3 submits. Presses that are turned
 // back are now stopped here, before the analytics script sees them, and logged as "Sign-up blocked"
 // with the reason. "Form submitted" now means a sign-up that was actually sent to the database.

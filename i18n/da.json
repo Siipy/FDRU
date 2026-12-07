@@ -5,7 +5,7 @@
   "og.desc": "I de vigtigste spørgsmål kan én regering stadig sige nej på hele Europas vegne. En uafhængig borgerkampagne for et føderalt Europa.",
   "brand.top": "Federalise Europe, til toppen",
   "brand.home": "Federalise Europe, forside",
-  "cta": "Bliv en stjerne",
+  "cta": "Tilføj din stjerne",
   "hero.kicker": "En borgerkampagne for et føderalt Europa",
   "hero.l1": "12 stjerner.",
   "hero.l2": "27 <em>vetoer.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Freja",
   "f.email": "E-mail",
   "f.consent": "Når du tilmelder dig, registreres din støtte til en politisk sag, hvilket er følsomme personoplysninger. Vi bruger dem kun til at sætte din stjerne på kortet og, hvis du vælger at blive medlem, til at skrive til dig om kampagnen. Vi deler eller sælger dem aldrig.",
-  "f.submit": "Bliv en stjerne",
+  "f.submit": "Tilføj min stjerne",
   "f.fine": "Gratis. Tag din stjerne ned når som helst: <a href=\"remove-star.html\">fjern min stjerne</a>. <a href=\"privacy.html\">Privatlivspolitik (på engelsk)</a>.",
   "done.h": "Din stjerne lyser.",
   "done.p": "En himmel fyldes én stjerne ad gangen. Bed nogen om at tilføje deres.",
@@ -132,7 +132,7 @@
   "f.why": "Hvorfor din e-mail? Hver stjerne er ét rigtigt menneske, så vi beder om én e-mail pr. stjerne. Hvis du kun tilføjer din stjerne, skriver vi aldrig til dig.",
   "f.star": "Tilføj min stjerne",
   "f.starNote": "Din stjerne kommer på kortet. Vi sender dig ingen e-mails.",
-  "f.member": "Tilføj min stjerne og bliv medlem",
+  "f.member": "Tilføj min stjerne og bliv medlem (gratis)",
   "f.memberNote": "Det samme, plus nyt fra kampagnen på e-mail cirka hver anden uge. Vi sender dig først et link til bekræftelse. Afmeld med ét klik: din stjerne bliver på kortet.",
   "js.doneConfirm": "Ét trin mere: vi har sendt dig et link på e-mail. Klik på det for at bekræfte, så kommer din stjerne på kortet og på listen."
 }
