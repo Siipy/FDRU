@@ -195,7 +195,7 @@ function countryPage([cc, slug, , lang, meps]) {
         <label class="req"><span>${d['f.email']}</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">${d['f.why']}</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <label class="check"><input type="checkbox" name="consent"><span class="consent-text">${d['f.consent']}</span></label>
+        <p class="consent-notice consent-text" data-terms="2026-12">${d['f.consent']}</p>
         <button class="submit" type="submit"><span>${d['f.submit']}</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">${fixLinks(d['f.fine'])}</p>
