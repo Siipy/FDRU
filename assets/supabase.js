@@ -30,6 +30,19 @@ window.empDb = (function () {
     invites: code => rpc("invite_count", { p_code: code }),
     leave: token => rpc("leave_campaign", { p_token: token }),
     count: () => rpc("campaign_star_count", { p_campaign: cfg.campaign }),
-    map: () => rpc("campaign_star_map", { p_campaign: cfg.campaign })
+    map: () => rpc("campaign_star_map", { p_campaign: cfg.campaign }),
+    // The open letter (federalise.eu/petition/). Needs supabase/petition.sql in Siipy/emp.
+    petition: {
+      status: slug => rpc("petition_status", { p_petition: slug }),
+      recent: (slug, n) => rpc("petition_recent", { p_petition: slug, p_limit: n || 8 }),
+      countries: slug => rpc("petition_countries", { p_petition: slug }),
+      sign: a => rpc("sign_petition", {
+        p_petition: a.petition, p_name: a.name || null, p_show_name: !!a.showName, p_email: a.email,
+        p_country: a.country || null, p_show_country: !!a.showCountry, p_statement: a.statement,
+        p_join: !!a.join, p_consent_text: a.join ? a.consentText : null,
+        p_invite_code: a.join ? (a.inviteCode || null) : null, p_invited_by: a.join ? (a.invitedBy || null) : null,
+        p_hp: a.hp || null
+      })
+    }
   };
 })();
