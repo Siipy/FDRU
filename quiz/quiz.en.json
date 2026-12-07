@@ -75,11 +75,11 @@
     },
     {
       "id": "commission-president",
-      "text": "The head of the EU's executive, the Commission president, should be elected directly by voters across Europe.",
+      "text": "The head of the EU's executive, the Commission president, should be chosen democratically, either directly by voters or by the elected European Parliament, rather than picked by national leaders.",
       "reverse": false,
       "fact": "Today national leaders in the European Council propose the Commission president, and the European Parliament approves or rejects them. Voters do not choose them directly.",
       "source": { "label": "Article 17 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
-      "other": "A Europe-wide election could be won by candidates few people in smaller countries know, and a president with a direct mandate could clash with national leaders who also have their own."
+      "other": "National leaders are themselves elected, and their say keeps the Commission answerable to the countries that must carry out its decisions. A president chosen by Parliament or by a Europe-wide vote could clash with them or be less accountable to smaller countries."
     },
     {
       "id": "parliament-initiative",
@@ -115,7 +115,7 @@
     },
     {
       "id": "treaty-change",
-      "text": "Changing the EU treaties should need approval from a majority of countries, not every single one.",
+      "text": "Changing the EU treaties should need approval from a majority, not from every single country.",
       "reverse": false,
       "fact": "Treaty change today needs every government to agree, and then every country has to ratify it, sometimes by referendum.",
       "source": { "label": "Article 48 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
@@ -123,11 +123,11 @@
     },
     {
       "id": "citizens-constitution",
-      "text": "Any new European constitution should be drafted by an assembly of citizens and elected representatives, then put to a Europe-wide vote.",
+      "text": "Any new European constitution should be drafted with the direct involvement of citizens, not only by governments.",
       "reverse": false,
       "fact": "The 2021 to 2022 Conference on the Future of Europe brought citizens and politicians together and produced 49 proposals. Any treaty change still has to be agreed by governments.",
       "source": { "label": "Conference on the Future of Europe, final report", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
-      "other": "Elected governments and parliaments already represent citizens. A Europe-wide vote could see large countries outvote small ones, and ordinary referendums often become votes on other things."
+      "other": "Elected governments and parliaments already represent citizens, and constitutions have long been written by them. A citizens' assembly can be hard to make truly representative, and it could slow down or sidestep elected bodies."
     }
   ]
 }
