@@ -77,7 +77,7 @@
   "f.countryNote": "Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.",
   "f.consent": "Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you choose to become a member, to email you about the campaign. We never share or sell it.",
   "f.member": "Add my star and become a member (free)",
-  "f.memberNote": "Same, plus campaign updates by email about every two weeks. We email you a link to confirm first. Unsubscribe in one click: your star stays on the map.",
+  "f.memberNote": "Same, plus campaign updates by email about every two weeks. Unsubscribe in one click: your star stays on the map.",
   "f.star": "Add my star",
   "f.starNote": "Your star goes on the map. We send you no emails.",
   "f.fine": "Free. Take your star down any time: <a href=\"remove-star.html\">remove my star</a>. <a href=\"privacy.html\">Privacy policy</a>.",

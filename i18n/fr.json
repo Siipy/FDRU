@@ -152,6 +152,6 @@
   "f.star": "Ajouter mon étoile",
   "f.starNote": "Votre étoile va sur la carte. Nous ne vous envoyons aucun e-mail.",
   "f.member": "Ajouter mon étoile et devenir membre (gratuit)",
-  "f.memberNote": "Pareil, plus des nouvelles de la campagne par e-mail environ toutes les deux semaines. Nous vous envoyons d'abord un lien de confirmation. Désabonnement en un clic : votre étoile reste sur la carte.",
+  "f.memberNote": "Pareil, plus des nouvelles de la campagne par e-mail environ toutes les deux semaines. Désabonnement en un clic : votre étoile reste sur la carte.",
   "js.doneConfirm": "Encore une étape : nous vous avons envoyé un lien par e-mail. Cliquez dessus pour confirmer, et votre étoile rejoindra la carte et la liste."
 }

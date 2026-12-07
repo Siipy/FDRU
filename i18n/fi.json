@@ -133,6 +133,6 @@
   "f.star": "Lisää tähteni",
   "f.starNote": "Tähtesi tulee kartalle. Emme lähetä sinulle sähköposteja.",
   "f.member": "Lisää tähteni ja liity jäseneksi (ilmainen)",
-  "f.memberNote": "Sama, sekä kampanjan kuulumisia sähköpostilla noin kahden viikon välein. Lähetämme ensin vahvistuslinkin. Voit perua yhdellä napsautuksella: tähtesi pysyy kartalla.",
+  "f.memberNote": "Sama, sekä kampanjan kuulumisia sähköpostilla noin kahden viikon välein. Voit perua yhdellä napsautuksella: tähtesi pysyy kartalla.",
   "js.doneConfirm": "Vielä yksi vaihe: lähetimme sinulle linkin sähköpostilla. Vahvista napsauttamalla sitä, niin tähtesi tulee kartalle ja listalle."
 }

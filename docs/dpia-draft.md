@@ -15,7 +15,7 @@ Joining records support for a political cause, which is special-category data (U
 | Lawful basis | Explicit consent: Art. 6(1)(a) and Art. 9(2)(a). Two separate choices; email is not bundled into the map-only option. |
 | Processors | Supabase (database, London), Resend (transactional email, EU), Brevo (newsletters, EU). Data processing agreements in place; confirm and file them. |
 | Recipients / sharing | None. Never shared or sold. The public map shows only rounded per-country totals, delayed by up to an hour. |
-| Retention | Until the person removes their star. Unconfirmed member sign-ups deleted after 30 days. Unsubscribing from email keeps only the star. List deleted if the campaign ends or no email was sent in two years. |
+| Retention | Until the person removes their star. (Unconfirmed sign-ups are deleted after 30 days if confirmation is ever re-enabled.) Unsubscribing from email keeps only the star. List deleted if the campaign ends or no email was sent in two years. |
 | Transfers | UK to EU and EU to UK covered by adequacy decisions; Resend/Brevo transfers by their DPAs and standard clauses. |
 
 ## 3. Necessity and proportionality
@@ -27,7 +27,7 @@ Joining records support for a political cause, which is special-category data (U
 ## 4. Risks and measures
 | # | Risk | Likelihood | Severity | Measure | Residual |
 |---|---|---|---|---|---|
-| 1 | Someone is signed up by a third party using their email (political-opinion data about a person who did not consent) | Medium | High | Members must click an emailed confirmation link before they count or get email. Map-only stars have no confirmation (no email is sent): a third party could add someone's address as a star. Mitigation: the person can remove it, and the notice states what is recorded. Consider adding confirmation for stars too. | Medium |
+| 1 | Someone is signed up by a third party using their email (political-opinion data about a person who did not consent) | Medium | Medium | **Email confirmation (double opt-in) is switched off** (decision of the controller, 7 Dec 2026: email quota/cost and sign-up flow). The code is kept and dormant: `update internal_settings set value='on' where key='double_opt_in'` re-enables it for new members. With it off, a third party could sign up someone else's address as a star or member and that person would get a welcome email. Mitigation: every email has a one-click unsubscribe (which stops all email), the remove-star page deletes the record, welcome and follow-ups are few, and the notice states what is recorded. Re-enable confirmation if abuse is seen or if advised. | Medium |
 | 2 | Database breach exposes emails linked to a political opinion | Low | High | No public table access (row-level security, no direct reads); only defined functions callable; admin sign-in; Supabase hosting. Keep the secret key out of the site. Consider two-factor on all admin and hosting accounts. | Low-Medium |
 | 3 | Map reveals individuals | Low | High | Only rounded per-country totals, hourly delay, small noise; random placement; very small countries could reveal a single person, so keep the "at least 1" rounding under review. | Low |
 | 4 | Consent not freely given or not specific | Low | High | Two equally prominent buttons; email not bundled; notice and chosen wording stored with each sign-up. | Low |
@@ -41,7 +41,7 @@ Joining records support for a political cause, which is special-category data (U
 1. Pay the ICO data protection fee, or confirm an exemption applies, and register if required.
 2. Decide whether an EU representative (Art. 27) is needed, and appoint one if so.
 3. Have the privacy notice, the two choice wordings and this DPIA checked by a data protection lawyer.
-4. Decide whether map-only stars should also confirm their email (risk 1) and whether to collect their email at all (section 3).
+4. Confirmation is off by decision (risk 1): record the reasoning, review if abuse appears, and decide whether to collect email for map-only stars at all (section 3). Consider a lawyer's view on third-party sign-ups.
 5. Confirm the data processing agreements with Supabase, Resend and Brevo are signed and filed, and check backup retention in Supabase so "deleted" means deleted.
 6. Enable two-factor authentication on Supabase, Resend, Brevo, GitHub and the domain registrar.
 7. Review annually; record the date and outcome here.
