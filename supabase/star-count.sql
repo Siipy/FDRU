@@ -1,3 +1,4 @@
+-- SUPERSEDED once emp/supabase/star-signup.sql is run: it redefines this function to count map-only stars and confirmed members. Do not re-run this file after that.
 -- Public star counter for federalise.eu (and any other campaign site).
 --
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run. Safe to re-run.

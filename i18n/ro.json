@@ -67,9 +67,9 @@
   "f.name": "Prenume (opțional)",
   "f.namePh": "Ioana",
   "f.email": "E-mail",
-  "f.consent": "Calitatea de membru include noutăți despre campanie prin e-mail, cam o dată la două săptămâni. Te dezabonezi cu un clic, oricând.",
+  "f.consent": "Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă alegi să devii membru, pentru a-ți scrie despre campanie. Nu le partajăm și nu le vindem niciodată.",
   "f.submit": "Devino o stea",
-  "f.fine": "Gratuit și folosit doar ca să-ți scriem despre această campanie. Nu-ți împărtășim și nu-ți vindem niciodată datele. <a href=\"privacy.html\">Politica de confidențialitate (în engleză)</a>.",
+  "f.fine": "Gratuit. Îți poți retrage steaua oricând: <a href=\"remove-star.html\">elimină steaua mea</a>. <a href=\"privacy.html\">Politica de confidențialitate (în engleză)</a>.",
   "done.h": "Steaua ta strălucește.",
   "done.p": "Cerul se umple stea cu stea. Roagă pe cineva să-și adauge și el steaua.",
   "b.share": "Distribuie",
@@ -128,5 +128,11 @@
   "js.invited": "Un prieten te-a trimis aici. Adaugă-ți steaua lângă a lui.",
   "js.inviteNote": "Oricine se alătură prin linkurile tale contează pentru tine. Vezi oricând numărul la {link}",
   "js.mineTitle": "Stele adăugate prin linkul tău: {n}",
-  "js.mineNone": "Încă nicio stea prin linkul tău. Trimite-l la trei oameni."
+  "js.mineNone": "Încă nicio stea prin linkul tău. Trimite-l la trei oameni.",
+  "f.why": "De ce e-mailul tău? Fiecare stea este o persoană reală, așa că cerem un e-mail per stea. Dacă îți adaugi doar steaua, nu îți scriem niciodată.",
+  "f.star": "Adaugă steaua mea",
+  "f.starNote": "Steaua ta ajunge pe hartă. Nu îți trimitem e-mailuri.",
+  "f.member": "Adaugă steaua mea și devino membru",
+  "f.memberNote": "La fel, plus noutăți despre campanie prin e-mail aproximativ la două săptămâni. Mai întâi îți trimitem un link de confirmare. Te dezabonezi cu un clic: steaua ta rămâne pe hartă.",
+  "js.doneConfirm": "Încă un pas: ți-am trimis un link prin e-mail. Dă clic pe el pentru a confirma, iar steaua ta intră pe hartă și în listă."
 }

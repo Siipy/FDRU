@@ -67,12 +67,12 @@
   "f.name": "Nombre (opcional)",
   "f.namePh": "Lucía",
   "f.email": "Correo electrónico",
-  "f.why": "¿Por qué tu correo? Cada estrella es una persona real, así que pedimos un correo por estrella. Solo lo usamos para novedades de la campaña, y cada mensaje trae un enlace para darte de baja con un clic.",
+  "f.why": "¿Por qué tu correo? Cada estrella es una persona real, así que pedimos un correo por estrella. Si solo añades tu estrella, nunca te escribimos.",
   "f.country": "Tu país",
   "f.countryNote": "Rellenado según tu conexión. Cámbialo si no es correcto, por ejemplo si usas una VPN. Solo guardamos el país, nunca tu ubicación exacta.",
-  "f.consent": "Unirte incluye recibir novedades de la campaña por correo, más o menos cada dos semanas. Puedes darte de baja con un clic, cuando quieras.",
+  "f.consent": "Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si eliges hacerte miembro, para escribirte sobre la campaña. Nunca los compartimos ni los vendemos.",
   "f.submit": "Hazte estrella",
-  "f.fine": "Gratis, y solo lo usamos para escribirte sobre esta campaña. Nunca compartimos ni vendemos tus datos. <a href=\"privacy.html\">Política de privacidad (en inglés)</a>.",
+  "f.fine": "Gratis. Retira tu estrella cuando quieras: <a href=\"remove-star.html\">quitar mi estrella</a>. <a href=\"privacy.html\">Política de privacidad (en inglés)</a>.",
   "done.h": "Tu estrella ya brilla.",
   "done.p": "Un cielo se llena estrella a estrella. Pide a alguien que añada la suya.",
   "b.share": "Compartir",
@@ -132,5 +132,10 @@
   "js.invited": "Te ha enviado alguien que te conoce. Añade tu estrella junto a la suya.",
   "js.inviteNote": "Quien se una con tus enlaces cuenta como tuyo. Mira tu cifra cuando quieras en {link}",
   "js.mineTitle": "Estrellas añadidas con tu enlace: {n}",
-  "js.mineNone": "Aún no hay estrellas con tu enlace. Envíalo a tres personas."
+  "js.mineNone": "Aún no hay estrellas con tu enlace. Envíalo a tres personas.",
+  "f.star": "Añadir mi estrella",
+  "f.starNote": "Tu estrella va al mapa. No te enviamos correos.",
+  "f.member": "Añadir mi estrella y hacerme miembro",
+  "f.memberNote": "Lo mismo, más novedades de la campaña por correo cada dos semanas aproximadamente. Primero te enviamos un enlace para confirmar. Date de baja con un clic: tu estrella sigue en el mapa.",
+  "js.doneConfirm": "Un paso más: te hemos enviado un enlace por correo. Haz clic para confirmar y tu estrella entrará en el mapa y en la lista."
 }

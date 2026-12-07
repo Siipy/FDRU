@@ -67,9 +67,9 @@
   "f.name": "Förnamn (frivilligt)",
   "f.namePh": "Elsa",
   "f.email": "E-post",
-  "f.consent": "Medlemskapet inkluderar nyheter om kampanjen via e-post, ungefär varannan vecka. Avsluta med ett klick, när som helst.",
+  "f.consent": "När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du väljer att bli medlem, för att mejla dig om kampanjen. Vi delar eller säljer dem aldrig.",
   "f.submit": "Bli en stjärna",
-  "f.fine": "Gratis, och används bara för att mejla dig om den här kampanjen. Vi delar eller säljer aldrig dina uppgifter. <a href=\"privacy.html\">Integritetspolicy (på engelska)</a>.",
+  "f.fine": "Gratis. Ta bort din stjärna när du vill: <a href=\"remove-star.html\">ta bort min stjärna</a>. <a href=\"privacy.html\">Integritetspolicy (på engelska)</a>.",
   "done.h": "Din stjärna lyser.",
   "done.p": "En himmel fylls en stjärna i taget. Be någon att lägga till sin.",
   "b.share": "Dela",
@@ -128,5 +128,11 @@
   "js.invited": "En vän skickade dig hit. Lägg din stjärna bredvid deras.",
   "js.inviteNote": "Alla som går med via dina länkar räknas som dina. Se ditt antal när som helst på {link}",
   "js.mineTitle": "Stjärnor via din länk: {n}",
-  "js.mineNone": "Inga stjärnor via din länk än. Skicka den till tre personer."
+  "js.mineNone": "Inga stjärnor via din länk än. Skicka den till tre personer.",
+  "f.why": "Varför din e-postadress? Varje stjärna är en riktig människa, så vi ber om en e-postadress per stjärna. Om du bara lägger till din stjärna skriver vi aldrig till dig.",
+  "f.star": "Lägg till min stjärna",
+  "f.starNote": "Din stjärna hamnar på kartan. Vi skickar inga e-postmeddelanden till dig.",
+  "f.member": "Lägg till min stjärna och bli medlem",
+  "f.memberNote": "Samma sak, plus nyheter från kampanjen via e-post ungefär varannan vecka. Först skickar vi en bekräftelselänk. Avsluta med ett klick: din stjärna ligger kvar på kartan.",
+  "js.doneConfirm": "Ett steg till: vi har skickat en länk till dig via e-post. Klicka på den för att bekräfta, så hamnar din stjärna på kartan och i listan."
 }

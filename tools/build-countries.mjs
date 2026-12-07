@@ -36,7 +36,7 @@ function dict(lang) {
   return (dictCache[lang] = { ...english, ...JSON.parse(read('i18n/en.json')), ...base, ...own[lang] });
 }
 const names = lang => { const dn = new Intl.DisplayNames([lang], { type: 'region' }); return cc => dn.of(cc); };
-const fixLinks = s => String(s).replace(/href="privacy\.html"/g, 'href="/privacy.html"');
+const fixLinks = s => String(s).replace(/href="(privacy|remove-star)\.html"/g, 'href="/$1.html"');
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 
 function switcher(lang, d) {
@@ -195,14 +195,18 @@ function countryPage([cc, slug, , lang, meps]) {
         <label class="req"><span>${d['f.email']}</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">${d['f.why']}</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12">${d['f.consent']}</p>
-        <button class="submit" type="submit"><span>${d['f.submit']}</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-b">${d['f.consent']}</p>
+        <div class="choices">
+          <div class="choice"><button class="submit" type="submit" data-kind="star"><span>${d['f.star']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="star">${d['f.starNote']}</p></div>
+          <div class="choice"><button class="submit" type="submit" data-kind="member"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="member">${d['f.memberNote']}</p></div>
+        </div>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">${fixLinks(d['f.fine'])}</p>
       </form>
       <div class="done" id="done" hidden aria-live="polite">
         <h3 id="doneTitle">${d['done.h']}</h3>
         <p>${d['done.p']}</p>
+        <p class="invite-note" id="doneConfirm" hidden>${d['js.doneConfirm']}</p>
         <div class="share">
           <button class="btn" type="button" id="shareBtn" data-track="Share" data-track-method="share sheet">${d['b.share']}</button>
           <a class="btn" id="waBtn" href="#" data-track="Share" data-track-method="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
