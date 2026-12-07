@@ -1,7 +1,7 @@
 /* "How federal are you?" (/quiz/). All wording and questions live in quiz/quiz.<lang>.json, so a translation is one
    new file (e.g. quiz/quiz.de.json, same keys; "id", "reverse" and "url" stay as in English). Falls back to English.
    Nothing is stored on the device and answers never leave the browser: only the score band is sent to analytics.
-   Events: "Quiz start", "Quiz question" (step reached), "Quiz complete" (goal; score + band), "Quiz share"
+   Events: "Quiz start", "Quiz question" (step reached), "Quiz complete" (score + band; not a goal), "Quiz share"
    (method: image / whatsapp / link), "Quiz sign-up click" (goal, via data-track), "Quiz retake", "Quiz friend visit". */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -104,7 +104,7 @@
       s.textContent = U.otherSide; p.textContent = q.other; d.append(s, p); li.appendChild(d);
       ol.appendChild(li);
     });
-    track("Quiz complete", { score: pct, band: b.name, answered: n }, true);
+    track("Quiz complete", { score: pct, band: b.name, answered: n });
     $("#rLine").focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   }
