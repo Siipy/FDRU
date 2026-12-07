@@ -26,6 +26,10 @@ assets/config.js        Supabase URL, publishable key and this site's campaign s
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
 supabase/star-map.sql   SQL for the public star map: members per country only (run once in Supabase)
+countries/              generated country landing pages: /countries/ (English index) and /countries/<country>/ for the 27 EU states, each in that country's main language with its flag, star count, a map of the country, a local pitch and the sign-up form. Don't edit by hand: run `node tools/build-countries.mjs`
+assets/country.js       star count, country map and sign-up for those pages; assets/country.css styles them; assets/flags/ holds the flags (flag-icons, MIT; Spain and Croatia simplified to stripes)
+tools/countries-data.mjs  which countries, their address slug, page language and European Parliament seats
+tools/build-countries.mjs builds the country pages (run build-i18n.mjs first if the English words changed); new words for these pages are in i18n/countries.json
 map/index.html          the full-screen star map (federalise.eu/map/); add ?demo to see it with made-up numbers
 assets/starmap.js       draws the star map (full page and the small one next to the counter), no libraries
 assets/map.js           the map page: totals, brightest countries, hover/tap a country, share
