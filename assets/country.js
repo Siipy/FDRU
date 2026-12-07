@@ -124,7 +124,7 @@ counted.then(counts => {
 // ── sign-up ──────────────────────────────────────────────────────────────────
 const form = $('#joinForm'), done = $('#done');
 if (!form) return;
-const fmsg = $('.form-msg', form), fbtn = $('.submit', form), nameIn = $('#j-name'), emailIn = $('#j-email'), consentBox = form.elements.consent;
+const fmsg = $('.form-msg', form), fbtn = $('.submit', form), nameIn = $('#j-name'), emailIn = $('#j-email');
 const say = (s, err) => { fmsg.textContent = s; fmsg.classList.toggle('err', !!err); };
 const track = (name, props, conv) => { if (window.track) window.track(name, props, conv); };
 // Presses that are turned back are stopped here, before the analytics script sees them, and logged
@@ -133,12 +133,10 @@ addEventListener('submit', e => {
   if (e.target !== form) return;
   const email = emailIn.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err', bad);
-  consentBox.closest('label').classList.toggle('err', !consentBox.checked);
   let why = '';
   if (fbtn.disabled) why = 'busy';
   else if (form.elements.fe_hp.value) { why = 'honeypot'; say(t('js.failed'), 1); }
   else if (bad) { why = 'email'; say(t('js.errEmail'), 1); emailIn.focus(); }
-  else if (!consentBox.checked) { why = 'consent'; say(t('js.errConsent'), 1); consentBox.focus(); }
   else if (!window.empDb || !window.empDb.ready) { why = 'not-open'; say(t('js.notOpen'), 1); }
   if (!why) return;
   e.preventDefault(); e.stopImmediatePropagation();
@@ -147,7 +145,7 @@ addEventListener('submit', e => {
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const email = emailIn.value.trim(), first = nameIn.value.trim();
-  const consentText = $('.consent-text', form).textContent.replace(/\s+/g, ' ').trim();
+  const cn = $('.consent-text', form), consentText = ('[terms ' + cn.dataset.terms + '] ' + cn.textContent.replace(/\s+/g, ' ').trim()).trim();
   fbtn.disabled = true; say(t('js.adding'));
   try { await window.empDb.join(email, first, consentText); }
   catch (err) { fbtn.disabled = false; say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }

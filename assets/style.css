@@ -294,6 +294,7 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .check span.consent-text{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
 .check.err input{border-color:#FF8A7A}
+.consent-notice{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{margin:0;min-height:1.4em;font-size:15px;color:var(--mist)}
 .form-msg.err{color:#FFB3A8}

@@ -7,7 +7,6 @@
   "js.tick1": ["27 <span class=\"o\">member states</span>", "450 million <span class=\"o\">people</span>", "24 <span class=\"o\">languages</span>"],
   "js.tick2": ["720 <span class=\"o\">elected MEPs</span>", "12 <span class=\"o\">stars</span>", "1 <em>veto</em> <span class=\"o\">stops all</span>"],
   "js.errEmail": "Please enter a valid email address.",
-  "js.errConsent": "Please tick the box so we can email you.",
   "js.countryNone": "Prefer not to say",
   "js.notOpen": "Sign-ups open very soon. Nothing has been saved.",
   "js.adding": "Adding your star…",

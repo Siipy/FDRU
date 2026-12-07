@@ -111,7 +111,7 @@ Until that SQL has been run, the map page says it lights up soon and the small m
 
 Sign-ups go to the shared Supabase project used by all of the campaigns, under the campaign `federalise-europe`. The database schema lives in the Siipy/emp repo (`supabase/schema.sql`). This site's key can only call `join_campaign()` and `leave_campaign()`; it can't read the member list. Never put the secret or service_role key in this repo.
 
-The consent box starts unticked, and the exact consent wording is saved with each sign-up. Unsubscribe links in emails should point to `https://federalise.eu/unsubscribe.html?t=<unsubscribe token>`.
+There is no tick box: the sign-up shows a notice beside the button that membership includes campaign updates (`f.consent`, with a `data-terms` version on the element). The notice text, prefixed with `[terms <version>]`, is saved as the consent text with each sign-up. Change the version whenever the wording's meaning changes. Unsubscribe links in emails should point to `https://federalise.eu/unsubscribe.html?t=<unsubscribe token>`.
 
 ## Search
 
