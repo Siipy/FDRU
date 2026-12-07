@@ -34,8 +34,8 @@
     input.value = slug(new URLSearchParams(location.search).get("utm_source"));
 
     const fills = [];            // functions to re-run when the tag changes
-    const tagged = path => {
-      const q = new URLSearchParams({ utm_source: slug(input.value) || U.sourceDefault, utm_medium: "referral", utm_campaign: "kit" });
+    const tagged = (path, campaign) => {
+      const q = new URLSearchParams({ utm_source: slug(input.value) || U.sourceDefault, utm_medium: "referral", utm_campaign: campaign || "kit" });
       return "https://federalise.eu" + path + "?" + q;
     };
     const copy = async (text, btn, ev) => {
@@ -48,6 +48,7 @@
       setTimeout(() => { btn.textContent = old; }, 2200);
     };
 
+    const secs = [];
     for (const k of D.kits) {
       const sec = el("section", { class: "sh-kit", id: "kit-" + k.id });
       sec.append(el("h2", { text: k.title }), el("p", { text: k.intro }));
@@ -57,8 +58,8 @@
       const linkOut = el("code", { class: "sh-link" });
       const linkBtn = el("button", { type: "button", class: "q-btn", "data-track": "Share kit link copy", "data-track-kit": k.id, "data-track-lang": lang, text: U.copy });
       linkBox.append(el("b", { class: "lbl", text: U.linkH }), linkOut, linkBtn);
-      linkBtn.addEventListener("click", () => copy(tagged(k.path), linkBtn));
-      fills.push(() => { linkOut.textContent = tagged(k.path); });
+      linkBtn.addEventListener("click", () => copy(tagged(k.path, k.campaign), linkBtn));
+      fills.push(() => { linkOut.textContent = tagged(k.path, k.campaign); });
       sec.append(linkBox);
 
       // pictures
@@ -79,13 +80,33 @@
         const box = el("div", { class: "sh-box" });
         const pre = el("pre", { class: "sh-text" });
         const btn = el("button", { type: "button", class: "q-btn", "data-track": "Share kit copy", "data-track-kit": k.id, "data-track-text": t.id, "data-track-lang": lang, text: U.copy });
-        const body = () => t.body.replaceAll("{link}", tagged(k.path));
+        const body = () => t.body.replaceAll("{link}", tagged(k.path, k.campaign));
         btn.addEventListener("click", () => copy(body(), btn));
         fills.push(() => { pre.textContent = body(); });
         box.append(el("b", { class: "lbl", text: t.label }), pre, btn);
         sec.append(box);
       }
       root.append(sec);
+      secs.push(sec);
+    }
+    if (D.kits.length > 1) {
+      // several kits: show one at a time behind tabs; #kit-<id> in the address opens that kit
+      const nav = el("div", { class: "sh-tabs", role: "tablist", "aria-label": U.tabsLabel || "Kits" });
+      const btns = D.kits.map((k, i) => {
+        const b = el("button", { type: "button", class: "sh-tab", role: "tab", id: "tab-" + k.id, "aria-controls": "kit-" + k.id, text: k.tab || k.title });
+        b.addEventListener("click", () => show(i, true));
+        nav.append(b); return b;
+      });
+      const show = (i, push) => {
+        secs.forEach((s, j) => { s.hidden = j !== i; btns[j].setAttribute("aria-selected", j === i); btns[j].tabIndex = j === i ? 0 : -1; });
+        if (push) history.replaceState(null, "", "#kit-" + D.kits[i].id);
+      };
+      nav.addEventListener("keydown", e => {
+        const i = btns.indexOf(document.activeElement); if (i < 0 || !/Arrow(Left|Right)/.test(e.key)) return;
+        const n = (i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length; show(n, true); btns[n].focus();
+      });
+      root.before(nav);
+      show(Math.max(0, D.kits.findIndex(k => "#kit-" + k.id === location.hash)), false);
     }
     const refresh = () => fills.forEach(f => f());
     input.addEventListener("input", refresh);
