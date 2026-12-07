@@ -197,8 +197,8 @@ function countryPage([cc, slug, , lang, meps]) {
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-b">${d['f.consent']}</p>
         <div class="choices">
-          <div class="choice"><button class="submit" type="submit" data-kind="star"><span>${d['f.star']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="star">${d['f.starNote']}</p></div>
           <div class="choice"><button class="submit" type="submit" data-kind="member"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="member">${d['f.memberNote']}</p></div>
+          <div class="choice"><button class="submit" type="submit" data-kind="star"><span>${d['f.star']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="star">${d['f.starNote']}</p></div>
         </div>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">${fixLinks(d['f.fine'])}</p>

@@ -5,7 +5,7 @@
   "og.desc": "A legfontosabb kérdésekben egyetlen kormány még mindig nemet mondhat egész Európa nevében. Független polgári kampány a föderális Európáért.",
   "brand.top": "Federalise Europe, vissza a tetejére",
   "brand.home": "Federalise Europe, kezdőlap",
-  "cta": "Légy csillag",
+  "cta": "Add hozzá a csillagod",
   "hero.kicker": "Polgári kampány a föderális Európáért",
   "hero.l1": "12 csillag.",
   "hero.l2": "27 <em>vétó.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Anna",
   "f.email": "E-mail",
   "f.consent": "A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha úgy döntesz, hogy tag leszel, hogy e-mailt küldjünk a kampányról. Soha nem adjuk át és nem adjuk el.",
-  "f.submit": "Légy csillag",
+  "f.submit": "Hozzáadom a csillagom",
   "f.fine": "Ingyenes. A csillagodat bármikor levehetd: <a href=\"remove-star.html\">csillagom eltávolítása</a>. <a href=\"privacy.html\">Adatvédelmi tájékoztató (angolul)</a>.",
   "done.h": "Ragyog a csillagod.",
   "done.p": "Az égbolt csillagról csillagra telik meg. Kérj meg valakit, hogy ő is adja hozzá a sajátját.",
@@ -132,7 +132,7 @@
   "f.why": "Miért kell az e-mail-címed? Minden csillag egy valódi ember, ezért csillagonként egy e-mail-címet kérünk. Ha csak a csillagodat adod hozzá, soha nem írunk neked.",
   "f.star": "Hozzáadom a csillagomat",
   "f.starNote": "A csillagod felkerül a térképre. Nem küldünk neked e-mailt.",
-  "f.member": "Hozzáadom a csillagomat és tag leszek",
+  "f.member": "Hozzáadom a csillagomat és tag leszek (ingyenes)",
   "f.memberNote": "Ugyanez, plusz kampányhírek e-mailben nagyjából kéthetente. Először megerősítő linket küldünk. Egy kattintással leiratkozhatsz: a csillagod a térképen marad.",
   "js.doneConfirm": "Még egy lépés: e-mailben küldtünk egy linket. Kattints rá a megerősítéshez, és a csillagod felkerül a térképre és a listára."
 }

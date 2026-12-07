@@ -5,7 +5,7 @@
   "og.desc": "Pri najpomembnejših vprašanjih lahko ena sama vlada še vedno reče ne za vso Evropo. Neodvisna državljanska kampanja za federalno Evropo.",
   "brand.top": "Federalise Europe, nazaj na vrh",
   "brand.home": "Federalise Europe, domača stran",
-  "cta": "Postani zvezda",
+  "cta": "Dodaj svojo zvezdo",
   "hero.kicker": "Državljanska kampanja za federalno Evropo",
   "hero.l1": "12 zvezd.",
   "hero.l2": "27 <em>vet.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Nika",
   "f.email": "E-pošta",
   "f.consent": "S pridružitvijo se zabeleži tvoja podpora političnemu cilju, kar so občutljivi osebni podatki. Uporabimo jih samo za to, da tvojo zvezdo postavimo na zemljevid in, če se odločiš postati član, da ti pošiljamo e-pošto o kampanji. Nikoli jih ne delimo ali prodajamo.",
-  "f.submit": "Postani zvezda",
+  "f.submit": "Dodaj mojo zvezdo",
   "f.fine": "Brezplačno. Svojo zvezdo lahko kadar koli odstraniš: <a href=\"remove-star.html\">odstrani mojo zvezdo</a>. <a href=\"privacy.html\">Politika zasebnosti (v angleščini)</a>.",
   "done.h": "Tvoja zvezda sveti.",
   "done.p": "Nebo se polni zvezdo za zvezdo. Prosi koga, naj doda svojo.",
@@ -132,7 +132,7 @@
   "f.why": "Zakaj tvoj e-naslov? Vsaka zvezda je ena resnična oseba, zato prosimo za en e-naslov na zvezdo. Če dodaš samo svojo zvezdo, ti nikoli ne pišemo.",
   "f.star": "Dodaj mojo zvezdo",
   "f.starNote": "Tvoja zvezda gre na zemljevid. E-pošte ti ne pošiljamo.",
-  "f.member": "Dodaj mojo zvezdo in postani član",
+  "f.member": "Dodaj mojo zvezdo in postani član (brezplačno)",
   "f.memberNote": "Enako, poleg tega novice o kampanji po e-pošti približno vsaka dva tedna. Najprej ti pošljemo povezavo za potrditev. Odjava z enim klikom: tvoja zvezda ostane na zemljevidu.",
   "js.doneConfirm": "Še en korak: po e-pošti smo ti poslali povezavo. Klikni nanjo za potrditev in tvoja zvezda se bo pojavila na zemljevidu in na seznamu."
 }

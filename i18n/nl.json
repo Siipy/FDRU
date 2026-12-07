@@ -5,7 +5,7 @@
   "og.desc": "Bij de belangrijkste kwesties kan één regering nog altijd nee zeggen voor heel Europa. Een onafhankelijke burgercampagne voor een federaal Europa.",
   "brand.top": "Federalise Europe, terug naar boven",
   "brand.home": "Federalise Europe, home",
-  "cta": "Word een ster",
+  "cta": "Voeg je ster toe",
   "hero.kicker": "Een burgercampagne voor een federaal Europa",
   "hero.l1": "12 sterren.",
   "hero.l2": "27 <em>veto's.</em>",
@@ -71,7 +71,7 @@
   "f.country": "Jouw land",
   "f.countryNote": "Ingevuld op basis van je verbinding. Pas het aan als het niet klopt, bijvoorbeeld als je een VPN gebruikt. We bewaren alleen het land, nooit je exacte locatie.",
   "f.consent": "Door mee te doen leggen we je steun voor een politieke zaak vast, en dat zijn gevoelige persoonsgegevens. We gebruiken ze alleen om je ster op de kaart te zetten en, als je lid wilt worden, om je te mailen over de campagne. We delen of verkopen ze nooit.",
-  "f.submit": "Word een ster",
+  "f.submit": "Mijn ster toevoegen",
   "f.fine": "Gratis. Haal je ster op elk moment weg: <a href=\"remove-star.html\">mijn ster verwijderen</a>. <a href=\"privacy.html\">Privacybeleid (in het Engels)</a>.",
   "done.h": "Je ster staat aan de hemel.",
   "done.p": "Een hemel vult zich ster voor ster. Vraag iemand om ook een ster toe te voegen.",
@@ -135,7 +135,7 @@
   "js.mineNone": "Nog geen sterren via jouw link. Stuur hem naar drie mensen.",
   "f.star": "Voeg mijn ster toe",
   "f.starNote": "Je ster komt op de kaart. We sturen je geen e-mails.",
-  "f.member": "Voeg mijn ster toe en word lid",
+  "f.member": "Voeg mijn ster toe en word lid (gratis)",
   "f.memberNote": "Hetzelfde, plus campagnenieuws per e-mail ongeveer elke twee weken. Eerst sturen we je een bevestigingslink. Afmelden met één klik: je ster blijft op de kaart.",
   "js.doneConfirm": "Nog één stap: we hebben je een link gemaild. Klik erop om te bevestigen, dan komt je ster op de kaart en in de lijst."
 }
