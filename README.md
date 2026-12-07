@@ -17,6 +17,8 @@ assets/contributor.js   sign-in, dashboard, editor, drafts, thread and submit lo
 petition/               the open letter with a live signature counter (English only). Edit the wording in petition/index.html. Needs supabase/petition.sql in Siipy/emp
 assets/petition.js      counter, recent signers, sign form and thank-you; events "Petition form started", "Petition signed", "Petition sign blocked", "Petition sign failed", "Petition next step"
 assets/petition.css     styles for the letter page only
+quiz/                   "How federal are you?" quiz (English). Ten statements, 5-point answers, score 0-100% with a share picture. All wording lives in quiz/quiz.en.json; to translate, add quiz/quiz.<code>.json with the same keys (ids, reverse flags and URLs unchanged) and the page picks it up from <html lang>. Events: Quiz start, Quiz question, Quiz complete, Quiz share, Quiz sign-up click, Quiz retake
+assets/quiz.js, quiz.css  the quiz logic and styles
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 articles/               longer sourced explainers (English only), same look as questions/. Plain HTML: edit directly,
@@ -25,10 +27,15 @@ robots.txt              lets every crawler in and points to the sitemap
 sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
+assets/card.js          shareable member card (story and square PNG drawn in the browser; events "Card opened", "Card download", "Card share")
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
 supabase/star-map.sql   SQL for the public star map: members per country only (run once in Supabase)
+countries/              generated country landing pages: /countries/ (English index) and /countries/<country>/ for the 27 EU states, each in that country's main language with its flag, star count, a map of the country, a local pitch and the sign-up form. Don't edit by hand: run `node tools/build-countries.mjs`
+assets/country.js       star count, country map and sign-up for those pages; assets/country.css styles them; assets/flags/ holds the flags (flag-icons, MIT; Spain and Croatia simplified to stripes)
+tools/countries-data.mjs  which countries, their address slug, page language and European Parliament seats
+tools/build-countries.mjs builds the country pages (run build-i18n.mjs first if the English words changed); new words for these pages are in i18n/countries.json
 map/index.html          the full-screen star map (federalise.eu/map/); add ?demo to see it with made-up numbers
 assets/starmap.js       draws the star map (full page and the small one next to the counter), no libraries
 assets/map.js           the map page: totals, brightest countries, hover/tap a country, share

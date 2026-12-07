@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COUNTRY_PATHS } from './countries-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://federalise.eu';
@@ -215,7 +216,7 @@ console.log('Built', (LANGS.length - 1) * PAGES.length, 'translated pages.');
 // ── sitemap.xml ─────────────────────────────────────────────────────────────
 // Every language version of the translated pages, with hreflang links between them, plus the
 // English-only pages listed in EXTRA. Add new pages to EXTRA so search engines find them.
-const EXTRA = ['/articles/', '/articles/what-is-qualified-majority-voting/', '/articles/how-the-veto-lets-one-government-stall-europe/', '/articles/can-one-government-block-the-eu/', '/articles/what-would-marine-le-pens-national-rally-mean-for-the-eu/', '/articles/how-a-federal-europe-would-work/', '/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/', '/petition/'];
+const EXTRA = ['/articles/', '/articles/what-is-qualified-majority-voting/', '/articles/how-the-veto-lets-one-government-stall-europe/', '/articles/can-one-government-block-the-eu/', '/articles/what-would-marine-le-pens-national-rally-mean-for-the-eu/', '/articles/how-a-federal-europe-would-work/', '/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/', '/quiz/', '/petition/'];
 const sm = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
 for (const p of PAGES) for (const [c] of LANGS) {
@@ -223,11 +224,11 @@ for (const p of PAGES) for (const [c] of LANGS) {
   for (const [a] of LANGS) sm.push(`    <xhtml:link rel="alternate" hreflang="${a}" href="${url(a, p.path)}"/>`);
   sm.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', p.path)}"/>`, '  </url>');
 }
-for (const path of EXTRA) {
+for (const path of [...EXTRA, ...COUNTRY_PATHS]) {
   const f = join(path.slice(1), 'index.html');
   if (!existsSync(join(ROOT, f))) throw new Error(`sitemap: ${f} is listed in EXTRA but doesn't exist`);
   sm.push('  <url>', `    <loc>${SITE}${path}</loc>`, '  </url>');
 }
 sm.push('</urlset>', '');
 write('sitemap.xml', sm.join('\n'));
-console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length, 'addresses.');
+console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length + COUNTRY_PATHS.length, 'addresses.');
