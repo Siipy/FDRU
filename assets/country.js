@@ -159,7 +159,7 @@ form.addEventListener('submit', async e => {
   try { result = await window.empDb.join(email, first, consentText, undefined, undefined, undefined, kind); }
   catch (err) { setBusy(false); say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }
   setBusy(false); say('');
-  track('Sign-up', { campaign: 'federalise-europe', type: kind, source: 'country page', country: CC }, true);
+  track('Sign-up', { campaign: 'federalise-europe', type: kind, source: 'country page', country: CC }, kind === 'member');
   $('#doneConfirm').hidden = result !== 'confirm';
   const name = first.split(' ')[0], h = $('#doneTitle');
   h.dataset.plain = h.dataset.plain || h.textContent;
