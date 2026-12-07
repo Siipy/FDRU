@@ -4,7 +4,7 @@ doc.classList.remove('no-js');doc.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 // invite links: ?r=<code> is the friend who sent this visitor, ?mine=<code> is a member checking their own link
-let myCode='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
+let myCode='',memberName='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
 let invitedBy=CODE_RE.test(qs.get('r')||'')?qs.get('r'):'', mine=CODE_RE.test(qs.get('mine')||'')?qs.get('mine'):'';
 // drop utm_*/fbclid etc. from the address bar (links from Instagram/Facebook), keep any #anchor
 try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$|r$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
@@ -316,7 +316,7 @@ form.addEventListener('submit',async e=>{
   d.sort((a,b)=>a[0]-b[0]);
   if(phone){scrollTo({top:M.joinT,behavior:RM?'auto':'smooth'});userStars.push({x,y,sx:W*.5,sy:H*1.05,born:performance.now()+500,links:[d[0][1],d[1][1]]})}
   else userStars.push({x,y,sx:b.right-30,sy:b.top+b.height/2,born:performance.now(),links:[d[0][1],d[1][1]]});
-  const name=first.split(' ')[0],doneT=$('#doneTitle');
+  const name=first.split(' ')[0],doneT=$('#doneTitle');memberName=name.slice(0,18);
   doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
@@ -424,6 +424,8 @@ function referral(code){
     box.hidden=false;
   }).catch(()=>{}); // leaderboard.sql not run yet: nothing shows
 }
+function setShare(u){url=u;if(window.feMember===undefined)Object.defineProperty(window,'feMember',{value:{get url(){return url},get name(){return memberName}}}); // read by card.js
+  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
 function setInvite(code){
   myCode=code;
   setShare(home+'?r='+code);
