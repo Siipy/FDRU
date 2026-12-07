@@ -33,6 +33,7 @@ assets/main.js          the ring animation (one canvas, driven by scroll), kinet
 assets/card.js          shareable member card (story and square PNG drawn in the browser; events "Card opened", "Card download", "Card share")
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
+                        join also sends the member's confirmed country (p_country) and falls back to the older calls on 404; visitorCountry() pre-fills the country box. Needs supabase/member-country-choice.sql in Siipy/emp; until it is run the box stays hidden and sign-up works as before
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
 supabase/star-map.sql   SQL for the public star map: members per country only (run once in Supabase)
 countries/              generated country landing pages: /countries/ (English index) and /countries/<country>/ for the 27 EU states, each in that country's main language with its flag, star count, a map of the country, a local pitch and the sign-up form. Don't edit by hand: run `node tools/build-countries.mjs`
