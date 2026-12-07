@@ -172,6 +172,9 @@ button,.btn{cursor:pointer;font-family:var(--display);font-weight:700;font-size:
 .submit:hover{background:#fff}
 .submit:hover svg{transform:rotate(216deg) scale(1.15)}
 .submit:active{transform:scale(.98)}
+.why{font-size:14px;line-height:1.45;color:rgba(255,255,255,.72);margin:-6px 0 0}
+.country-field{display:grid;gap:8px}
+.country-field .why{margin:0}
 .fine{font-size:13px;color:rgba(255,255,255,.55);margin:2px 0 0}
 form[hidden]{display:none}
 .done{margin-top:8px;padding:26px 0 0;border-top:2px solid var(--gold)}
