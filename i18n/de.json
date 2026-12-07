@@ -5,7 +5,7 @@
   "og.desc": "Bei den wichtigsten Fragen kann noch immer eine einzige Regierung für ganz Europa Nein sagen. Eine unabhängige Bürgerkampagne für ein föderales Europa.",
   "brand.top": "Federalise Europe, zurück nach oben",
   "brand.home": "Federalise Europe, Startseite",
-  "cta": "Werde zum Stern",
+  "cta": "Stern setzen",
   "hero.kicker": "Eine Bürgerkampagne für ein föderales Europa",
   "hero.l1": "12 Sterne.",
   "hero.l2": "27 <em>Vetos.</em>",
@@ -71,7 +71,7 @@
   "f.country": "Dein Land",
   "f.countryNote": "Aus deiner Verbindung vorausgefüllt. Ändere es, wenn es nicht stimmt, zum Beispiel bei einem VPN. Wir speichern nur das Land, niemals deinen genauen Standort.",
   "f.consent": "Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du Mitglied werden möchtest, um dir E-Mails zur Kampagne zu schicken. Wir geben sie nie weiter und verkaufen sie nie.",
-  "f.submit": "Werde zum Stern",
+  "f.submit": "Meinen Stern setzen",
   "f.fine": "Kostenlos. Nimm deinen Stern jederzeit herunter: <a href=\"remove-star.html\">meinen Stern entfernen</a>. <a href=\"privacy.html\">Datenschutzerklärung (Englisch)</a>.",
   "done.h": "Dein Stern leuchtet.",
   "done.p": "Ein Himmel füllt sich Stern für Stern. Bitte jemanden, auch einen zu setzen.",
@@ -135,7 +135,7 @@
   "js.mineNone": "Über deinen Link ist noch kein Stern dazugekommen. Schick ihn an drei Leute.",
   "f.star": "Meinen Stern hinzufügen",
   "f.starNote": "Dein Stern kommt auf die Karte. Wir schicken dir keine E-Mails.",
-  "f.member": "Meinen Stern hinzufügen und Mitglied werden",
+  "f.member": "Meinen Stern hinzufügen und Mitglied werden (kostenlos)",
   "f.memberNote": "Dasselbe, plus Neuigkeiten zur Kampagne per E-Mail etwa alle zwei Wochen. Zuerst schicken wir dir einen Bestätigungslink. Abmelden mit einem Klick: dein Stern bleibt auf der Karte.",
   "js.doneConfirm": "Noch ein Schritt: Wir haben dir einen Link per E-Mail geschickt. Klicke darauf, um zu bestätigen, dann kommt dein Stern auf die Karte und in die Liste."
 }

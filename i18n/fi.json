@@ -5,7 +5,7 @@
   "og.desc": "Tärkeimmissä kysymyksissä yksi hallitus voi yhä sanoa ei koko Euroopan puolesta. Riippumaton kansalaiskampanja liittovaltiollisen Euroopan puolesta.",
   "brand.top": "Federalise Europe, takaisin ylös",
   "brand.home": "Federalise Europe, etusivu",
-  "cta": "Ryhdy tähdeksi",
+  "cta": "Lisää tähtesi",
   "hero.kicker": "Kansalaiskampanja liittovaltiollisen Euroopan puolesta",
   "hero.l1": "12 tähteä.",
   "hero.l2": "27 <em>veto-oikeutta.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Aino",
   "f.email": "Sähköposti",
   "f.consent": "Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos päätät liittyä jäseneksi, kampanjasta kertovien sähköpostien lähettämiseen. Emme koskaan jaa tai myy sitä.",
-  "f.submit": "Ryhdy tähdeksi",
+  "f.submit": "Lisää tähteni",
   "f.fine": "Ilmainen. Voit poistaa tähtesi milloin tahansa: <a href=\"remove-star.html\">poista tähteni</a>. <a href=\"privacy.html\">Tietosuojaseloste (englanniksi)</a>.",
   "done.h": "Tähtesi loistaa.",
   "done.p": "Taivas täyttyy tähti kerrallaan. Pyydä jotakuta lisäämään omansa.",
@@ -132,7 +132,7 @@
   "f.why": "Miksi sähköpostisi? Jokainen tähti on yksi oikea ihminen, joten pyydämme yhden sähköpostin tähteä kohti. Jos lisäät vain tähtesi, emme kirjoita sinulle koskaan.",
   "f.star": "Lisää tähteni",
   "f.starNote": "Tähtesi tulee kartalle. Emme lähetä sinulle sähköposteja.",
-  "f.member": "Lisää tähteni ja liity jäseneksi",
+  "f.member": "Lisää tähteni ja liity jäseneksi (ilmainen)",
   "f.memberNote": "Sama, sekä kampanjan kuulumisia sähköpostilla noin kahden viikon välein. Lähetämme ensin vahvistuslinkin. Voit perua yhdellä napsautuksella: tähtesi pysyy kartalla.",
   "js.doneConfirm": "Vielä yksi vaihe: lähetimme sinulle linkin sähköpostilla. Vahvista napsauttamalla sitä, niin tähtesi tulee kartalle ja listalle."
 }

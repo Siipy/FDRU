@@ -5,7 +5,7 @@
   "og.desc": "I de viktigaste frågorna kan en enda regering fortfarande säga nej för hela Europa. En oberoende medborgarkampanj för ett federalt Europa.",
   "brand.top": "Federalise Europe, till toppen",
   "brand.home": "Federalise Europe, startsida",
-  "cta": "Bli en stjärna",
+  "cta": "Lägg till din stjärna",
   "hero.kicker": "En medborgarkampanj för ett federalt Europa",
   "hero.l1": "12 stjärnor.",
   "hero.l2": "27 <em>veton.</em>",
@@ -68,7 +68,7 @@
   "f.namePh": "Elsa",
   "f.email": "E-post",
   "f.consent": "När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du väljer att bli medlem, för att mejla dig om kampanjen. Vi delar eller säljer dem aldrig.",
-  "f.submit": "Bli en stjärna",
+  "f.submit": "Lägg till min stjärna",
   "f.fine": "Gratis. Ta bort din stjärna när du vill: <a href=\"remove-star.html\">ta bort min stjärna</a>. <a href=\"privacy.html\">Integritetspolicy (på engelska)</a>.",
   "done.h": "Din stjärna lyser.",
   "done.p": "En himmel fylls en stjärna i taget. Be någon att lägga till sin.",
@@ -132,7 +132,7 @@
   "f.why": "Varför din e-postadress? Varje stjärna är en riktig människa, så vi ber om en e-postadress per stjärna. Om du bara lägger till din stjärna skriver vi aldrig till dig.",
   "f.star": "Lägg till min stjärna",
   "f.starNote": "Din stjärna hamnar på kartan. Vi skickar inga e-postmeddelanden till dig.",
-  "f.member": "Lägg till min stjärna och bli medlem",
+  "f.member": "Lägg till min stjärna och bli medlem (gratis)",
   "f.memberNote": "Samma sak, plus nyheter från kampanjen via e-post ungefär varannan vecka. Först skickar vi en bekräftelselänk. Avsluta med ett klick: din stjärna ligger kvar på kartan.",
   "js.doneConfirm": "Ett steg till: vi har skickat en länk till dig via e-post. Klicka på den för att bekräfta, så hamnar din stjärna på kartan och i listan."
 }
