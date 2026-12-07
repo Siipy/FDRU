@@ -22,6 +22,7 @@ robots.txt              lets every crawler in and points to the sitemap
 sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
+assets/card.js          shareable member card (story and square PNG drawn in the browser; events "Card opened", "Card download", "Card share")
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
