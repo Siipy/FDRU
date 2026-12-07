@@ -72,6 +72,10 @@ After joining, a member's Share, WhatsApp and Copy link buttons share `federalis
 
 Needs `supabase/referrals.sql` from the Siipy/emp repo, run once in Supabase. Until then sign-ups work exactly as before (the site notices and falls back), and `?mine=` links just show the normal page. In analytics, `Sign-up` events carry `invited: yes/no`, and visits from an invite link log an `Invite visit` event.
 
+### Badges and the top-inviters board
+
+The thank-you panel (and the `?mine=` page) also shows four badges (1, 3, 10 and 25 friends), how far to the next one, and a "Top inviters" list of the ten members with the most friends. Nobody is listed unless they type a name or nickname and press "Add me"; only that name and their count are shown, never an email. Needs `supabase/leaderboard.sql` from Siipy/emp, run once after `referrals.sql`. Until then the badges and board stay hidden. The new words are in English only for now (other languages fall back to English until translated).
+
 ## Languages
 
 The homepage and the star map are in English plus 28 other languages: all 24 official EU languages, and Norwegian (Bokmål), Icelandic, Ukrainian, Serbian (Cyrillic) and Albanian. Each language has its own address (`federalise.eu/de/`, `federalise.eu/fr/map/` …) with `hreflang` links between them, so search engines and link previews pick up the right one.
