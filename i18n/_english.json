@@ -83,6 +83,9 @@
   "f.fine": "Free. Take your star down any time: <a href=\"remove-star.html\">remove my star</a>. <a href=\"privacy.html\">Privacy policy</a>.",
   "done.h": "Your star is up.",
   "done.p": "A sky fills one star at a time. Ask someone to add theirs.",
+  "up.h": "Want to hear how it goes?",
+  "up.p": "Become a member too (free): campaign updates by email about every two weeks. Unsubscribe in one click: your star stays on the map.",
+  "up.go": "Yes, make me a member",
   "b.share": "Share",
   "b.copy": "Copy link",
   "b.again": "Sign up someone else",
@@ -201,5 +204,7 @@
   "js.refRemove": "Remove me",
   "js.refOn": "You're on the board as {name}.",
   "js.refBad": "That name can't be used. Use 2 to 24 letters or digits, no links.",
-  "js.refErr": "Something went wrong. Please try again."
+  "js.refErr": "Something went wrong. Please try again.",
+  "js.upDone": "You're a member now. Thank you.",
+  "js.upConfirm": "Almost there: we've emailed you a link. Click it to confirm your membership."
 }
