@@ -270,15 +270,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Ім'я (необов'язково)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Оксана"></label>
         <label class="req"><span data-i="f.email">Ел. пошта</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Навіщо твоя електронна пошта? Кожен учасник — це одна справжня людина, тому ми просимо одну адресу на учасника. Листи про кампанію необов'язкові: ми надсилаємо їх лише якщо ти позначиш поле нижче.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Навіщо твоя електронна пошта? Кожен учасник — це одна справжня людина, тому ми просимо одну адресу на учасника. Листи про кампанію — твій вибір нижче.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Приєднання фіксує твою підтримку політичної справи, а це чутливі персональні дані. Ми використовуємо їх лише щоб поставити твою зірку на мапу і, якщо ти позначиш поле нижче, щоб надсилати тобі листи про кампанію. Ми ніколи не передаємо і не продаємо їх.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Надсилайте мені листи про кампанію (необов'язково, відписатися можна будь-коли)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Стати учасником (безкоштовно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Приєднання фіксує твою підтримку політичної справи, а це чутливі персональні дані. Ми використовуємо їх лише щоб поставити твою зірку на мапу і, якщо нижче ти обереш листи про кампанію, щоб писати тобі про неї. Ми ніколи не передаємо і не продаємо їх.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Листи про кампанію</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Надсилайте мені листи про кампанію</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Без листів</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Час від часу новини. Відписатися можна будь-коли.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Стати учасником (безкоштовно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Щоб продовжити, обери варіант щодо листів.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Твоє членство ставить твою зірку на мапу.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Безкоштовно. Прибери свою зірку будь-коли: <a href="remove-star.html">видалити мою зірку</a>. <a href="/privacy.html">Політика конфіденційності (англійською)</a>.</p>
       </form>

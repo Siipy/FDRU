@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Ime (neobvezno)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Nika"></label>
         <label class="req"><span>E-pošta</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Zakaj tvoj e-naslov? Vsak član je ena resnična oseba, zato prosimo za en e-naslov na člana. E-pošta o kampanji je neobvezna: pošiljamo jo samo, če označiš polje spodaj.</p>
+        <p class="why">Zakaj tvoj e-naslov? Vsak član je ena resnična oseba, zato prosimo za en e-naslov na člana. E-pošta o kampanji je tvoja izbira spodaj.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">S pridružitvijo se zabeleži tvoja podpora političnemu cilju, kar so občutljivi osebni podatki. Uporabimo jih samo za to, da tvojo zvezdo postavimo na zemljevid in, če označiš polje spodaj, da ti pošiljamo e-pošto o kampanji. Nikoli jih ne delimo ali prodajamo.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Pošiljajte mi e-pošto o kampanji (neobvezno, odjava kadar koli)</span></label>
-        <button class="submit submit-member" type="submit"><span>Postani član (brezplačno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">S pridružitvijo se zabeleži tvoja podpora političnemu cilju, kar so občutljivi osebni podatki. Uporabimo jih samo za to, da tvojo zvezdo postavimo na zemljevid in, če spodaj izbereš e-pošto o kampanji, da ti pišemo o njej. Nikoli jih ne delimo ali prodajamo.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>E-pošta o kampanji</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Pošiljajte mi e-pošto o kampanji</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Brez e-pošte</span></label>
+          </div>
+          <p class="why">Občasne novice. Odjava kadar koli.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Postani član (brezplačno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Za nadaljevanje izberi možnost e-pošte.</p>
+        <p class="why member-hint" id="memberNote" hidden>Tvoje članstvo postavi tvojo zvezdo na zemljevid.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Brezplačno. Svojo zvezdo lahko kadar koli odstraniš: <a href="/remove-star.html">odstrani mojo zvezdo</a>. <a href="/privacy.html">Politika zasebnosti (v angleščini)</a>.</p>
       </form>

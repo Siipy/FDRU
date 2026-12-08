@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Nome (facoltativo)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Giulia"></label>
         <label class="req"><span data-i="f.email">Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Perché la tua e-mail? Ogni membro è una persona reale, quindi chiediamo una e-mail per membro. Le email della campagna sono facoltative: le mandiamo solo se spunti la casella qui sotto.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Perché la tua e-mail? Ogni membro è una persona reale, quindi chiediamo una e-mail per membro. Le email della campagna sono una tua scelta qui sotto.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Il tuo paese</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Compilato in base alla tua connessione. Cambialo se è sbagliato, ad esempio se usi una VPN. Conserviamo solo il paese, mai la tua posizione esatta.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se spunti la casella qui sotto, per scriverti sulla campagna. Non li condividiamo né li vendiamo mai.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Mandatemi le email della campagna (facoltativo, puoi annullare quando vuoi)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se sotto scegli le email della campagna, per scriverti su di essa. Non li condividiamo né li vendiamo mai.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Email della campagna</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Mandatemi le email della campagna</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Niente email</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Aggiornamenti occasionali. Puoi annullare quando vuoi.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Scegli un'opzione email per continuare.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">La tua iscrizione mette la tua stella sulla mappa.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Gratis. Togli la tua stella quando vuoi: <a href="remove-star.html">rimuovi la mia stella</a>. <a href="/privacy.html">Informativa sulla privacy (in inglese)</a>.</p>
       </form>

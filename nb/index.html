@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Fornavn (valgfritt)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Ingrid"></label>
         <label class="req"><span data-i="f.email">E-post</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Hvorfor e-posten din? Hvert medlem er ett ekte menneske, så vi ber om én e-post per medlem. E-post om kampanjen er valgfritt: vi sender den bare hvis du krysser av i boksen under.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Hvorfor e-posten din? Hvert medlem er ett ekte menneske, så vi ber om én e-post per medlem. E-post om kampanjen er ditt valg under.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Når du blir med, registreres støtten din til en politisk sak, som er sensitive personopplysninger. Vi bruker dem bare til å sette stjernen din på kartet og, hvis du krysser av i boksen under, til å sende deg e-post om kampanjen. Vi deler eller selger dem aldri.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Send meg e-post om kampanjen (valgfritt, du kan melde deg av når som helst)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Når du blir med, registreres støtten din til en politisk sak, som er sensitive personopplysninger. Vi bruker dem bare til å sette stjernen din på kartet og, hvis du under velger e-post om kampanjen, til å skrive til deg om den. Vi deler eller selger dem aldri.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">E-post om kampanjen</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Send meg e-post om kampanjen</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Ingen e-post</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Av og til nyheter. Du kan melde deg av når som helst.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Velg et e-postvalg for å fortsette.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Medlemskapet ditt setter stjernen din på kartet.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Gratis. Ta ned stjernen din når som helst: <a href="remove-star.html">fjern stjernen min</a>. <a href="/privacy.html">Personvern (på engelsk)</a>.</p>
       </form>

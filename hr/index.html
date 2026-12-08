@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Ime (neobavezno)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Ana"></label>
         <label class="req"><span data-i="f.email">E-pošta</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Zašto tvoj e-mail? Svaki član je jedna stvarna osoba, pa tražimo jedan e-mail po članu. E-pošta o kampanji je neobavezna: šaljemo je samo ako označiš kućicu ispod.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Zašto tvoj e-mail? Svaki član je jedna stvarna osoba, pa tražimo jedan e-mail po članu. E-pošta o kampanji tvoj je izbor u nastavku.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako označiš kućicu ispod, da ti šaljemo e-poštu o kampanji. Nikada ih ne dijelimo niti prodajemo.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Šaljite mi e-poštu o kampanji (neobavezno, odjava u bilo kojem trenutku)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Postani član (besplatno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako ispod odabereš e-poštu o kampanji, da ti pišemo o njoj. Nikada ih ne dijelimo niti prodajemo.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">E-pošta o kampanji</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Šaljite mi e-poštu o kampanji</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-pošte</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Povremene novosti. Odjava u bilo kojem trenutku.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Postani član (besplatno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Odaberi opciju e-pošte za nastavak.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tvoje članstvo stavlja tvoju zvijezdu na kartu.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Besplatno. Skini svoju zvijezdu bilo kada: <a href="remove-star.html">ukloni moju zvijezdu</a>. <a href="/privacy.html">Pravila privatnosti (na engleskom)</a>.</p>
       </form>

@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Eesnimi (vabatahtlik)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Liis"></label>
         <label class="req"><span data-i="f.email">E-post</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Miks sinu e-post? Iga liige on üks päris inimene, seega küsime ühe e-posti liikme kohta. Kampaania e-kirjad on valikulised: saadame neid ainult siis, kui märgid allpool oleva ruudu.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Miks sinu e-post? Iga liige on üks päris inimene, seega küsime ühe e-posti liikme kohta. Kampaania e-kirjad on sinu valik allpool.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui märgid allpool oleva ruudu, kampaania kohta e-kirju saata. Me ei jaga ega müü neid kunagi.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Saatke mulle kampaania e-kirju (valikuline, tellimuse saab igal ajal lõpetada)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui valid allpool kampaania e-kirjad, nende saatmiseks. Me ei jaga ega müü neid kunagi.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Kampaania e-kirjad</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Saatke mulle kampaania e-kirju</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Ilma e-kirjadeta</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Aeg-ajalt uudiseid. Tellimuse saab igal ajal lõpetada.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Jätkamiseks vali e-kirjade valik.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Sinu liikmelisus paneb sinu tähe kaardile.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Tasuta. Võta oma täht alla millal tahes: <a href="remove-star.html">eemalda minu täht</a>. <a href="/privacy.html">Privaatsuspoliitika (inglise keeles)</a>.</p>
       </form>

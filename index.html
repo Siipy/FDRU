@@ -268,15 +268,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Giulia"></label>
         <label class="req"><span data-i="f.email">Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Why your email? Each member is one real person, so we ask for one email per member. Campaign emails are optional: we send them only if you tick the box below.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Why your email? Each member is one real person, so we ask for one email per member. Campaign emails are your choice below.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you tick the box below, to email you about the campaign. We never share or sell it.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Send me campaign emails (optional, unsubscribe any time)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you choose campaign emails below, to write to you about it. We never share or sell it.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Campaign emails</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Send me campaign emails</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">No emails</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Occasional updates. Unsubscribe any time.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Choose an email option to continue.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Your membership puts your star on the map.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Free. Take your star down any time: <a href="remove-star.html">remove my star</a>. <a href="privacy.html">Privacy policy</a>.</p>
       </form>

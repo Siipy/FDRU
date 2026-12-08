@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Emri (opsional)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Arta"></label>
         <label class="req"><span data-i="f.email">Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Pse email-i yt? Çdo anëtar është një person i vërtetë, ndaj kërkojmë një email për anëtar. Email-et e fushatës janë opsionale: i dërgojmë vetëm nëse e shënon kutinë më poshtë.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Pse email-i yt? Çdo anëtar është një person i vërtetë, ndaj kërkojmë një email për anëtar. Email-et e fushatës janë zgjedhja jote më poshtë.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse e shënon kutinë më poshtë, për të të shkruar për fushatën. Nuk i ndajmë dhe nuk i shesim kurrë.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Më dërgoni email-et e fushatës (opsionale, çregjistrohesh kur të duash)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Bëhu anëtar (falas)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse më poshtë zgjedh email-et e fushatës, për të të shkruar për të. Nuk i ndajmë dhe nuk i shesim kurrë.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Email-et e fushatës</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Më dërgoni email-et e fushatës</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Pa email</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Lajme herë pas here. Çregjistrohesh kur të duash.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Bëhu anëtar (falas)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Zgjidh një opsion për email-et për të vazhduar.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Anëtarësimi yt e vë yllin tënd në hartë.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Falas. Hiqe yllin tënd kur të duash: <a href="remove-star.html">hiq yllin tim</a>. <a href="/privacy.html">Politika e privatësisë (në anglisht)</a>.</p>
       </form>

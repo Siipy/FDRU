@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Krstné meno (nepovinné)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Zuzana"></label>
         <label class="req"><span data-i="f.email">E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Prečo tvoj e-mail? Každý člen je jeden skutočný človek, preto žiadame jeden e-mail na člena. E-maily o kampani sú nepovinné: posielame ich, len ak zaškrtneš políčko nižšie.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Prečo tvoj e-mail? Každý člen je jeden skutočný človek, preto žiadame jeden e-mail na člena. E-maily o kampani sú tvojou voľbou nižšie.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak zaškrtneš políčko nižšie, na posielanie e-mailov o kampani. Nikdy ich nezdieľame ani nepredávame.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Posielajte mi e-maily o kampani (nepovinné, odhlásiť sa môžeš kedykoľvek)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak nižšie zvolíš e-maily o kampani, na písanie o nej. Nikdy ich nezdieľame ani nepredávame.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">E-maily o kampani</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Posielajte mi e-maily o kampani</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-mailov</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Občasné novinky. Odhlásiť sa môžeš kedykoľvek.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Pre pokračovanie vyber možnosť e-mailov.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tvoje členstvo umiestni tvoju hviezdu na mapu.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Zadarmo. Svoju hviezdu môžeš kedykoľvek zložiť: <a href="remove-star.html">odstrániť moju hviezdu</a>. <a href="/privacy.html">Zásady ochrany súkromia (po anglicky)</a>.</p>
       </form>

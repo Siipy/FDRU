@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Eesnimi (vabatahtlik)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Liis"></label>
         <label class="req"><span>E-post</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Miks sinu e-post? Iga liige on üks päris inimene, seega küsime ühe e-posti liikme kohta. Kampaania e-kirjad on valikulised: saadame neid ainult siis, kui märgid allpool oleva ruudu.</p>
+        <p class="why">Miks sinu e-post? Iga liige on üks päris inimene, seega küsime ühe e-posti liikme kohta. Kampaania e-kirjad on sinu valik allpool.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui märgid allpool oleva ruudu, kampaania kohta e-kirju saata. Me ei jaga ega müü neid kunagi.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Saatke mulle kampaania e-kirju (valikuline, tellimuse saab igal ajal lõpetada)</span></label>
-        <button class="submit submit-member" type="submit"><span>Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui valid allpool kampaania e-kirjad, nende saatmiseks. Me ei jaga ega müü neid kunagi.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>Kampaania e-kirjad</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Saatke mulle kampaania e-kirju</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Ilma e-kirjadeta</span></label>
+          </div>
+          <p class="why">Aeg-ajalt uudiseid. Tellimuse saab igal ajal lõpetada.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Jätkamiseks vali e-kirjade valik.</p>
+        <p class="why member-hint" id="memberNote" hidden>Sinu liikmelisus paneb sinu tähe kaardile.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Tasuta. Võta oma täht alla millal tahes: <a href="/remove-star.html">eemalda minu täht</a>. <a href="/privacy.html">Privaatsuspoliitika (inglise keeles)</a>.</p>
       </form>

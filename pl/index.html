@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Imię (opcjonalnie)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Zofia"></label>
         <label class="req"><span data-i="f.email">E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Po co twój e-mail? Każdy członek to jedna prawdziwa osoba, więc prosimy o jeden e-mail na członka. E-maile o kampanii są opcjonalne: wysyłamy je tylko wtedy, gdy zaznaczysz pole poniżej.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Po co twój e-mail? Każdy członek to jedna prawdziwa osoba, więc prosimy o jeden e-mail na członka. E-maile o kampanii to twój wybór poniżej.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Twój kraj</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Wypełnione na podstawie twojego połączenia. Zmień, jeśli jest błędne, na przykład gdy używasz VPN. Zapisujemy tylko kraj, nigdy dokładnej lokalizacji.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Dołączenie zapisuje twoje poparcie dla sprawy politycznej, co jest wrażliwą daną osobową. Używamy go tylko, by umieścić twoją gwiazdę na mapie i, jeśli zaznaczysz pole poniżej, by wysyłać ci e-maile o kampanii. Nigdy go nie udostępniamy ani nie sprzedajemy.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Wysyłajcie mi e-maile o kampanii (opcjonalnie, możesz zrezygnować w każdej chwili)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Zostań członkiem (bezpłatnie)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Dołączenie zapisuje twoje poparcie dla sprawy politycznej, co jest wrażliwą daną osobową. Używamy go tylko, by umieścić twoją gwiazdę na mapie i, jeśli poniżej wybierzesz e-maile o kampanii, by pisać do ciebie o niej. Nigdy go nie udostępniamy ani nie sprzedajemy.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">E-maile o kampanii</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Wysyłajcie mi e-maile o kampanii</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-maili</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Okazjonalne nowości. Możesz zrezygnować w każdej chwili.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Zostań członkiem (bezpłatnie)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Aby kontynuować, wybierz opcję e-maili.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Twoje członkostwo umieszcza twoją gwiazdę na mapie.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Za darmo. Zdejmij swoją gwiazdę w dowolnej chwili: <a href="remove-star.html">usuń moją gwiazdę</a>. <a href="/privacy.html">Polityka prywatności (po angielsku)</a>.</p>
       </form>

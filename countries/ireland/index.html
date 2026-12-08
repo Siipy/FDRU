@@ -134,9 +134,18 @@
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Why your email? Each member is one real person, so we ask for one email per member. Campaign emails are optional: we send them only if you tick the box below.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you tick the box below, to email you about the campaign. We never share or sell it.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Send me campaign emails (optional, unsubscribe any time)</span></label>
-        <button class="submit submit-member" type="submit"><span>Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you tick the box below, to email you about the campaign. We never share or sell it.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>undefined</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>undefined</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>undefined</span></label>
+          </div>
+          <p class="why">undefined</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">undefined</p>
+        <p class="why member-hint" id="memberNote" hidden>undefined</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Free. Take your star down any time: <a href="/remove-star.html">remove my star</a>. <a href="/privacy.html">Privacy policy</a>.</p>
       </form>

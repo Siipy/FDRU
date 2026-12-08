@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Fornavn (valgfrit)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Freja"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Hvorfor din e-mail? Hvert medlem er ét rigtigt menneske, så vi beder om én e-mail pr. medlem. E-mails om kampagnen er valgfrie: vi sender dem kun, hvis du sætter kryds i feltet nedenfor.</p>
+        <p class="why">Hvorfor din e-mail? Hvert medlem er ét rigtigt menneske, så vi beder om én e-mail pr. medlem. E-mails om kampagnen er dit valg nedenfor.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Når du tilmelder dig, registreres din støtte til en politisk sag, hvilket er følsomme personoplysninger. Vi bruger dem kun til at sætte din stjerne på kortet og, hvis du sætter kryds i feltet nedenfor, til at skrive til dig om kampagnen. Vi deler eller sælger dem aldrig.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Send mig e-mails om kampagnen (valgfrit, du kan altid framelde dig)</span></label>
-        <button class="submit submit-member" type="submit"><span>Bliv medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Når du tilmelder dig, registreres din støtte til en politisk sag, hvilket er følsomme personoplysninger. Vi bruger dem kun til at sætte din stjerne på kortet og, hvis du nedenfor vælger e-mails om kampagnen, til at skrive til dig om den. Vi deler eller sælger dem aldrig.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>E-mails om kampagnen</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Send mig e-mails om kampagnen</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Ingen e-mails</span></label>
+          </div>
+          <p class="why">Lejlighedsvise nyheder. Du kan altid framelde dig.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Bliv medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Vælg en e-mailmulighed for at fortsætte.</p>
+        <p class="why member-hint" id="memberNote" hidden>Dit medlemskab sætter din stjerne på kortet.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Gratis. Tag din stjerne ned når som helst: <a href="/remove-star.html">fjern min stjerne</a>. <a href="/privacy.html">Privatlivspolitik (på engelsk)</a>.</p>
       </form>

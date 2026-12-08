@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Prenume (opțional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Ioana"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">De ce e-mailul tău? Fiecare membru este o persoană reală, așa că cerem un e-mail per membru. E-mailurile campaniei sunt opționale: le trimitem doar dacă bifezi căsuța de mai jos.</p>
+        <p class="why">De ce e-mailul tău? Fiecare membru este o persoană reală, așa că cerem un e-mail per membru. E-mailurile campaniei sunt alegerea ta, mai jos.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă bifezi căsuța de mai jos, pentru a-ți scrie despre campanie. Nu le partajăm și nu le vindem niciodată.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Trimiteți-mi e-mailurile campaniei (opțional, te poți dezabona oricând)</span></label>
-        <button class="submit submit-member" type="submit"><span>Devino membru (gratuit)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă mai jos alegi e-mailurile campaniei, pentru a-ți scrie despre ea. Nu le partajăm și nu le vindem niciodată.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>E-mailurile campaniei</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Trimiteți-mi e-mailurile campaniei</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Fără e-mailuri</span></label>
+          </div>
+          <p class="why">Noutăți ocazionale. Te poți dezabona oricând.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Devino membru (gratuit)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Alege o opțiune pentru e-mail ca să continui.</p>
+        <p class="why member-hint" id="memberNote" hidden>Calitatea de membru îți pune steaua pe hartă.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Gratuit. Îți poți retrage steaua oricând: <a href="/remove-star.html">elimină steaua mea</a>. <a href="/privacy.html">Politica de confidențialitate (în engleză)</a>.</p>
       </form>

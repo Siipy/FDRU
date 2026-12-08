@@ -124,9 +124,14 @@ counted.then(counts => {
 // ── sign-up ──────────────────────────────────────────────────────────────────
 const form = $('#joinForm'), done = $('#done');
 if (!form) return;
-const fmsg = $('.form-msg', form), fbtns = [...form.querySelectorAll('.submit')], nameIn = $('#j-name'), emailIn = $('#j-email');
+const fmsg = $('.form-msg', form), fbtns = [...form.querySelectorAll('.submit')], nameIn = $('#j-name'), emailIn = $('#j-email'), picks = [...form.querySelectorAll('input[name=emailchoice]')];
 let fbtn = fbtns[0];
-const busy = () => fbtns.some(b => b.disabled), setBusy = v => fbtns.forEach(b => b.disabled = v);
+// The email choice is required and starts empty; the button stays disabled until one of the two equal options is picked.
+const chosen = () => picks.find(r => r.checked), hint = $('#memberHint'), mnote = $('#memberNote');
+let sending = false;
+const sync = () => { fbtns.forEach(b => { b.disabled = sending || !chosen(); }); hint.hidden = !!chosen(); mnote.hidden = !chosen(); $('#emailPick').classList.remove('err'); if (chosen() && fmsg.classList.contains('err')) { fmsg.textContent = ''; fmsg.classList.remove('err'); } };
+const busy = () => sending, setBusy = v => { sending = v; sync(); };
+picks.forEach(r => r.addEventListener('change', sync)); form.addEventListener('reset', () => setTimeout(sync)); sync();
 // One membership button; the unticked box decides the email choice (see assets/main.js). Needs supabase/star-signup.sql.
 const ready = window.empDb && window.empDb.ready ? window.empDb.signupReady() : Promise.resolve(false);
 const say = (s, err) => { fmsg.textContent = s; fmsg.classList.toggle('err', !!err); };
@@ -141,6 +146,7 @@ addEventListener('submit', e => {
   if (busy()) why = 'busy';
   else if (form.elements.fe_hp.value) { why = 'honeypot'; say(t('js.failed'), 1); }
   else if (bad) { why = 'email'; say(t('js.errEmail'), 1); emailIn.focus(); }
+  else if (!chosen()) { why = 'no-email-choice'; $('#emailPick').classList.add('err'); say(hint.textContent, 1); }
   else if (!window.empDb || !window.empDb.ready) { why = 'not-open'; say(t('js.notOpen'), 1); }
   if (!why) return;
   e.preventDefault(); e.stopImmediatePropagation();
@@ -148,10 +154,10 @@ addEventListener('submit', e => {
 }, true);
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const emailsOn = !!form.elements.emails.checked, kind = emailsOn ? 'member' : 'star'; // database kinds: member = campaign emails, star = no emails
+  const emailsOn = chosen().value === 'yes', kind = emailsOn ? 'member' : 'star'; // database kinds: member = campaign emails, star = no emails
   const email = emailIn.value.trim(), first = nameIn.value.trim();
-  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), emailLabel = squash($('.emails-label', form));
-  const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + (emailsOn ? 'member, emails ticked' : 'member, emails not ticked') + '] ' + squash(cn) + ' ' + emailLabel).trim();
+  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), pickText = squash($('#emailPick legend')) + ': ' + squash(chosen().nextElementSibling) + '. ' + squash($('#emailPick .why'));
+  const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + (emailsOn ? 'member, emails: send me campaign emails' : 'member, emails: no emails') + '] ' + squash(cn) + ' ' + pickText).trim();
   if (kind === 'star' && !(await ready)) { say(t('js.notOpen'), 1); track('Sign-up blocked', { reason: 'not-open', source: 'country page', country: CC }); return; }
   setBusy(true); say(t('js.adding'));
   let result;
