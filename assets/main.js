@@ -324,6 +324,20 @@ addEventListener('submit',e=>{
   e.preventDefault();e.stopImmediatePropagation();
   if(why!=='busy')blocked(why);
 },true);
+// After a map-only sign-up: one gentle invitation to also become a member. The email is already given, so it is one click.
+// It is the person's own explicit choice, and what they agree to is the notice above it, recorded the same way as the form does.
+const squashT=x=>x.textContent.replace(/\s+/g,' ').trim();let lastStar=null;const upBox=$('#upgrade'),upBtn=$('#upgradeBtn'),upMsg=$('#upgradeMsg');
+upBtn.addEventListener('click',async()=>{
+  if(!lastStar)return;const s=lastStar;
+  const note=squashT($('.upgrade-note')),consentText=('[terms '+$('.consent-text',form).dataset.terms+'] [choice: member, offered after star] '+s.consent+' '+note).trim();
+  upBtn.disabled=true;upMsg.textContent=t('js.adding');upMsg.classList.remove('err');
+  let result;
+  try{result=await window.empDb.join(s.email,s.first,consentText,myCode,'',s.country,'member')}
+  catch(err){upBtn.disabled=false;upMsg.textContent=t('js.failed');upMsg.classList.add('err');return}
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:'member',upgrade:'yes'},true);
+  lastStar=null;upBtn.hidden=true;$('.upgrade-note').hidden=true;
+  upMsg.textContent=t(result==='confirm'?'js.upConfirm':'js.upDone');
+});
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const kind=(e.submitter&&e.submitter.dataset.kind)||'member';
@@ -350,6 +364,8 @@ form.addEventListener('submit',async e=>{
   const name=first.split(' ')[0],doneT=$('#doneTitle');memberName=name.slice(0,18);
   doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
+  lastStar=kind==='star'?{email,first,country:countryReady?countrySel.value:undefined,consent:squash(cn)}:null;
+  upBox.hidden=!lastStar;if(lastStar){upMsg.textContent='';upBtn.disabled=false;upBtn.hidden=false}
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
   setInvite(code);
   const needsConfirm=result==='confirm';$('#doneConfirm').hidden=!needsConfirm;
@@ -415,7 +431,7 @@ function tallyAdd(){
   io.observe(join);
 })();
 $('#againBtn').addEventListener('click',()=>{if(myCode)invitedBy=myCode; // whoever they sign up counts as their invite
-  done.hidden=true;form.hidden=false;nameIn.focus()});
+  done.hidden=true;upBox.hidden=true;lastStar=null;form.hidden=false;nameIn.focus()});
 /* ---------- sharing and invite links ---------- */
 // Share the canonical address (never the URL this visitor arrived on). After joining, it carries
 // the new member's invite code, so friends who join through it are counted for them (supabase/referrals.sql in Siipy/emp).
