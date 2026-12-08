@@ -127,21 +127,23 @@
       <p class="kicker">Pievienojies kampaņai</p>
       <h2 class="big">Kļūstiet par <em>biedru.</em></h2>
       <p>Divpadsmit zvaigznes nekad nav bijušas skaitīšana. Tās ir pilnības solījums. Pieliec savu vārdu, lai to piepildītu, un vēro, kā tava zvaigzne pievienojas debesīm.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Vārds (nav obligāts)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Laura"></label>
         <label class="req"><span>E-pasts</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Kāpēc jūsu e-pasts? Katrs biedrs ir viens īsts cilvēks, tāpēc lūdzam vienu e-pastu uz biedru. Kampaņas e-pasti ir jūsu izvēle zemāk.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Pievienojoties tiek reģistrēts jūsu atbalsts politiskam mērķim, kas ir sensitīvi personas dati. Mēs tos izmantojam tikai, lai novietotu jūsu zvaigzni kartē un, ja zemāk izvēlēsieties kampaņas e-pastus, lai rakstītu jums par to. Mēs tos nekad nedalāmies ar citiem un nepārdodam.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Kampaņas e-pasti</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Sūtiet man kampaņas e-pastus</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Bez e-pastiem</span></label>
           </div>
           <p class="why">Reizēm jaunumi. Atteikties var jebkurā laikā.</p>
+          <p class="why">Jūsu e-pasts mums ir vajadzīgs arī tad, ja izvēlaties „Bez e-pastiem”. Mēs to izmantojam tikai tam, lai katram cilvēkam būtu viena zvaigzne, un noņemšanas saišu sūtīšanai. Kampaņas e-pastus jūs nesaņemsiet, ja tos neizvēlēsieties.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Kļūt par biedru (bez maksas)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Kļūt par biedru (bez maksas)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Lai turpinātu, izvēlieties e-pastu opciju.</p>
         <p class="why member-hint" id="memberNote" hidden>Jūsu dalība novieto jūsu zvaigzni kartē.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopēt saiti</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Pierakstīt vēl kādu</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se sotto scegli le email della campagna, per scriverti su di essa. Non li condividiamo né li vendiamo mai.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Email della campagna</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Mandatemi le email della campagna</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Niente email</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Aggiornamenti occasionali. Puoi annullare quando vuoi.</p>
+          <p class="why" data-i="f.emailsWhy">Ci serve la tua email anche se scegli «Niente email». La usiamo solo per tenere una stella per persona e per inviare i link di rimozione. Non ricevi email della campagna a meno che tu non le scelga.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Scegli un'opzione email per continuare.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">La tua iscrizione mette la tua stella sulla mappa.</p>
         <p class="form-msg" aria-live="polite"></p>

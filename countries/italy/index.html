@@ -127,21 +127,23 @@
       <p class="kicker">Unisciti alla campagna</p>
       <h2 class="big">Diventa <em>membro.</em></h2>
       <p>Le dodici stelle non sono mai state un conteggio. Sono una promessa di completezza. Metti il tuo nome per mantenerla, e guarda la tua stella salire in cielo.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Nome (facoltativo)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Perché la tua e-mail? Ogni membro è una persona reale, quindi chiediamo una e-mail per membro. Le email della campagna sono una tua scelta qui sotto.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se sotto scegli le email della campagna, per scriverti su di essa. Non li condividiamo né li vendiamo mai.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Email della campagna</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Mandatemi le email della campagna</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Niente email</span></label>
           </div>
           <p class="why">Aggiornamenti occasionali. Puoi annullare quando vuoi.</p>
+          <p class="why">Ci serve la tua email anche se scegli «Niente email». La usiamo solo per tenere una stella per persona e per inviare i link di rimozione. Non ricevi email della campagna a meno che tu non le scelga.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Scegli un'opzione email per continuare.</p>
         <p class="why member-hint" id="memberNote" hidden>La tua iscrizione mette la tua stella sulla mappa.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Copia link</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Iscrivi un'altra persona</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

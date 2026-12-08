@@ -80,6 +80,7 @@
   "f.emailsYes": "Send me campaign emails",
   "f.emailsNo": "No emails",
   "f.emailsNote": "Occasional updates. Unsubscribe any time.",
+  "f.emailsWhy": "We still need your email if you choose no emails. It is used only to keep one star per person and to send removal links, and you get no campaign emails unless you choose them.",
   "f.member": "Become a member (free)",
   "f.pick": "Choose an email option to continue.",
   "f.memberNote": "Your membership puts your star on the map.",

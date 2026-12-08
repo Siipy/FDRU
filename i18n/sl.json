@@ -134,6 +134,7 @@
   "f.memberNote": "Tvoje članstvo postavi tvojo zvezdo na zemljevid.",
   "f.pick": "Za nadaljevanje izberi možnost e-pošte.",
   "f.emailsNote": "Občasne novice. Odjava kadar koli.",
+  "f.emailsWhy": "Tvoj e-naslov potrebujemo tudi, če izbereš »Brez e-pošte«. Uporabljamo ga samo za to, da ima vsak človek eno zvezdo, in za pošiljanje povezav za odstranitev. E-pošte o kampanji ne prejmeš, razen če jo sam izbereš.",
   "f.emailsNo": "Brez e-pošte",
   "f.emailsYes": "Pošiljajte mi e-pošto o kampanji",
   "f.emailQ": "E-pošta o kampanji",

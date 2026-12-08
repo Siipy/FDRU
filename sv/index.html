@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du nedan väljer mejl om kampanjen, för att skriva till dig om den. Vi delar eller säljer dem aldrig.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Mejl om kampanjen</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Skicka mejl om kampanjen till mig</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Inga mejl</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Då och då nyheter. Du kan avanmäla dig när som helst.</p>
+          <p class="why" data-i="f.emailsWhy">Vi behöver din mejladress även om du väljer ”Inga mejl”. Den används bara för att hålla reda på en stjärna per person och för att skicka länkar för att ta bort den. Du får inga mejl om kampanjen om du inte själv väljer det.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Välj ett mejlalternativ för att fortsätta.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Ditt medlemskap sätter din stjärna på kartan.</p>
         <p class="form-msg" aria-live="polite"></p>

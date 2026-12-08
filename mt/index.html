@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk hawn taħt tagħżel l-emails tal-kampanja, biex nikteb lilek dwarha. Qatt ma naqsmuha jew inbigħuha.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Emails tal-kampanja</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Ibagħtuli l-emails tal-kampanja</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bla emails</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Aħbarijiet kultant. Tiddiżabbona meta trid.</p>
+          <p class="why" data-i="f.emailsWhy">Xorta għandna bżonn l-email tiegħek jekk tagħżel “Bla emails”. Nużawha biss biex nżommu stilla waħda għal kull persuna u biex nibagħtu links tat-tneħħija. Ma tirċevix emails tal-kampanja sakemm ma tagħżilhomx int.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Agħżel għażla tal-emails biex tkompli.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Is-sħubija tiegħek tpoġġi l-istilla tiegħek fuq il-mappa.</p>
         <p class="form-msg" aria-live="polite"></p>

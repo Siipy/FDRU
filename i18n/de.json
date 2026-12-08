@@ -137,6 +137,7 @@
   "f.memberNote": "Mit deiner Mitgliedschaft kommt dein Stern auf die Karte.",
   "f.pick": "Wähle eine E-Mail-Option, um fortzufahren.",
   "f.emailsNote": "Gelegentliche Neuigkeiten. Jederzeit abbestellbar.",
+  "f.emailsWhy": "Deine E-Mail brauchen wir auch, wenn du „Keine E-Mails“ wählst. Sie dient nur dazu, einen Stern pro Person zu sichern und Links zum Entfernen zu senden. E-Mails zur Kampagne bekommst du nur, wenn du sie wählst.",
   "f.emailsNo": "Keine E-Mails",
   "f.emailsYes": "Schickt mir E-Mails zur Kampagne",
   "f.emailQ": "E-Mails zur Kampagne",

@@ -128,21 +128,23 @@
       <p class="kicker">Включи се в кампанията</p>
       <h2 class="big">Стани <em>член.</em></h2>
       <p>Дванайсетте звезди никога не са били преброяване. Те са обещание за пълнота. Сложи името си, за да бъде изпълнено, и гледай как звездата ти се присъединява към небето.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Име (по желание)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Мария"></label>
         <label class="req"><span>Имейл</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Защо имейл? Всеки член е един реален човек, затова искаме по един имейл на член. Имейлите за кампанията са по твой избор по-долу.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Присъединяването записва подкрепата ти за политическа кауза, което са чувствителни лични данни. Използваме ги само за да сложим звездата ти на картата и, ако избереш по-долу да получаваш имейли за кампанията, за да ти пишем за нея. Никога не ги споделяме и не ги продаваме.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Имейли за кампанията</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Изпращайте ми имейли за кампанията</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Без имейли</span></label>
           </div>
           <p class="why">От време на време новини. Отписваш се по всяко време.</p>
+          <p class="why">Имейлът ти ни трябва и ако избереш „Без имейли“. Използваме го само за да пазим по една звезда на човек и да изпращаме връзки за премахване, а имейли за кампанията получаваш само ако ги избереш.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Стани член (безплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Стани член (безплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Избери опция за имейли, за да продължиш.</p>
         <p class="why member-hint" id="memberNote" hidden>Членството ти поставя звездата ти на картата.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -158,6 +160,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Копирай връзката</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Запиши още някого</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

@@ -134,6 +134,7 @@
   "f.memberNote": "Jūsu dalība novieto jūsu zvaigzni kartē.",
   "f.pick": "Lai turpinātu, izvēlieties e-pastu opciju.",
   "f.emailsNote": "Reizēm jaunumi. Atteikties var jebkurā laikā.",
+  "f.emailsWhy": "Jūsu e-pasts mums ir vajadzīgs arī tad, ja izvēlaties „Bez e-pastiem”. Mēs to izmantojam tikai tam, lai katram cilvēkam būtu viena zvaigzne, un noņemšanas saišu sūtīšanai. Kampaņas e-pastus jūs nesaņemsiet, ja tos neizvēlēsieties.",
   "f.emailsNo": "Bez e-pastiem",
   "f.emailsYes": "Sūtiet man kampaņas e-pastus",
   "f.emailQ": "Kampaņas e-pasti",

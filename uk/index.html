@@ -275,15 +275,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Приєднання фіксує твою підтримку політичної справи, а це чутливі персональні дані. Ми використовуємо їх лише щоб поставити твою зірку на мапу і, якщо нижче ти обереш листи про кампанію, щоб писати тобі про неї. Ми ніколи не передаємо і не продаємо їх.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Листи про кампанію</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Надсилайте мені листи про кампанію</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Без листів</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Час від часу новини. Відписатися можна будь-коли.</p>
+          <p class="why" data-i="f.emailsWhy">Твоя електронна адреса потрібна нам і тоді, коли ти обираєш «Без листів». Ми використовуємо її лише для того, щоб у кожної людини була одна зірка, і для надсилання посилань на видалення. Листів про кампанію ти не отримаєш, якщо не обереш їх сам.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Стати учасником (безкоштовно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Стати учасником (безкоштовно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Щоб продовжити, обери варіант щодо листів.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Твоє членство ставить твою зірку на мапу.</p>
         <p class="form-msg" aria-live="polite"></p>

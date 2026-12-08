@@ -275,15 +275,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Присъединяването записва подкрепата ти за политическа кауза, което са чувствителни лични данни. Използваме ги само за да сложим звездата ти на картата и, ако избереш по-долу да получаваш имейли за кампанията, за да ти пишем за нея. Никога не ги споделяме и не ги продаваме.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Имейли за кампанията</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Изпращайте ми имейли за кампанията</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Без имейли</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">От време на време новини. Отписваш се по всяко време.</p>
+          <p class="why" data-i="f.emailsWhy">Имейлът ти ни трябва и ако избереш „Без имейли“. Използваме го само за да пазим по една звезда на човек и да изпращаме връзки за премахване, а имейли за кампанията получаваш само ако ги избереш.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Стани член (безплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Стани член (безплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Избери опция за имейли, за да продължиш.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Членството ти поставя звездата ти на картата.</p>
         <p class="form-msg" aria-live="polite"></p>

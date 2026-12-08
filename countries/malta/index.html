@@ -127,21 +127,23 @@
       <p class="kicker">Ingħaqad mal-kampanja</p>
       <h2 class="big">Sir <em>membru.</em></h2>
       <p>It-tnax-il stilla qatt ma kienu għadd. Huma wegħda ta' kompletezza. Poġġi ismek biex titwettaq, u ara l-istilla tiegħek tingħaqad mas-sema.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Isem (mhux obbligatorju)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Maria"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Għaliex l-email tiegħek? Kull membru huwa persuna reali, għalhekk nitolbu email waħda għal kull membru. L-emails tal-kampanja huma għażla tiegħek hawn taħt.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk hawn taħt tagħżel l-emails tal-kampanja, biex nikteb lilek dwarha. Qatt ma naqsmuha jew inbigħuha.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Emails tal-kampanja</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Ibagħtuli l-emails tal-kampanja</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Bla emails</span></label>
           </div>
           <p class="why">Aħbarijiet kultant. Tiddiżabbona meta trid.</p>
+          <p class="why">Xorta għandna bżonn l-email tiegħek jekk tagħżel “Bla emails”. Nużawha biss biex nżommu stilla waħda għal kull persuna u biex nibagħtu links tat-tneħħija. Ma tirċevix emails tal-kampanja sakemm ma tagħżilhomx int.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Agħżel għażla tal-emails biex tkompli.</p>
         <p class="why member-hint" id="memberNote" hidden>Is-sħubija tiegħek tpoġġi l-istilla tiegħek fuq il-mappa.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Ikkopja l-link</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Irreġistra lil xi ħadd ieħor</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

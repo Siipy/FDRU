@@ -127,21 +127,23 @@
       <p class="kicker">Vær med i kampagnen</p>
       <h2 class="big">Bliv <em>medlem.</em></h2>
       <p>Tolv stjerner var aldrig en optælling. Det er et løfte om fuldendelse. Sæt dit navn på at indfri det, og se din stjerne komme op på himlen.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Fornavn (valgfrit)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Freja"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Hvorfor din e-mail? Hvert medlem er ét rigtigt menneske, så vi beder om én e-mail pr. medlem. E-mails om kampagnen er dit valg nedenfor.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Når du tilmelder dig, registreres din støtte til en politisk sag, hvilket er følsomme personoplysninger. Vi bruger dem kun til at sætte din stjerne på kortet og, hvis du nedenfor vælger e-mails om kampagnen, til at skrive til dig om den. Vi deler eller sælger dem aldrig.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>E-mails om kampagnen</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Send mig e-mails om kampagnen</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Ingen e-mails</span></label>
           </div>
           <p class="why">Lejlighedsvise nyheder. Du kan altid framelde dig.</p>
+          <p class="why">Vi har stadig brug for din e-mail, hvis du vælger „Ingen e-mails“. Den bruges kun til at sikre én stjerne pr. person og til at sende links til at fjerne den. Du får ingen e-mails om kampagnen, medmindre du selv vælger dem.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Bliv medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Bliv medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Vælg en e-mailmulighed for at fortsætte.</p>
         <p class="why member-hint" id="memberNote" hidden>Dit medlemskab sætter din stjerne på kortet.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopiér link</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Tilmeld en anden</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

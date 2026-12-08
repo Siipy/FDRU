@@ -2,13 +2,20 @@
    light for every member, and the sign-up form. Numbers come from the same public star-map data as
    /map/ (supabase/star-map.sql), so they are blurred the same way. Stores nothing on the device.
    Add ?demo to a page to preview it with made-up numbers.
-   Events: "Sign-up" (with source "country page"), "Sign-up blocked", "Sign-up failed". */
+   Invite links work as on the homepage: ?r=<code> is the friend who sent the visitor, ?mine=<code> is a member
+   checking their own link. A new member's share link points back to this country page.
+   Events: "Sign-up" (with source "country page"), "Sign-up blocked", "Sign-up failed", "Invite visit". */
 (function () {
 'use strict';
 const $ = (s, r) => (r || document).querySelector(s);
 const t = window.t || (k => k), fmt = window.fmtNum || (n => n.toLocaleString('en-GB'));
 const body = document.body, CC = body.dataset.cc || '';
 const DEMO = /[?&]demo\b/.test(location.search);
+// invite codes (same format as the homepage, assets/main.js)
+const CODE_RE = /^[a-z0-9]{8,16}$/, qs = new URLSearchParams(location.search);
+let invitedBy = CODE_RE.test(qs.get('r') || '') ? qs.get('r') : '', mine = CODE_RE.test(qs.get('mine') || '') ? qs.get('mine') : '', myCode = '';
+// drop utm_*, fbclid etc. and the invite code from the address bar, keep ?demo and any #anchor
+try { const u = new URL(location.href), drop = [...u.searchParams.keys()].filter(k => /^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$|r$)/i.test(k)); if (drop.length) { drop.forEach(k => u.searchParams.delete(k)); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) {}
 const DEMO_COUNTS = { DE: 260, FR: 190, IT: 150, ES: 140, NL: 95, PL: 80, BE: 60, IE: 55, AT: 40, PT: 45, SE: 38, DK: 30, FI: 22, CZ: 26, GR: 24, RO: 30, HU: 18, LU: 12, SK: 9, SI: 7, HR: 10, BG: 8, LT: 6, LV: 4, EE: 5, MT: 3, CY: 2 };
 
 // ── star counts ────────────────────────────────────────────────────────────
@@ -122,31 +129,33 @@ counted.then(counts => {
 }).catch(() => {});
 
 // ── sign-up ──────────────────────────────────────────────────────────────────
+const track = (name, props, conv) => { if (window.track) window.track(name, props, conv); };
 const form = $('#joinForm'), done = $('#done');
 if (!form) return;
+if (invitedBy) { const inv = $('#invited'); $('span', inv).textContent = t('js.invited'); inv.hidden = false; track('Invite visit', { source: 'country page', country: CC }); }
 const fmsg = $('.form-msg', form), fbtns = [...form.querySelectorAll('.submit')], nameIn = $('#j-name'), emailIn = $('#j-email'), picks = [...form.querySelectorAll('input[name=emailchoice]')];
 let fbtn = fbtns[0];
-// The email choice is required and starts empty; the button stays disabled until one of the two equal options is picked.
+// The email choice is required and starts empty. The button stays enabled: pressing it without a choice highlights the group and moves focus to it, so neither option is favoured.
 const chosen = () => picks.find(r => r.checked), hint = $('#memberHint'), mnote = $('#memberNote');
 let sending = false;
-const sync = () => { fbtns.forEach(b => { b.disabled = sending || !chosen(); }); hint.hidden = !!chosen(); mnote.hidden = !chosen(); $('#emailPick').classList.remove('err'); if (chosen() && fmsg.classList.contains('err')) { fmsg.textContent = ''; fmsg.classList.remove('err'); } };
+const sync = () => { fbtns.forEach(b => { b.disabled = sending; }); hint.hidden = !!chosen(); mnote.hidden = !chosen(); $('#emailPick').classList.remove('err'); if (chosen() && fmsg.classList.contains('err')) { fmsg.textContent = ''; fmsg.classList.remove('err'); } };
 const busy = () => sending, setBusy = v => { sending = v; sync(); };
 picks.forEach(r => r.addEventListener('change', sync)); form.addEventListener('reset', () => setTimeout(sync)); sync();
 // One membership button; the unticked box decides the email choice (see assets/main.js). Needs supabase/star-signup.sql.
 const ready = window.empDb && window.empDb.ready ? window.empDb.signupReady() : Promise.resolve(false);
 const say = (s, err) => { fmsg.textContent = s; fmsg.classList.toggle('err', !!err); };
-const track = (name, props, conv) => { if (window.track) window.track(name, props, conv); };
 // Presses that are turned back are stopped here, before the analytics script sees them, and logged
 // as "Sign-up blocked" (same approach as the homepage), so "Form submitted" means a sign-up really sent.
 addEventListener('submit', e => {
   if (e.target !== form) return;
   const email = emailIn.value.trim(), bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err', bad);
+  const noChoice = !chosen(); $('#emailPick').classList.toggle('err', noChoice);
   let why = '';
   if (busy()) why = 'busy';
   else if (form.elements.fe_hp.value) { why = 'honeypot'; say(t('js.failed'), 1); }
   else if (bad) { why = 'email'; say(t('js.errEmail'), 1); emailIn.focus(); }
-  else if (!chosen()) { why = 'no-email-choice'; $('#emailPick').classList.add('err'); say(hint.textContent, 1); }
+  else if (noChoice) { why = 'no-email-choice'; say(''); $('#emailPick').focus(); } // the group itself takes focus, not either option
   else if (!window.empDb || !window.empDb.ready) { why = 'not-open'; say(t('js.notOpen'), 1); }
   if (!why) return;
   e.preventDefault(); e.stopImmediatePropagation();
@@ -156,25 +165,47 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   const emailsOn = chosen().value === 'yes', kind = emailsOn ? 'member' : 'star'; // database kinds: member = campaign emails, star = no emails
   const email = emailIn.value.trim(), first = nameIn.value.trim();
-  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), pickText = squash($('#emailPick legend')) + ': ' + squash(chosen().nextElementSibling) + '. ' + squash($('#emailPick .why'));
+  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), pickText = squash($('#emailPick legend')) + ': ' + squash(chosen().nextElementSibling) + '. ' + [...form.querySelectorAll('#emailPick .why')].map(squash).join(' ');
   const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + (emailsOn ? 'member, emails: send me campaign emails' : 'member, emails: no emails') + '] ' + squash(cn) + ' ' + pickText).trim();
   if (kind === 'star' && !(await ready)) { say(t('js.notOpen'), 1); track('Sign-up blocked', { reason: 'not-open', source: 'country page', country: CC }); return; }
   setBusy(true); say(t('js.adding'));
+  const code = newCode();
   let result;
-  try { result = await window.empDb.join(email, first, consentText, undefined, undefined, undefined, kind); }
+  try { result = await window.empDb.join(email, first, consentText, code, invitedBy, undefined, kind); }
   catch (err) { setBusy(false); say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }
   setBusy(false); say('');
-  track('Sign-up', { campaign: 'federalise-europe', type: kind, emails: emailsOn ? 'yes' : 'no', source: 'country page', country: CC }, true);
+  track('Sign-up', { campaign: 'federalise-europe', type: kind, emails: emailsOn ? 'yes' : 'no', invited: invitedBy ? 'yes' : 'no', source: 'country page', country: CC }, true);
   $('#doneConfirm').hidden = result !== 'confirm';
   const name = first.split(' ')[0], h = $('#doneTitle');
   h.dataset.plain = h.dataset.plain || h.textContent;
   h.textContent = name ? t('js.doneName', { name }) : h.dataset.plain;
-  done.hidden = false; form.reset(); form.hidden = true;
+  done.hidden = false; form.reset(); form.hidden = true; $('#invited').hidden = true;
+  setInvite(code);
 });
 
-// share the country page itself
-const url = body.dataset.url || location.href.split('#')[0], msg = t('js.shareMsg');
-$('#waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + url);
+// Share this country page (in this country's language), never the address the visitor arrived on. After joining,
+// the link carries the new member's invite code, so friends who join through it are counted for them.
+const page = body.dataset.url || location.href.split(/[?#]/)[0], msg = t('js.shareMsg');
+let url = page;
+const newCode = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', b = new Uint8Array(10); crypto.getRandomValues(b); return [...b].map(x => a[x % a.length]).join(''); };
+function setShare(u) { url = u; $('#waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + url); }
+function setInvite(code) {
+  myCode = code; setShare(page + '?r=' + code);
+  const note = $('#inviteNote'), own = page + '?mine=' + code;
+  note.innerHTML = t('js.inviteNote', { link: '<a href="' + own + '#join">' + own.replace(/^https:\/\//, '') + '</a>' });
+  note.hidden = false;
+}
+setShare(page);
+// a member opening their own link (?mine=code): show how many joined through it, and the share buttons
+if (mine && window.empDb && window.empDb.ready && window.empDb.invites) {
+  window.empDb.invites(mine).then(n => {
+    if (typeof n !== 'number') return;
+    const h = $('#doneTitle'); h.dataset.plain = h.dataset.plain || h.textContent;
+    h.textContent = n ? t('js.mineTitle', { n }) : t('js.mineNone');
+    form.hidden = true; $('#invited').hidden = true; done.hidden = false; setInvite(mine);
+    if (!location.hash) setTimeout(() => $('#join').scrollIntoView(), 400);
+  }).catch(() => {}); // no invite links in the database yet: the page works as normal
+}
 const sb = $('#shareBtn');
 if (navigator.share) sb.addEventListener('click', () => navigator.share({ text: msg, url }).catch(() => {})); else sb.hidden = true;
 const cb = $('#copyBtn'), cbLabel = cb.textContent;
@@ -183,5 +214,5 @@ cb.addEventListener('click', () => {
     .then(() => { cb.textContent = t('js.copied'); }, () => { cb.textContent = t('js.copyFailed'); })
     .finally(() => setTimeout(() => { cb.textContent = cbLabel; }, 2000));
 });
-$('#againBtn').addEventListener('click', () => { done.hidden = true; form.hidden = false; nameIn.focus(); });
+$('#againBtn').addEventListener('click', () => { if (myCode) invitedBy = myCode; /* whoever they sign up counts as their invite */ done.hidden = true; form.hidden = false; nameIn.focus(); });
 })();

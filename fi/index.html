@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos valitset alla kampanjan sähköpostit, niiden lähettämiseen. Emme koskaan jaa tai myy sitä.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Kampanjan sähköpostit</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Lähettäkää minulle kampanjan sähköpostit</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Ei sähköposteja</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Satunnaisia uutisia. Tilauksen voi perua milloin tahansa.</p>
+          <p class="why" data-i="f.emailsWhy">Tarvitsemme sähköpostiosoitteesi myös, jos valitset ”Ei sähköposteja”. Käytämme sitä vain siihen, että jokaisella on yksi tähti, ja poistolinkkien lähettämiseen. Kampanjan sähköposteja et saa, ellet valitse niitä.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Valitse sähköpostivaihtoehto jatkaaksesi.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Jäsenyytesi laittaa tähtesi kartalle.</p>
         <p class="form-msg" aria-live="polite"></p>

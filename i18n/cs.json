@@ -134,6 +134,7 @@
   "f.memberNote": "Tvé členství umístí tvou hvězdu na mapu.",
   "f.pick": "Pro pokračování vyber možnost e-mailů.",
   "f.emailsNote": "Občasné novinky. Odhlásit se můžeš kdykoli.",
+  "f.emailsWhy": "E-mail potřebujeme i tehdy, když zvolíš „Bez e-mailů“. Používáme ho jen k tomu, aby měl každý člověk jednu hvězdu, a k odeslání odkazů pro odstranění. E-maily o kampani ti nepošleme, pokud si je nezvolíš.",
   "f.emailsNo": "Bez e-mailů",
   "f.emailsYes": "Posílejte mi e-maily o kampani",
   "f.emailQ": "E-maily o kampani",

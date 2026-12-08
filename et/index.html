@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui valid allpool kampaania e-kirjad, nende saatmiseks. Me ei jaga ega müü neid kunagi.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Kampaania e-kirjad</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Saatke mulle kampaania e-kirju</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Ilma e-kirjadeta</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Aeg-ajalt uudiseid. Tellimuse saab igal ajal lõpetada.</p>
+          <p class="why" data-i="f.emailsWhy">Sinu e-posti aadressi on meil vaja ka siis, kui valid „Ilma e-kirjadeta“. Kasutame seda ainult selleks, et igaühel oleks üks täht, ja eemaldamislinkide saatmiseks. Kampaania e-kirju sa ei saa, kui sa neid ise ei vali.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Hakka liikmeks (tasuta)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Jätkamiseks vali e-kirjade valik.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Sinu liikmelisus paneb sinu tähe kaardile.</p>
         <p class="form-msg" aria-live="polite"></p>

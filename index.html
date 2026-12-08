@@ -273,15 +273,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you choose campaign emails below, to write to you about it. We never share or sell it.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Campaign emails</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Send me campaign emails</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">No emails</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Occasional updates. Unsubscribe any time.</p>
+          <p class="why" data-i="f.emailsWhy">We still need your email if you choose no emails. It is used only to keep one star per person and to send removal links, and you get no campaign emails unless you choose them.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Choose an email option to continue.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Your membership puts your star on the map.</p>
         <p class="form-msg" aria-live="polite"></p>

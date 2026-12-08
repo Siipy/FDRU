@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si abajo eliges recibir correos de la campaña, para escribirte sobre ella. Nunca los compartimos ni los vendemos.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Correos de la campaña</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Quiero recibir correos de la campaña</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Sin correos</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Novedades ocasionales. Puedes darte de baja cuando quieras.</p>
+          <p class="why" data-i="f.emailsWhy">Seguimos necesitando tu correo si eliges «Sin correos». Solo lo usamos para mantener una estrella por persona y para enviar enlaces de retirada. No recibirás correos de la campaña a menos que los elijas.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Hacerme miembro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Hacerme miembro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Elige una opción de correo para continuar.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tu membresía pone tu estrella en el mapa.</p>
         <p class="form-msg" aria-live="polite"></p>

@@ -127,21 +127,23 @@
       <p class="kicker">Pridruži se kampanji</p>
       <h2 class="big">Postani <em>član.</em></h2>
       <p>Dvanaest zvijezda nikad nije bilo brojanje. To je obećanje cjelovitosti. Stavi svoje ime iza njegova ispunjenja i gledaj kako se tvoja zvijezda pridružuje nebu.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Ime (neobavezno)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Ana"></label>
         <label class="req"><span>E-pošta</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Zašto tvoj e-mail? Svaki član je jedna stvarna osoba, pa tražimo jedan e-mail po članu. E-pošta o kampanji tvoj je izbor u nastavku.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako ispod odabereš e-poštu o kampanji, da ti pišemo o njoj. Nikada ih ne dijelimo niti prodajemo.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>E-pošta o kampanji</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Šaljite mi e-poštu o kampanji</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Bez e-pošte</span></label>
           </div>
           <p class="why">Povremene novosti. Odjava u bilo kojem trenutku.</p>
+          <p class="why">Tvoja e-adresa nam treba i ako odabereš „Bez e-pošte“. Koristimo je samo da bi svaka osoba imala jednu zvijezdu i za slanje poveznica za uklanjanje. E-poštu o kampanji ne dobivaš ako je sam ne odabereš.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Postani član (besplatno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Postani član (besplatno)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Odaberi opciju e-pošte za nastavak.</p>
         <p class="why member-hint" id="memberNote" hidden>Tvoje članstvo stavlja tvoju zvijezdu na kartu.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopiraj poveznicu</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Prijavi još nekoga</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

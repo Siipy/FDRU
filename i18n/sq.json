@@ -134,6 +134,7 @@
   "f.memberNote": "Anëtarësimi yt e vë yllin tënd në hartë.",
   "f.pick": "Zgjidh një opsion për email-et për të vazhduar.",
   "f.emailsNote": "Lajme herë pas here. Çregjistrohesh kur të duash.",
+  "f.emailsWhy": "Na duhet email-i yt edhe nëse zgjedh “Pa email”. E përdorim vetëm për të mbajtur një yll për person dhe për të dërguar lidhje heqjeje. Nuk merr email të fushatës, përveç nëse i zgjedh vetë.",
   "f.emailsNo": "Pa email",
   "f.emailsYes": "Më dërgoni email-et e fushatës",
   "f.emailQ": "Email-et e fushatës",

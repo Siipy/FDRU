@@ -134,6 +134,7 @@
   "f.memberNote": "A tagságoddal a csillagod felkerül a térképre.",
   "f.pick": "A folytatáshoz válassz egy e-mail-lehetőséget.",
   "f.emailsNote": "Alkalmi hírek. Bármikor leiratkozhatsz.",
+  "f.emailsWhy": "Az e-mail-címedre akkor is szükségünk van, ha a „Nem kérek e-mailt” lehetőséget választod. Csak arra használjuk, hogy személyenként egy csillag legyen, és hogy eltávolító linkeket küldjünk. Kampány-e-mailt csak akkor kapsz, ha te kéred.",
   "f.emailsNo": "Nem kérek e-mailt",
   "f.emailsYes": "Kérem a kampány e-mailjeit",
   "f.emailQ": "A kampány e-mailjei",

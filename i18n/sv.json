@@ -134,6 +134,7 @@
   "f.memberNote": "Ditt medlemskap sätter din stjärna på kartan.",
   "f.pick": "Välj ett mejlalternativ för att fortsätta.",
   "f.emailsNote": "Då och då nyheter. Du kan avanmäla dig när som helst.",
+  "f.emailsWhy": "Vi behöver din mejladress även om du väljer ”Inga mejl”. Den används bara för att hålla reda på en stjärna per person och för att skicka länkar för att ta bort den. Du får inga mejl om kampanjen om du inte själv väljer det.",
   "f.emailsNo": "Inga mejl",
   "f.emailsYes": "Skicka mejl om kampanjen till mig",
   "f.emailQ": "Mejl om kampanjen",

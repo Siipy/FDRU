@@ -127,21 +127,23 @@
       <p class="kicker">Csatlakozz a kampányhoz</p>
       <h2 class="big">Légy <em>tag.</em></h2>
       <p>A tizenkét csillag sosem volt számolás. A teljesség ígérete. Add a neved a beteljesítéséhez, és nézd, ahogy a csillagod felragyog az égen.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Keresztnév (nem kötelező)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Anna"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Miért kell az e-mail-címed? Minden tag egy valódi ember, ezért tagonként egy e-mail-címet kérünk. A kampány e-mailjei az alábbi saját döntésed.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha lent a kampány e-mailjeit választod, hogy írjunk neked róla. Soha nem adjuk át és nem adjuk el.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>A kampány e-mailjei</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Kérem a kampány e-mailjeit</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Nem kérek e-mailt</span></label>
           </div>
           <p class="why">Alkalmi hírek. Bármikor leiratkozhatsz.</p>
+          <p class="why">Az e-mail-címedre akkor is szükségünk van, ha a „Nem kérek e-mailt” lehetőséget választod. Csak arra használjuk, hogy személyenként egy csillag legyen, és hogy eltávolító linkeket küldjünk. Kampány-e-mailt csak akkor kapsz, ha te kéred.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Tag leszek (ingyenes)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Tag leszek (ingyenes)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">A folytatáshoz válassz egy e-mail-lehetőséget.</p>
         <p class="why member-hint" id="memberNote" hidden>A tagságoddal a csillagod felkerül a térképre.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Link másolása</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Valaki más feliratkoztatása</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>
