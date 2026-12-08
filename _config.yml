@@ -1,0 +1,3 @@
+# Keep internal drafts (DPIA, legitimate interests assessment) out of the published site.
+exclude:
+  - docs

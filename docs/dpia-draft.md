@@ -16,7 +16,7 @@ Joining records support for a political cause, which is special-category data (U
 | Processors | Supabase (database, London), Resend (transactional email, EU), Brevo (newsletters, EU). Data processing agreements in place; confirm and file them. |
 | Recipients / sharing | None. Never shared or sold. The public map shows only rounded per-country totals, delayed by up to an hour. |
 | Retention | Until the person removes their star. (Unconfirmed sign-ups are deleted after 30 days if confirmation is ever re-enabled.) Unsubscribing from email keeps only the star. List deleted if the campaign ends or no email was sent in two years. |
-| Transfers | UK to EU and EU to UK covered by adequacy decisions; Resend/Brevo transfers by their DPAs and standard clauses. |
+| Transfers | UK to EU and EU to UK covered by adequacy decisions; Resend/Brevo transfers by their DPAs and standard clauses. Brevo is a French company that says its hosting is in the EU but that some subprocessors are in the US and India; check Brevo's current subprocessor list and transfer mechanism in its DPA. |
 
 ## 3. Necessity and proportionality
 - Email is collected for map-only stars so each star is one real person and so a person can later find and remove their record. This is the main proportionality question: the alternative is no email for map-only stars, which would remove the ability to dedupe and to honour removal requests. Decision for the controller (see open items).
