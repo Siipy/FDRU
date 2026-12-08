@@ -78,7 +78,7 @@
     }
     if (story) {
       c.fillStyle = 'rgba(255,255,255,.82)'; c.font = '400 40px ' + BODY;
-      wrap(c, 'One veto can stop all 27 governments. Add your star too.', hw).forEach(function (l, k) { c.fillText(l, hx, 1590 + k * 54); });
+      wrap(c, 'One veto can stop all 27 governments. Become a member too.', hw).forEach(function (l, k) { c.fillText(l, hx, 1590 + k * 54); });
     }
     // link pill
     var link = (m.url || 'https://federalise.eu/').replace(/^https?:\/\//, '').replace(/\/$/, '');

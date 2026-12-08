@@ -208,8 +208,8 @@ ${voteList()}
 ${methodology}
   <aside class="next">
     <h2>Want a Europe that can act?</h2>
-    <p>Federalise Europe is an independent citizens' campaign to end the national veto and build a European democracy you can vote for. Add your star and watch the map of Europe fill up.</p>
-    <a class="btn-gold" href="/#join" data-track="Add your star click" data-track-place="votes page"><span>Add your star</span><svg aria-hidden="true"><use href="#star"/></svg></a>
+    <p>Federalise Europe is an independent citizens' campaign to end the national veto and build a European democracy you can vote for. Become a member and watch the map of Europe fill up.</p>
+    <a class="btn-gold" href="/#join" data-track="Add your star click" data-track-place="votes page"><span>Become a member</span><svg aria-hidden="true"><use href="#star"/></svg></a>
   </aside>`,
 }));
 

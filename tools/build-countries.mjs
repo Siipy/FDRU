@@ -195,11 +195,9 @@ function countryPage([cc, slug, , lang, meps]) {
         <label class="req"><span>${d['f.email']}</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">${d['f.why']}</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-c">${d['f.consent']}</p>
-        <div class="choices">
-          <div class="choice"><button class="submit" type="submit" data-kind="member"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="member">${d['f.memberNote']}</p></div>
-          <div class="choice"><button class="submit" type="submit" data-kind="star"><span>${d['f.star']}</span><svg aria-hidden="true"><use href="#star"/></svg></button><p class="choice-note" data-kind-note="star">${d['f.starNote']}</p></div>
-        </div>
+        <p class="consent-notice consent-text" data-terms="2026-12-d">${d['f.consent']}</p>
+        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">${d['f.emails']}</span></label>
+        <button class="submit submit-member" type="submit"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">${fixLinks(d['f.fine'])}</p>
       </form>

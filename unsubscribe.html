@@ -32,13 +32,13 @@
 
 <header class="top">
   <a class="brand" href="./" aria-label="Federalise Europe, home"><svg><use href="#mark"/></svg><span>Federalise<br>Europe</span></a>
-  <a class="top-cta" href="./#join"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
+  <a class="top-cta" href="./#join"><svg aria-hidden="true"><use href="#star"/></svg>Become a member</a>
 </header>
 <main class="doc">
   <h1>Stop the emails.</h1>
   <div class="unsub" hidden>
-    <p>Pressing the first button stops all our emails to you. <strong>Your star stays on the map.</strong> Or you can take your star down too, which permanently deletes your email address and name. Any other campaign you've joined isn't affected.</p>
-    <p><button type="button" class="btn stop-btn">Stop the emails, keep my star</button></p>
+    <p>Pressing the first button stops all our emails to you. <strong>You stay a member and your star stays on the map.</strong> Or you can take your star down too, which permanently deletes your email address and name. Any other campaign you've joined isn't affected.</p>
+    <p><button type="button" class="btn stop-btn">Stop the emails, stay a member</button></p>
     <p><button type="button" class="btn leave-btn">Stop the emails and remove my star</button></p>
   </div>
   <p class="unsub-msg" aria-live="polite"></p>
@@ -72,7 +72,7 @@
     try {
       await window.empDb.stopEmails(token);
       box.hidden = true;
-      say("Done. You won't get any more emails from us. Your star stays on the map. You can remove it any time from the Remove my star page.", "ok");
+      say("Done. You won't get any more emails from us. You stay a member and your star stays on the map. You can remove it any time from the Remove my star page.", "ok");
       if (window.track) window.track("Unsubscribe", { star: "kept" });
     } catch (_) { fail(); }
   });
