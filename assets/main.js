@@ -274,13 +274,13 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 
 /* ---------- join ---------- */
 const form=$('#joinForm'),done=$('#done');
-const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],nameIn=$('#j-name'),emailIn=$('#j-email');
+const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],emailsIn=$('#j-emails'),nameIn=$('#j-name'),emailIn=$('#j-email');
 let fbtn=fbtns[0];const busy=()=>fbtns.some(b=>b.disabled),setBusy=v=>fbtns.forEach(b=>b.disabled=v);
-// Two choices: map only, or map + member emails. Before supabase/star-signup.sql is run, only the member button is shown.
+// One membership button. The unticked box decides the email choice: ticked = database kind "member" (campaign emails, confirmation link),
+// unticked = kind "star" (member and star on the map, never emailed). Needs supabase/star-signup.sql; until it is run, an unticked sign-up is refused, never turned into an email subscription.
 const ready=window.empDb&&window.empDb.ready?window.empDb.signupReady():Promise.resolve(false);
-ready.then(ok=>{if(!ok)$('.choices',form).classList.add('legacy')});
 const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
-// Every press of "Add my star" used to be logged as "Form submitted", even when it was turned back
+// Every press of the sign-up button used to be logged as "Form submitted", even when it was turned back
 // (box not ticked, email mistyped), so most members showed 2 or 3 submits. Presses that are turned
 // back are now stopped here, before the analytics script sees them, and logged as "Sign-up blocked"
 // with the reason. "Form submitted" now means a sign-up that was actually sent to the database.
@@ -324,10 +324,10 @@ addEventListener('submit',e=>{
   e.preventDefault();e.stopImmediatePropagation();
   if(why!=='busy')blocked(why);
 },true);
-// After a map-only sign-up: one gentle invitation to also become a member. The email is already given, so it is one click.
+// After a sign-up without emails: one gentle invitation to also get campaign emails. The email is already given, so it is one click.
 // It is the person's own explicit choice, and what they agree to is the notice above it, recorded the same way as the form does.
 const squashT=x=>x.textContent.replace(/\s+/g,' ').trim();let lastStar=null;const upBox=$('#upgrade'),upBtn=$('#upgradeBtn'),upNo=$('#upgradeNo'),upChoices=$('.choices',upBox),upMsg=$('#upgradeMsg');
-// Shown once, right after a map-only star, with an equally easy "no": it just closes and nothing is saved or sent.
+// Shown once, right after a sign-up without emails, with an equally easy "no": it just closes and nothing is saved or sent.
 upNo.addEventListener('click',()=>{lastStar=null;upBox.hidden=true;upMsg.textContent=''});
 upBtn.addEventListener('click',async()=>{
   if(!lastStar)return;const s=lastStar;
@@ -336,16 +336,16 @@ upBtn.addEventListener('click',async()=>{
   let result;
   try{result=await window.empDb.join(s.email,s.first,consentText,myCode,'',s.country,'member')}
   catch(err){upBtn.disabled=false;upNo.disabled=false;upMsg.textContent=t('js.failed');upMsg.classList.add('err');return}
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:'member',upgrade:'yes'},true);
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:'member',emails:'yes',upgrade:'yes'},true);
   lastStar=null;upChoices.hidden=true;$('.upgrade-note').hidden=true;
   upMsg.textContent=t(result==='confirm'?'js.upConfirm':'js.upDone');
 });
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const kind=(e.submitter&&e.submitter.dataset.kind)||'member';
-  fbtn=e.submitter||fbtns[1];
+  const wantsEmails=!!emailsIn.checked,kind=wantsEmails?'member':'star'; // database kinds: member = campaign emails, star = no emails
+  fbtn=e.submitter||fbtns[0];
   const email=emailIn.value.trim(),first=nameIn.value.trim();
-  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),note=form.querySelector('[data-kind-note="'+kind+'"]'),consentText=('[terms '+cn.dataset.terms+'] [choice: '+kind+'] '+squash(cn)+' '+(note?squash(note):'')).trim(); // the notice and the chosen option's wording, with the version, are the record
+  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),emailLabel=squash($('.emails-label',form)),consentText=('[terms '+cn.dataset.terms+'] [choice: '+(wantsEmails?'member, emails ticked':'member, emails not ticked')+'] '+squash(cn)+' '+emailLabel).trim(); // the notice and the email box's wording, with the version and whether it was ticked, are the record
   const isReady=await ready;
   if(kind==='star'&&!isReady){say(t('js.notOpen'),1);blocked('not-open');return}
   setBusy(true);say(t('js.adding'));
@@ -354,7 +354,7 @@ form.addEventListener('submit',async e=>{
   try{result=await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined,kind)}
   catch(err){setBusy(false);say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
   setBusy(false);say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},kind==='member');
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,emails:wantsEmails?'yes':'no',invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},true); // every sign-up is a membership, so every one is a conversion
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());

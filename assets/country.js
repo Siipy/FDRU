@@ -127,9 +127,8 @@ if (!form) return;
 const fmsg = $('.form-msg', form), fbtns = [...form.querySelectorAll('.submit')], nameIn = $('#j-name'), emailIn = $('#j-email');
 let fbtn = fbtns[0];
 const busy = () => fbtns.some(b => b.disabled), setBusy = v => fbtns.forEach(b => b.disabled = v);
-// Two choices (map only / map + member emails). Before supabase/star-signup.sql is run, only the member button shows.
+// One membership button; the unticked box decides the email choice (see assets/main.js). Needs supabase/star-signup.sql.
 const ready = window.empDb && window.empDb.ready ? window.empDb.signupReady() : Promise.resolve(false);
-ready.then(ok => { if (!ok) $('.choices', form).classList.add('legacy'); });
 const say = (s, err) => { fmsg.textContent = s; fmsg.classList.toggle('err', !!err); };
 const track = (name, props, conv) => { if (window.track) window.track(name, props, conv); };
 // Presses that are turned back are stopped here, before the analytics script sees them, and logged
@@ -149,17 +148,17 @@ addEventListener('submit', e => {
 }, true);
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const kind = (e.submitter && e.submitter.dataset.kind) || 'member';
+  const emailsOn = !!form.elements.emails.checked, kind = emailsOn ? 'member' : 'star'; // database kinds: member = campaign emails, star = no emails
   const email = emailIn.value.trim(), first = nameIn.value.trim();
-  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), note = form.querySelector('[data-kind-note="' + kind + '"]');
-  const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + kind + '] ' + squash(cn) + ' ' + (note ? squash(note) : '')).trim();
+  const cn = $('.consent-text', form), squash = x => x.textContent.replace(/\s+/g, ' ').trim(), emailLabel = squash($('.emails-label', form));
+  const consentText = ('[terms ' + cn.dataset.terms + '] [choice: ' + (emailsOn ? 'member, emails ticked' : 'member, emails not ticked') + '] ' + squash(cn) + ' ' + emailLabel).trim();
   if (kind === 'star' && !(await ready)) { say(t('js.notOpen'), 1); track('Sign-up blocked', { reason: 'not-open', source: 'country page', country: CC }); return; }
   setBusy(true); say(t('js.adding'));
   let result;
   try { result = await window.empDb.join(email, first, consentText, undefined, undefined, undefined, kind); }
   catch (err) { setBusy(false); say(t('js.failed'), 1); track('Sign-up failed', { error: String(err && err.message || err).slice(0, 40), source: 'country page', country: CC }); return; }
   setBusy(false); say('');
-  track('Sign-up', { campaign: 'federalise-europe', type: kind, source: 'country page', country: CC }, kind === 'member');
+  track('Sign-up', { campaign: 'federalise-europe', type: kind, emails: emailsOn ? 'yes' : 'no', source: 'country page', country: CC }, true);
   $('#doneConfirm').hidden = result !== 'confirm';
   const name = first.split(' ')[0], h = $('#doneTitle');
   h.dataset.plain = h.dataset.plain || h.textContent;

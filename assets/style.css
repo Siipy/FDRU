@@ -294,6 +294,10 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .check span.consent-text{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
 .check.err input{border-color:#FF8A7A}
+.check span.emails-label{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
+/* one membership button; the email choice is the plain, unticked box above it */
+.submit-member{width:100%;min-height:72px;font-size:18px;justify-content:center;gap:12px}
+.submit-member svg{flex:none}
 .consent-notice{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{margin:0;min-height:1.4em;font-size:15px;color:var(--mist)}
@@ -304,9 +308,8 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .choice{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start}
 .choice .submit{margin-top:0;width:100%;min-height:64px;text-align:center;justify-content:center}
 .choice-note{font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin:8px 0 0}
-.choices.legacy{grid-template-columns:1fr}.choices.legacy .choice:last-child{display:none}
 @media (max-width:640px){.choices{grid-template-columns:1fr}.choice{margin-bottom:18px}.choice:last-child{margin-bottom:0}}
-/* The two sign-up choices (and the one-time invitation after a map-only star) are deliberately identical in size, weight and style. */
+/* The one-time invitation after sign-up without emails: yes and no are deliberately identical in size, weight and style. */
 .upgrade{margin:0 0 22px;padding:18px 20px;border:1.5px solid rgba(255,204,0,.55);border-radius:14px;background:rgba(0,23,77,.35)}
 .upgrade[hidden]{display:none}
 .done .upgrade p{margin:0 0 10px}
