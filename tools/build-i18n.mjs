@@ -56,7 +56,7 @@ export const LANGS = [
 // The site's fonts have no Greek, and the body and accent fonts no Cyrillic: these pages also load
 // fonts that do. The browser uses them only for the letters the main fonts lack.
 const NEEDS_FONTS = new Set(['bg', 'el', 'sr', 'uk']);
-const EXTRA_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..900&family=EB+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@300..800&display=swap" rel="stylesheet">';
+const EXTRA_FONTS = '<link rel="stylesheet" href="/assets/fonts-alt.css">';
 
 // Open Graph wants language_TERRITORY. Link previews use it to pick the right language.
 const OG_LOCALE = {

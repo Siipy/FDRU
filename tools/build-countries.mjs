@@ -23,7 +23,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 const langSrc = read('tools/build-i18n.mjs').match(/export const LANGS = \[([\s\S]*?)\n\];/)[1];
 const LANGS = [...langSrc.matchAll(/\['(\w+)', '([^']+)', '([^']+)'\]/g)].map(m => [m[1], m[2], m[3]]);
 const NEEDS_FONTS = new Set(['bg', 'el', 'sr', 'uk']); // Cyrillic and Greek: same extra fonts as the other pages
-const EXTRA_FONTS = '<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300..900&family=EB+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@300..800&display=swap" rel="stylesheet">';
+const EXTRA_FONTS = '<link rel="stylesheet" href="/assets/fonts-alt.css">';
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2M12 2.8C9.4 5.3 8.1 8.4 8.1 12s1.3 6.7 3.9 9.2"/></svg>';
 
 const english = JSON.parse(read('i18n/_english.json'));
@@ -95,9 +95,7 @@ function shell({ lang, locale, ogLocale, title, desc, canonical, jsonld, d, body
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts-main.css">
 ${NEEDS_FONTS.has(lang) ? EXTRA_FONTS + '\n' : ''}<link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/country.css">
 <script type="application/ld+json">
