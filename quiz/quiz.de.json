@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Wie föderal bist du?",
+    "intro": "Zehn Aussagen dazu, wie Europa regiert werden sollte. Gib an, wie sehr du jeweils zustimmst. Es gibt keine richtigen Antworten, und niemand sieht, was du antwortest: Deine Antworten bleiben in deinem Browser.",
+    "start": "Quiz starten",
+    "time": "Etwa zwei Minuten",
+    "of": "{n} von {total}",
+    "agree5": "Stimme voll zu",
+    "agree4": "Stimme zu",
+    "agree3": "Neutral",
+    "agree2": "Stimme nicht zu",
+    "agree1": "Stimme gar nicht zu",
+    "skip": "Weiß nicht, überspringen",
+    "skipped": "Übersprungen",
+    "back": "Zurück",
+    "fact": "Was heute gilt",
+    "source": "Quelle",
+    "resultKicker": "Dein Ergebnis",
+    "resultLine": "Du bist zu {pct} % föderal",
+    "resultSkipped": "Du hast {n} von {total} Aussagen übersprungen. Das Ergebnis beruht daher auf den übrigen.",
+    "tooFew": "Du hast zu viele Aussagen übersprungen, um ein aussagekräftiges Ergebnis zu bekommen. Versuch es noch einmal und beantworte mindestens fünf.",
+    "scale": "Von 0 % (Entscheidungen bleiben bei den nationalen Regierungen) bis 100 % (Entscheidungen gehen an die europäischen Institutionen).",
+    "howScored": "So wird gerechnet",
+    "howScoredText": "Jede Antwort bringt 0 bis 4 Punkte in föderaler Richtung. Vier der zehn Aussagen sind absichtlich andersherum formuliert, damit man den Wert nicht einfach durch Zustimmung zu allem nach oben treibt. Dein Ergebnis ist deine Punktzahl in Prozent der höchstmöglichen Punktzahl für die Aussagen, die du beantwortet hast.",
+    "yourAnswers": "Deine Antworten und was die Gegenseite sagt",
+    "otherSide": "Das beste Argument der Gegenseite",
+    "youSaid": "Deine Antwort",
+    "shareH": "Teile dein Ergebnis",
+    "shareText": "Ich bin zu {pct} % föderal. Und wie föderal bist du?",
+    "shareImage": "Als Bild teilen",
+    "shareLink": "Link kopieren",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link kopiert",
+    "downloaded": "Bild gespeichert",
+    "retake": "Noch einmal machen",
+    "friend": "Jemand aus deinem Freundeskreis ist zu {pct} % föderal. Und du?",
+    "ctaH": "Du willst ein Europa, in dem die Bürgerinnen und Bürger entscheiden?",
+    "ctaP": "Federalise Europe ist eine unabhängige Bürgerkampagne für ein demokratisches, föderales Europa. Deinen Stern zu setzen dauert zehn Sekunden.",
+    "ctaBtn": "Setz deinen Stern",
+    "whoH": "Wer hinter dem Quiz steht",
+    "whoText": "Federalise Europe setzt sich für ein föderales Europa ein, wir haben also einen Standpunkt. Wir haben die Aussagen so formuliert, dass sie beiden Seiten gerecht werden, und zu jeder steht mit Quelle, was heute gilt. Wenn du eine Aussage für einseitig oder einen Fakt für falsch hältst, schreib uns an hello@federalise.eu, dann korrigieren wir das.",
+    "loadError": "Das Quiz konnte nicht geladen werden. Bitte lade die Seite neu.",
+    "bands": [
+      { "max": 20, "name": "Klar national", "text": "Du willst, dass Entscheidungen bei den nationalen Regierungen und Parlamenten bleiben, und siehst es skeptisch, Brüssel noch mehr zu überlassen." },
+      { "max": 40, "name": "Eher national", "text": "Du willst die meisten Befugnisse im eigenen Land behalten und europäische Zusammenarbeit dort, wo die Länder sie wollen." },
+      { "max": 60, "name": "Irgendwo in der Mitte", "text": "Du siehst gute Gründe auf beiden Seiten. Manches funktioniert gemeinsam am besten, anderes näher vor Ort." },
+      { "max": 80, "name": "Eher föderal", "text": "Du findest, Europa sollte bei den großen Fragen geschlossen handeln können, mit klarerer demokratischer Kontrolle." },
+      { "max": 100, "name": "Klar föderal", "text": "Du willst, dass Europa als eine Demokratie regiert wird und nationale Vetos durch Abstimmungen ersetzt werden." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "In der Außenpolitik und bei Sanktionen sollte die EU mit Mehrheit entscheiden, auch wenn die Regierung eines Landes dagegen ist.",
+      "reverse": false,
+      "fact": "Heute müssen bei diesen Entscheidungen alle 27 Regierungen zustimmen (Einstimmigkeit), jede kann also blockieren. Die meisten anderen EU-Gesetze werden mit qualifizierter Mehrheit beschlossen: mindestens 55 % der Länder, die zusammen mindestens 65 % der EU-Bevölkerung ausmachen.",
+      "source": { "label": "Artikel 24 und 31 EUV; Artikel 16 EUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Die Außenpolitik eines Landes ist eng mit seiner Sicherheit und Geschichte verbunden. Eine Regierung, die bei Sanktionen oder Krieg überstimmt wird, müsste womöglich eine Politik mittragen, die ihre Wählerinnen und Wähler ablehnen. Daran könnte die Union zerbrechen."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Jedes Land sollte ein Veto gegen EU-weite Steuerregeln behalten.",
+      "reverse": true,
+      "fact": "EU-Steuerregeln, etwa zur Harmonisierung der Mehrwertsteuer, erfordern heute Einstimmigkeit. Die Länder legen ihre Einkommen- und Unternehmensteuersätze weiterhin selbst fest, solange nicht alle einer Änderung zustimmen.",
+      "source": { "label": "Artikel 113 und 115 AEUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Mit Steuern bezahlt ein Land seine Schulen, Krankenhäuser und Renten. Die Wählerinnen und Wähler erwarten, dass ihr eigenes Parlament darüber entscheidet, und der Steuerwettbewerb diszipliniert die Regierungen."
+    },
+    {
+      "id": "defence",
+      "text": "Verteidigung sollte Sache der einzelnen Länder bleiben, die nur dann zusammenarbeiten, wenn sie es wollen.",
+      "reverse": true,
+      "fact": "Die EU hat keine stehende Armee. 23 der 27 Mitgliedstaaten gehören der NATO an, und über Verteidigung entscheidet jedes Land selbst; EU-Länder können freiwillig bei Verteidigungsprojekten zusammenarbeiten.",
+      "source": { "label": "Artikel 42 EUV; Liste der NATO-Mitglieder", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Junge Menschen in den Kampf zu schicken ist die schwerwiegendste Entscheidung, die ein Staat trifft. Viele meinen, dafür sollte eine Regierung allein ihrem nationalen Parlament Rechenschaft schulden, und die NATO sorgt bereits für gemeinsame Verteidigung."
+    },
+    {
+      "id": "commission-president",
+      "text": "Wer an der Spitze der EU-Exekutive steht, also die Kommission führt, sollte demokratisch bestimmt werden, entweder direkt von den Wählerinnen und Wählern oder vom gewählten Europäischen Parlament, statt von den nationalen Staats- und Regierungschefs ausgesucht zu werden.",
+      "reverse": false,
+      "fact": "Heute schlagen die nationalen Staats- und Regierungschefs im Europäischen Rat die Person für das Amt an der Spitze der Kommission vor, und das Europäische Parlament stimmt zu oder lehnt ab. Die Wählerinnen und Wähler entscheiden nicht direkt.",
+      "source": { "label": "Artikel 17 EUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Die nationalen Staats- und Regierungschefs sind selbst gewählt, und ihr Mitspracherecht sorgt dafür, dass die Kommission den Ländern verantwortlich bleibt, die ihre Entscheidungen umsetzen müssen. Eine Kommissionsspitze, die vom Parlament oder europaweit gewählt wird, könnte mit ihnen in Konflikt geraten oder kleineren Ländern weniger Rechenschaft schulden."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Das Europäische Parlament sollte selbst Gesetze vorschlagen können, so wie es nationale Parlamente können.",
+      "reverse": false,
+      "fact": "Nur die Europäische Kommission kann EU-Gesetze förmlich vorschlagen. Parlament und Rat können sie dazu auffordern, den Vorschlag aber nicht selbst schreiben.",
+      "source": { "label": "Artikel 17 EUV; Artikel 225 AEUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Wenn nur eine Stelle Gesetze vorschlägt, bleiben sie stimmig und auf die ganze Union ausgerichtet. Ein Parlament mit 700 Mitgliedern täte sich schwer, ausgewogene Gesetze zu entwerfen."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Entscheidungen sollten wo immer möglich auf nationaler Ebene fallen, auch wenn die EU dann weniger gegen grenzüberschreitende Probleme wie Klimawandel oder Migration unternimmt.",
+      "reverse": true,
+      "fact": "Nach dem Subsidiaritätsprinzip soll die EU schon heute nur dann handeln, wenn die Mitgliedstaaten die Ziele allein nicht ausreichend erreichen können.",
+      "source": { "label": "Artikel 5 EUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Grenzüberschreitende Probleme kann kein Land allein lösen, und 27 verschiedene Regelungen bedeuten Lücken und Verzögerungen. Gemeinsames Handeln ist oft der einzige Weg zu einem Ergebnis."
+    },
+    {
+      "id": "own-taxes",
+      "text": "Die EU sollte eigene Steuern erheben können, statt hauptsächlich von Zahlungen der nationalen Regierungen abzuhängen.",
+      "reverse": false,
+      "fact": "Der EU-Haushalt beträgt etwa 1 % der gesamten Wirtschaftsleistung der EU. Er wird aus Zöllen, einem Anteil an der Mehrwertsteuer, einer Plastikabgabe und Beiträgen der nationalen Regierungen finanziert. Um die Finanzierung zu ändern, müssen alle 27 Regierungen zustimmen und die Länder die Änderung ratifizieren.",
+      "source": { "label": "EU-Haushalt: Woher das Geld kommt", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Das Recht, Steuern zu erheben, ist der Kern staatlicher Macht. Haben die nationalen Regierungen das Geld nicht mehr in der Hand, können die Wählerinnen und Wähler niemanden mehr dafür zur Rechenschaft ziehen, wie es ausgegeben wird."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Die Verfassung und die Gerichte eines Landes sollten gegenüber dem EU-Recht immer das letzte Wort haben.",
+      "reverse": true,
+      "fact": "Der Gerichtshof der EU hat 1964 entschieden, dass EU-Recht Vorrang vor nationalem Recht hat, und hält seither daran fest. Einige nationale Verfassungsgerichte erkennen diesen Vorrang des Unionsrechts nur in Grenzen an.",
+      "source": { "label": "Costa/ENEL (1964), Rechtssache 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Wenn nationales Recht immer dann zurücktreten muss, wenn das EU-Recht etwas anderes sagt, verlieren die Verfassungen der Bürgerinnen und Bürger ihre Bedeutung. Das letzte Wort sollte beim Volk liegen und bei den Gerichten, die die Wählerinnen und Wähler bestimmt haben."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Für Änderungen der EU-Verträge sollte die Zustimmung einer Mehrheit reichen, nicht die jedes einzelnen Landes.",
+      "reverse": false,
+      "fact": "Für eine Vertragsänderung müssen heute alle Regierungen zustimmen, und danach muss jedes Land sie ratifizieren, manchmal per Volksabstimmung.",
+      "source": { "label": "Artikel 48 EUV", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Die Verträge sind die Abmachung, auf die sich jedes Land eingelassen hat. Dürfte eine Mehrheit sie umschreiben, könnten einem Land Änderungen aufgezwungen werden, denen es nie zugestimmt hat, und als Ausweg bliebe ihm nur der Austritt."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Eine neue europäische Verfassung sollte unter direkter Beteiligung der Bürgerinnen und Bürger entstehen, nicht nur durch die Regierungen.",
+      "reverse": false,
+      "fact": "Die Konferenz zur Zukunft Europas 2021 bis 2022 brachte Bürgerinnen und Bürger mit Politikerinnen und Politikern zusammen und erarbeitete 49 Vorschläge. Jeder Vertragsänderung müssen aber weiterhin die Regierungen zustimmen.",
+      "source": { "label": "Konferenz zur Zukunft Europas, Abschlussbericht", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Gewählte Regierungen und Parlamente vertreten die Bürgerinnen und Bürger bereits, und Verfassungen werden seit Langem von ihnen geschrieben. Eine Bürgerversammlung wirklich repräsentativ zu besetzen ist schwierig, und sie könnte gewählte Gremien ausbremsen oder umgehen."
+    }
+  ]
+}

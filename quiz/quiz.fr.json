@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Quel est votre degré de fédéralisme ?",
+    "intro": "Dix affirmations sur la manière dont l'Europe devrait être gouvernée. Indiquez dans quelle mesure vous êtes d'accord avec chacune. Il n'y a pas de bonne réponse, et personne ne voit vos réponses : elles restent dans votre navigateur.",
+    "start": "Commencer le quiz",
+    "time": "Environ deux minutes",
+    "of": "{n} sur {total}",
+    "agree5": "Tout à fait d'accord",
+    "agree4": "D'accord",
+    "agree3": "Neutre",
+    "agree2": "Pas d'accord",
+    "agree1": "Pas du tout d'accord",
+    "skip": "Je ne sais pas, passer",
+    "skipped": "Passée",
+    "back": "Retour",
+    "fact": "Ce que disent les règles aujourd'hui",
+    "source": "Source",
+    "resultKicker": "Votre résultat",
+    "resultLine": "Vous êtes fédéraliste à {pct} %",
+    "resultSkipped": "Vous avez passé {n} affirmation(s) sur {total} : ce résultat repose donc sur les autres.",
+    "tooFew": "Vous avez passé trop d'affirmations pour obtenir un résultat fiable. Recommencez et répondez à au moins cinq d'entre elles.",
+    "scale": "De 0 % (les décisions restent aux gouvernements nationaux) à 100 % (les décisions passent aux institutions européennes).",
+    "howScored": "Comment le score est calculé",
+    "howScoredText": "Chaque réponse rapporte de 0 à 4 points dans le sens fédéral. Quatre des dix affirmations sont volontairement formulées à l'envers, pour qu'être d'accord avec tout ne fasse pas monter le score. Votre score est le total obtenu, en pourcentage du maximum possible sur les affirmations auxquelles vous avez répondu.",
+    "yourAnswers": "Vos réponses, et le meilleur argument de l'autre camp",
+    "otherSide": "Le meilleur argument de l'autre camp",
+    "youSaid": "Votre réponse",
+    "shareH": "Partager votre résultat",
+    "shareText": "Je suis fédéraliste à {pct} %. Et vous, quel est votre degré de fédéralisme ?",
+    "shareImage": "Partager en image",
+    "shareLink": "Copier le lien",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Lien copié",
+    "downloaded": "Image enregistrée",
+    "retake": "Refaire le quiz",
+    "friend": "Un ami a obtenu {pct} %. Et vous, où vous situez-vous ?",
+    "ctaH": "Envie d'une Europe où les citoyens décident ?",
+    "ctaP": "Federalise Europe est une campagne citoyenne indépendante pour une Europe démocratique et fédérale. Ajouter votre étoile prend dix secondes.",
+    "ctaBtn": "Ajoutez votre étoile",
+    "whoH": "Qui a conçu ce quiz",
+    "whoText": "Federalise Europe est une campagne pour une Europe fédérale : nous avons donc un point de vue. Nous avons rédigé les affirmations pour qu'elles soient équitables envers les deux camps, et chacune indique, avec sa source, ce que disent les règles aujourd'hui. Si vous trouvez une affirmation orientée ou un fait inexact, écrivez-nous à hello@federalise.eu et nous le corrigerons.",
+    "loadError": "Le quiz n'a pas pu se charger. Veuillez actualiser la page.",
+    "bands": [
+      { "max": 20, "name": "Résolument national", "text": "Vous voulez que les décisions restent aux gouvernements et aux parlements nationaux, et vous vous méfiez d'un transfert de pouvoirs supplémentaires à Bruxelles." },
+      { "max": 40, "name": "Plutôt national", "text": "Vous préférez garder l'essentiel du pouvoir chez vous, avec une coopération européenne là où les pays la choisissent." },
+      { "max": 60, "name": "Entre les deux", "text": "Vous voyez des arguments des deux côtés. Certaines choses se gèrent mieux ensemble, d'autres plus près de chez soi." },
+      { "max": 80, "name": "Plutôt fédéral", "text": "Vous pensez que l'Europe devrait pouvoir agir d'une seule voix sur les grands sujets, avec un contrôle démocratique plus clair." },
+      { "max": 100, "name": "Résolument fédéral", "text": "Vous voulez que l'Europe soit gouvernée comme une seule démocratie, où les vétos nationaux sont remplacés par des votes." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "En matière de politique étrangère et de sanctions, l'UE devrait décider à la majorité, même si le gouvernement d'un pays n'est pas d'accord.",
+      "reverse": false,
+      "fact": "Aujourd'hui, ces décisions exigent l'accord des 27 gouvernements (unanimité) : un seul peut donc bloquer. La plupart des autres lois de l'UE sont adoptées à la majorité qualifiée : au moins 55 % des pays représentant au moins 65 % de la population de l'UE.",
+      "source": { "label": "Articles 24 et 31 TUE ; article 16 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "La politique étrangère d'un pays est liée à sa sécurité et à son histoire. Un gouvernement mis en minorité sur des sanctions ou sur la guerre pourrait être contraint de soutenir une politique que ses électeurs rejettent, ce qui pourrait faire éclater l'Union."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Chaque pays devrait conserver un droit de veto sur les règles fiscales à l'échelle de l'UE.",
+      "reverse": true,
+      "fact": "Les règles fiscales de l'UE, comme l'harmonisation de la TVA, exigent aujourd'hui l'unanimité. Les pays fixent toujours eux-mêmes leurs taux d'impôt sur le revenu et sur les sociétés, sauf si tous acceptent de changer cela.",
+      "source": { "label": "Articles 113 et 115 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Les impôts sont ce qui permet à un pays de financer ses écoles, ses hôpitaux et ses retraites. Les électeurs attendent que leur propre parlement en décide, et la concurrence fiscale oblige les gouvernements à rester rigoureux."
+    },
+    {
+      "id": "defence",
+      "text": "La défense devrait rester une responsabilité nationale, les pays ne coopérant que s'ils le choisissent.",
+      "reverse": true,
+      "fact": "L'UE n'a pas d'armée permanente. 23 des 27 États membres font partie de l'OTAN, et la défense se décide pays par pays ; les pays de l'UE peuvent coopérer sur des projets de défense s'ils le souhaitent.",
+      "source": { "label": "Article 42 TUE ; liste des membres de l'OTAN", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Envoyer des jeunes au combat est la décision la plus grave qu'un État puisse prendre. Beaucoup estiment qu'elle ne doit relever que d'un parlement national, et l'OTAN assure déjà une défense collective."
+    },
+    {
+      "id": "commission-president",
+      "text": "Le chef de l'exécutif de l'UE, le président de la Commission, devrait être choisi démocratiquement, soit directement par les électeurs, soit par le Parlement européen élu, plutôt que désigné par les dirigeants nationaux.",
+      "reverse": false,
+      "fact": "Aujourd'hui, les dirigeants nationaux réunis au sein du Conseil européen proposent le président de la Commission, et le Parlement européen l'approuve ou le rejette. Les électeurs ne le choisissent pas directement.",
+      "source": { "label": "Article 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Les dirigeants nationaux sont eux-mêmes élus, et leur rôle garantit que la Commission rende des comptes aux pays qui doivent appliquer ses décisions. Un président choisi par le Parlement ou par un vote européen pourrait entrer en conflit avec eux ou être moins redevable envers les petits pays."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Le Parlement européen devrait pouvoir proposer lui-même des lois, comme le peuvent les parlements nationaux.",
+      "reverse": false,
+      "fact": "Seule la Commission européenne peut proposer formellement des lois de l'UE. Le Parlement et le Conseil peuvent lui demander de le faire, mais ne peuvent pas rédiger eux-mêmes la proposition.",
+      "source": { "label": "Article 17 TUE ; article 225 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Un organe unique qui propose les lois les garde cohérentes et centrées sur l'ensemble de l'Union. Un parlement de 700 personnes aurait du mal à rédiger des textes équilibrés."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Les décisions devraient être prises au niveau national chaque fois que possible, même si l'UE en fait alors moins face aux problèmes transfrontaliers, comme le climat ou les migrations.",
+      "reverse": true,
+      "fact": "Le principe de subsidiarité de l'UE prévoit déjà que l'Union n'agit que lorsque les objectifs ne peuvent pas être atteints de manière suffisante par les États membres seuls.",
+      "source": { "label": "Article 5 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Un pays seul ne peut pas régler des problèmes qui dépassent les frontières, et 27 règles distinctes signifient des lacunes et des retards. Agir ensemble est souvent le seul moyen d'obtenir un résultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "L'UE devrait pouvoir lever ses propres impôts, au lieu de dépendre surtout des versements des gouvernements nationaux.",
+      "reverse": false,
+      "fact": "Le budget de l'UE représente environ 1 % de l'économie cumulée de l'Union. Il est financé par les droits de douane, une part de la TVA, une taxe sur les plastiques et des contributions des gouvernements nationaux. Modifier ce financement exige l'accord des 27 gouvernements, puis une ratification nationale.",
+      "source": { "label": "Budget de l'UE : d'où vient l'argent", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Lever l'impôt est le cœur du pouvoir d'un État. Si les gouvernements nationaux ne contrôlent pas l'argent, les électeurs ne peuvent plus demander de comptes à personne sur la façon dont il est dépensé."
+    },
+    {
+      "id": "court-last-word",
+      "text": "La constitution et les tribunaux d'un pays devraient toujours avoir le dernier mot sur le droit de l'UE.",
+      "reverse": true,
+      "fact": "La Cour de justice de l'UE juge depuis 1964 que le droit de l'UE prime sur le droit national. Certaines cours constitutionnelles nationales ne l'acceptent que dans certaines limites.",
+      "source": { "label": "Costa c. ENEL (1964), affaire 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Si le droit national peut être écarté chaque fois que le droit de l'UE le prévoit, les constitutions des citoyens perdent leur sens. Le dernier mot devrait revenir au peuple et aux juridictions qu'il a choisies."
+    },
+    {
+      "id": "treaty-change",
+      "text": "La modification des traités de l'UE devrait nécessiter l'approbation d'une majorité, et non de chacun des pays.",
+      "reverse": false,
+      "fact": "Aujourd'hui, une modification des traités exige l'accord de tous les gouvernements, puis la ratification de chaque pays, parfois par référendum.",
+      "source": { "label": "Article 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Les traités sont l'accord auquel chaque pays a adhéré. Laisser une majorité les réécrire pourrait imposer des changements à un pays qui n'a jamais donné son accord, sans autre issue pour lui que de partir."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Toute nouvelle constitution européenne devrait être rédigée avec la participation directe des citoyens, et pas seulement par les gouvernements.",
+      "reverse": false,
+      "fact": "La Conférence sur l'avenir de l'Europe (2021-2022) a réuni citoyens et responsables politiques et abouti à 49 propositions. Toute modification des traités doit encore être approuvée par les gouvernements.",
+      "source": { "label": "Conférence sur l'avenir de l'Europe, rapport final", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Les gouvernements et les parlements élus représentent déjà les citoyens, et les constitutions ont longtemps été rédigées par eux. Une assemblée de citoyens est difficile à rendre vraiment représentative et pourrait ralentir ou contourner les institutions élues."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Unsubscribe · Federalise Europe</title>
-<meta name="description" content="Leave the Federalise Europe mailing list.">
+<meta name="description" content="Stop Federalise Europe emails, and keep or remove your star.">
 <meta name="theme-color" content="#003399">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -35,13 +35,14 @@
   <a class="top-cta" href="./#join"><svg aria-hidden="true"><use href="#star"/></svg>Add your star</a>
 </header>
 <main class="doc">
-  <h1>Take your star down.</h1>
+  <h1>Stop the emails.</h1>
   <div class="unsub" hidden>
-    <p>This will stop our emails and permanently delete your email address and name from the Federalise Europe list. Any other campaign you've joined isn't affected.</p>
-    <p><button type="button" class="btn leave-btn">Unsubscribe and delete my details</button></p>
+    <p>Pressing the first button stops all our emails to you. <strong>Your star stays on the map.</strong> Or you can take your star down too, which permanently deletes your email address and name. Any other campaign you've joined isn't affected.</p>
+    <p><button type="button" class="btn stop-btn">Stop the emails, keep my star</button></p>
+    <p><button type="button" class="btn leave-btn">Stop the emails and remove my star</button></p>
   </div>
   <p class="unsub-msg" aria-live="polite"></p>
-  <p>Changed your mind later? You can always <a href="./#join">add your star again</a>. Questions: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="privacy.html">Privacy policy</a></p>
+  <p>Questions: <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> · <a href="privacy.html">Privacy policy</a></p>
 </main>
 <footer>
   <div class="foot-grid">
@@ -55,25 +56,34 @@
 <script src="assets/supabase.js"></script>
 <script>
 (function () {
-  const box = document.querySelector(".unsub"), msg = document.querySelector(".unsub-msg"), btn = document.querySelector(".leave-btn");
+  const box = document.querySelector(".unsub"), msg = document.querySelector(".unsub-msg");
+  const stop = document.querySelector(".stop-btn"), leave = document.querySelector(".leave-btn");
   const token = new URLSearchParams(location.search).get("t") || "";
   const say = (text, cls) => { msg.textContent = text; msg.className = "unsub-msg " + (cls || ""); };
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
-    say("Please use the unsubscribe link from one of our emails, or email us and we'll remove you by hand.", "err");
+    say("Please use the unsubscribe link from one of our emails, or email us and we'll sort it out by hand.", "err");
     return;
   }
-  // Deleting needs a click, so email security scanners that open links can't unsubscribe people by accident.
+  // Acting needs a click, so email security scanners that open links can't unsubscribe people by accident.
   box.hidden = false;
-  btn.addEventListener("click", async () => {
-    btn.disabled = true; say("Removing you…");
+  const fail = () => { stop.disabled = leave.disabled = false; say("Something went wrong. Please try again, or email us and we'll sort it out by hand.", "err"); };
+  stop.addEventListener("click", async () => {
+    stop.disabled = leave.disabled = true; say("Stopping the emails…");
     try {
-      const removed = await window.empDb.leave(token);
+      await window.empDb.stopEmails(token);
       box.hidden = true;
-      say(removed ? "Done. You're unsubscribed and your details have been deleted." : "You're not on our list, so there's nothing to delete. You won't hear from us.", "ok");
-    } catch (_) {
-      btn.disabled = false;
-      say("Something went wrong. Please try again, or email us and we'll remove you by hand.", "err");
-    }
+      say("Done. You won't get any more emails from us. Your star stays on the map. You can remove it any time from the Remove my star page.", "ok");
+      if (window.track) window.track("Unsubscribe", { star: "kept" });
+    } catch (_) { fail(); }
+  });
+  leave.addEventListener("click", async () => {
+    stop.disabled = leave.disabled = true; say("Removing your star…");
+    try {
+      await window.empDb.removeStar(token);
+      box.hidden = true;
+      say("Done. Your star is gone and your details have been deleted. You won't hear from us.", "ok");
+      if (window.track) window.track("Unsubscribe", { star: "removed" });
+    } catch (_) { fail(); }
   });
 })();
 </script>

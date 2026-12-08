@@ -67,9 +67,9 @@
   "f.name": "Isem (mhux obbligatorju)",
   "f.namePh": "Maria",
   "f.email": "Email",
-  "f.consent": "Ibagħtuli aġġornamenti tal-kampanja minn Federalise Europe bl-email. Nista' nneħħi l-abbonament meta rrid.",
+  "f.consent": "Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk tagħżel li ssir membru, biex nibagħtulek emails dwar il-kampanja. Qatt ma naqsmuha jew inbigħuha.",
   "f.submit": "Żid l-istilla tiegħi",
-  "f.fine": "B'xejn, u jintuża biss biex nibagħtulek emails dwar din il-kampanja. Qatt ma naqsmu jew inbigħu d-dettalji tiegħek. <a href=\"privacy.html\">Politika tal-privatezza (bl-Ingliż)</a>.",
+  "f.fine": "B'xejn. Neħħi l-istilla tiegħek meta trid: <a href=\"remove-star.html\">neħħi l-istilla tiegħi</a>. <a href=\"privacy.html\">Politika tal-privatezza (bl-Ingliż)</a>.",
   "done.h": "L-istilla tiegħek tiddi.",
   "done.p": "Is-sema timtela stilla stilla. Staqsi lil xi ħadd biex iżid tiegħu.",
   "b.share": "Aqsam",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">Stat Membru</span>", "450 miljun <span class=\"o\">ruħ</span>", "24 <span class=\"o\">lingwa</span>"],
   "js.tick2": ["720 <span class=\"o\">MEP elett</span>", "12-il <span class=\"o\">stilla</span>", "1 <em>veto</em> <span class=\"o\">iwaqqaf kollox</span>"],
   "js.errEmail": "Daħħal indirizz tal-email validu.",
-  "js.errConsent": "Immarka l-kaxxa biex inkunu nistgħu niktbulek.",
   "js.notOpen": "Ir-reġistrazzjoni tiftaħ dalwaqt. Ma ġie ssejvjat xejn.",
   "js.adding": "Qed inżidu l-istilla tiegħek…",
   "js.failed": "Ġrat xi ħaġa ħażina u ma ġejtx irreġistrat. Erġa' pprova fi ftit minuti.",
@@ -129,5 +128,11 @@
   "js.invited": "Bagħtek hawn xi ħabib. Żid l-istilla tiegħek ħdejn tiegħu.",
   "js.inviteNote": "Kull min jingħaqad permezz tal-links tiegħek jingħadd għalik. Ara n-numru tiegħek meta trid fuq {link}",
   "js.mineTitle": "Stilel miżjuda permezz tal-link tiegħek: {n}",
-  "js.mineNone": "Għad m'hemm l-ebda stilla permezz tal-link tiegħek. Ibagħtu lil tliet persuni."
+  "js.mineNone": "Għad m'hemm l-ebda stilla permezz tal-link tiegħek. Ibagħtu lil tliet persuni.",
+  "f.why": "Għaliex l-email tiegħek? Kull stilla hija persuna reali, għalhekk nitolbu email waħda għal kull stilla. Jekk iżżid biss l-istilla tiegħek, ma nibagħtulek qatt email.",
+  "f.star": "Żid l-istilla tiegħi",
+  "f.starNote": "L-istilla tiegħek tmur fuq il-mappa. Ma nibagħtulek l-ebda email.",
+  "f.member": "Żid l-istilla tiegħi u sir membru (b'xejn)",
+  "f.memberNote": "Bl-istess mod, flimkien ma' aġġornamenti tal-kampanja bl-email madwar kull ġimagħtejn. Titfi l-abbonament b'click wieħed: l-istilla tiegħek tibqa' fuq il-mappa.",
+  "js.doneConfirm": "Pass ieħor: bgħatnielek link bl-email. Agħfas fuqu biex tikkonferma u l-istilla tiegħek tidħol fuq il-mappa u fil-lista."
 }

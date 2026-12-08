@@ -172,6 +172,9 @@ button,.btn{cursor:pointer;font-family:var(--display);font-weight:700;font-size:
 .submit:hover{background:#fff}
 .submit:hover svg{transform:rotate(216deg) scale(1.15)}
 .submit:active{transform:scale(.98)}
+.why{font-size:14px;line-height:1.45;color:rgba(255,255,255,.72);margin:-6px 0 0}
+.country-field{display:grid;gap:8px}
+.country-field .why{margin:0}
 .fine{font-size:13px;color:rgba(255,255,255,.55);margin:2px 0 0}
 form[hidden]{display:none}
 .done{margin-top:8px;padding:26px 0 0;border-top:2px solid var(--gold)}
@@ -209,6 +212,32 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .foot-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.6);padding-top:28px;border-top:1px solid var(--hair)}
 .foot-meta a{text-decoration:none}
 .foot-meta a:hover{color:var(--gold)}
+
+/* header links to the quiz, open letter and countries: wide screens only, the gold button stays the loudest thing */
+.top-nav{display:none;gap:22px;align-items:center;margin-right:10px}
+.top-nav a{font-family:var(--display);font-weight:500;font-size:12px;letter-spacing:.06em;text-decoration:none;color:var(--mist);transition:color .3s}
+.top-nav a:hover{color:var(--gold)}
+@media (min-width:1080px){.top-nav{display:flex}}
+
+/* EXPLORE: three quiet doors between the asks and the sign-up */
+.explore{padding:clamp(20px,6vh,70px) var(--pad) clamp(70px,12vh,140px);max-width:calc(1200px + 2 * var(--pad))}
+.explore-h{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,56px);line-height:1;letter-spacing:-.04em;margin:0 0 clamp(26px,4vh,44px)}
+.explore-h em{font-size:1.12em}
+.explore-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(18px,2.4vw,40px)}
+.explore-list a{display:flex;flex-direction:column;height:100%;text-decoration:none;border-top:1px solid var(--hair);padding:22px 0 8px;transition:border-color .3s}
+.explore-list h3{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}
+.explore-list p{margin:0 0 18px;color:var(--mist);font-size:.92em;max-width:30ch}
+.explore-list .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.02em;color:var(--gold)}
+.explore-list .go svg{width:13px;height:13px;transition:transform .6s var(--ease)}
+.explore-list a:hover{border-color:var(--gold)}
+.explore-list a:hover .go svg{transform:rotate(144deg)}
+.explore-list a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (max-width:760px){
+  .explore-list{grid-template-columns:1fr}
+  .explore-list a{padding:20px 0 6px}
+  .explore-list p{max-width:none;margin-bottom:12px}
+  .explore-list li{margin-bottom:6px}
+}
 
 /* PHONE */
 @media (max-width:760px){
@@ -265,10 +294,28 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .check input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .check span.consent-text{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4}
 .check.err input{border-color:#FF8A7A}
+.consent-notice{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;color:#fff;line-height:1.4;margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-msg{margin:0;min-height:1.4em;font-size:15px;color:var(--mist)}
 .form-msg.err{color:#FFB3A8}
 .submit:disabled{opacity:.6;cursor:progress}
+.choices{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
+.choice{display:flex;flex-direction:column;gap:8px}
+.choice .submit{margin-top:0;width:100%;min-height:64px;text-align:center;justify-content:center}
+.choice-note{font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin:0}
+.choices.legacy{grid-template-columns:1fr}.choices.legacy .choice:last-child{display:none}
+/* Member is the primary choice; the map-only star is a quiet second link, still plainly visible */
+.choice-member .submit{min-height:72px;font-size:18px;box-shadow:0 0 0 0 rgba(255,204,0,.5)}
+.choice-star{gap:4px}
+.choice-star .submit{background:none;color:#fff;min-height:0;width:auto;align-self:flex-start;padding:8px 2px;font-size:15px;font-weight:600;border-radius:4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.choice-star .submit:hover{background:none;color:var(--gold);text-decoration-color:var(--gold)}
+.choice-star .submit svg{width:16px;height:16px}
+.upgrade{margin:0 0 22px;padding:18px 20px;border:1.5px solid rgba(255,204,0,.55);border-radius:14px;background:rgba(0,23,77,.35)}
+.upgrade[hidden]{display:none}
+.done .upgrade p{margin:0 0 10px}
+.done .upgrade .upgrade-h{font-family:var(--display);font-weight:700;font-size:20px;color:#fff;letter-spacing:-.02em}
+.upgrade .submit{margin-top:4px;width:100%;justify-content:center}
+.upgrade .form-msg{margin:8px 0 0;min-height:0}
 .fine a{color:#fff}
 .imprint{grid-column:1/-1;margin:0;font-size:14px;color:rgba(255,255,255,.7)}
 .imprint a{color:#fff}
@@ -475,3 +522,41 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .votes table.vmep td{text-align:center;padding:8px 6px;font-weight:600;white-space:nowrap}
 .votes table.vmep thead th:first-child{z-index:3}
 @media (max-width:600px){.votes table.vmep tbody th{min-width:150px}}
+/* referral badges and top-inviters board */
+.referral{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#fff}
+.referral[hidden]{display:none}
+.referral .badges{display:flex;flex-wrap:wrap;gap:10px}
+.referral .badge{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:10px 12px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;opacity:.5}
+.referral .badge b{font-size:22px;line-height:1}
+.referral .badge i{font-size:13px;font-style:normal}
+.referral .badge.on{opacity:1;border-color:var(--gold);color:var(--gold)}
+.referral .ref-next{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--mist)}
+.referral h4{margin:22px 0 8px;font-size:17px}
+.referral .board{margin:0;padding:0 0 0 22px;font-size:16px}
+.referral .board li{padding:4px 0}
+.referral .board em{margin-left:8px;font-style:normal;font-family:inherit;color:var(--mist)}
+.referral .ref-opt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.referral .ref-opt .ref-next{flex:1 0 100%;margin:0}
+.referral .ref-opt input{flex:1 1 160px;min-width:0;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:inherit}
+.referral .ref-opt input[hidden]{display:none}
+/* SHAREABLE MEMBER CARD (assets/card.js) */
+.card-dlg{border:0;padding:0;background:transparent;color:#fff;max-width:min(94vw,460px);max-height:94vh;overflow:auto}
+.card-dlg::backdrop{background:rgba(0,12,40,.82)}
+.card-box{position:relative;background:var(--night);border:1px solid var(--hair);border-radius:24px;padding:26px 22px 22px}
+.card-box h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.03em;margin:0 0 6px}
+.card-box p{margin:0 0 14px;color:var(--mist);font-size:15px;line-height:1.4}
+.card-x{position:absolute;top:10px;right:12px;width:40px;height:40px;padding:0;justify-content:center;background:none;border:0;color:#fff;font-size:28px;line-height:1}
+.card-seg{display:flex;gap:6px;margin-bottom:12px}
+.card-seg button{padding:9px 14px;font-size:13px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.card-seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.card-cv{display:block;width:auto;height:min(54vh,460px);max-width:100%;margin:0 auto 12px;border-radius:12px;border:1px solid var(--hair)}
+.card-cv.sq{height:auto;width:100%}
+.card-name{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:14px}
+.card-act{display:flex;gap:10px}
+.card-box p.card-msg{margin:10px 0 0;min-height:1.2em;font-size:14px;color:var(--gold)}
+.card-name input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--gold);padding:0;border:0}
+.card-name[hidden]{display:none}
+.ask label{display:grid;gap:6px;margin:14px 0;font-size:15px;max-width:420px}
+.ask input{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
+.unsub .btn+.btn,.unsub p+p .btn{margin-top:0}
+.choice .submit svg{flex:none}

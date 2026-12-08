@@ -67,9 +67,9 @@
   "f.name": "Fornavn (valgfritt)",
   "f.namePh": "Ingrid",
   "f.email": "E-post",
-  "f.consent": "Send meg nyheter om kampanjen fra Federalise Europe på e-post. Jeg kan melde meg av når som helst.",
+  "f.consent": "Når du blir med, registreres støtten din til en politisk sak, som er sensitive personopplysninger. Vi bruker dem bare til å sette stjernen din på kartet og, hvis du velger å bli medlem, til å sende deg e-post om kampanjen. Vi deler eller selger dem aldri.",
   "f.submit": "Legg til stjernen min",
-  "f.fine": "Gratis, og brukes bare til å sende deg e-post om denne kampanjen. Vi deler eller selger aldri opplysningene dine. <a href=\"privacy.html\">Personvern (på engelsk)</a>.",
+  "f.fine": "Gratis. Ta ned stjernen din når som helst: <a href=\"remove-star.html\">fjern stjernen min</a>. <a href=\"privacy.html\">Personvern (på engelsk)</a>.",
   "done.h": "Stjernen din lyser.",
   "done.p": "En himmel fylles én stjerne om gangen. Be noen om å legge til sin.",
   "b.share": "Del",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">medlemsland</span>", "450 millioner <span class=\"o\">mennesker</span>", "24 <span class=\"o\">språk</span>"],
   "js.tick2": ["720 <span class=\"o\">folkevalgte</span>", "12 <span class=\"o\">stjerner</span>", "1 <em>veto</em> <span class=\"o\">stopper alt</span>"],
   "js.errEmail": "Skriv inn en gyldig e-postadresse.",
-  "js.errConsent": "Kryss av i boksen, så vi kan sende deg e-post.",
   "js.notOpen": "Påmeldingen åpner veldig snart. Ingenting er lagret.",
   "js.adding": "Legger til stjernen din …",
   "js.failed": "Noe gikk galt, og du ble ikke påmeldt. Prøv igjen om et minutt.",
@@ -129,5 +128,11 @@
   "js.invited": "En venn sendte deg hit. Legg stjernen din ved siden av deres.",
   "js.inviteNote": "Alle som blir med via lenkene dine, teller som dine. Se tallet ditt når som helst på {link}",
   "js.mineTitle": "Stjerner lagt til via lenken din: {n}",
-  "js.mineNone": "Ingen stjerner via lenken din ennå. Send den til tre personer."
+  "js.mineNone": "Ingen stjerner via lenken din ennå. Send den til tre personer.",
+  "f.why": "Hvorfor e-posten din? Hver stjerne er ett ekte menneske, så vi ber om én e-post per stjerne. Hvis du bare legger til stjernen din, skriver vi aldri til deg.",
+  "f.star": "Legg til stjernen min",
+  "f.starNote": "Stjernen din kommer på kartet. Vi sender deg ingen e-post.",
+  "f.member": "Legg til stjernen min og bli medlem (gratis)",
+  "f.memberNote": "Det samme, pluss nytt fra kampanjen på e-post omtrent annenhver uke. Meld deg av med ett klikk: stjernen din blir på kartet.",
+  "js.doneConfirm": "Ett steg til: vi har sendt deg en lenke på e-post. Klikk på den for å bekrefte, så kommer stjernen din på kartet og på listen."
 }

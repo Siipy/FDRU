@@ -67,9 +67,9 @@
   "f.name": "Fornafn (valfrjálst)",
   "f.namePh": "Sigríður",
   "f.email": "Netfang",
-  "f.consent": "Sendið mér fréttir af herferð Federalise Europe í tölvupósti. Ég get afskráð mig hvenær sem er.",
+  "f.consent": "Þegar þú tekur þátt skráist stuðningur þinn við pólitískt málefni, sem eru viðkvæmar persónuupplýsingar. Við notum þær aðeins til að setja stjörnuna þína á kortið og, ef þú velur að gerast félagi, til að senda þér tölvupóst um herferðina. Við deilum þeim aldrei og seljum þær aldrei.",
   "f.submit": "Bæta við minni stjörnu",
-  "f.fine": "Ókeypis og eingöngu notað til að senda þér póst um þessa herferð. Við deilum aldrei né seljum upplýsingarnar þínar. <a href=\"privacy.html\">Persónuverndarstefna (á ensku)</a>.",
+  "f.fine": "Ókeypis. Taktu stjörnuna þína niður hvenær sem er: <a href=\"remove-star.html\">fjarlægja stjörnuna mína</a>. <a href=\"privacy.html\">Persónuverndarstefna (á ensku)</a>.",
   "done.h": "Stjarnan þín skín.",
   "done.p": "Himinninn fyllist ein stjarna í einu. Biddu einhvern um að bæta við sinni.",
   "b.share": "Deila",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">aðildarríki</span>", "450 milljónir <span class=\"o\">íbúa</span>", "24 <span class=\"o\">tungumál</span>"],
   "js.tick2": ["720 <span class=\"o\">kjörnir þingmenn</span>", "12 <span class=\"o\">stjörnur</span>", "1 <em>neitunarvald</em> <span class=\"o\">stöðvar allt</span>"],
   "js.errEmail": "Sláðu inn gilt netfang.",
-  "js.errConsent": "Hakaðu í reitinn svo við megum senda þér póst.",
   "js.notOpen": "Skráning opnar mjög fljótlega. Ekkert hefur verið vistað.",
   "js.adding": "Bætum við stjörnunni þinni…",
   "js.failed": "Eitthvað fór úrskeiðis og þú varst ekki skráð(ur). Reyndu aftur eftir mínútu.",
@@ -129,5 +128,11 @@
   "js.invited": "Vinur sendi þig hingað. Bættu stjörnunni þinni við hlið hans.",
   "js.inviteNote": "Allir sem skrá sig í gegnum hlekkina þína teljast þínir. Sjáðu fjöldann hvenær sem er á {link}",
   "js.mineTitle": "Stjörnur í gegnum hlekkinn þinn: {n}",
-  "js.mineNone": "Engar stjörnur enn í gegnum hlekkinn þinn. Sendu hann á þrjá."
+  "js.mineNone": "Engar stjörnur enn í gegnum hlekkinn þinn. Sendu hann á þrjá.",
+  "f.why": "Af hverju netfangið þitt? Hver stjarna er ein raunveruleg manneskja, svo við biðjum um eitt netfang á stjörnu. Ef þú bætir bara stjörnunni þinni við sendum við þér aldrei póst.",
+  "f.star": "Bæta við stjörnunni minni",
+  "f.starNote": "Stjarnan þín fer á kortið. Við sendum þér engan tölvupóst.",
+  "f.member": "Bæta við stjörnunni minni og gerast félagi (ókeypis)",
+  "f.memberNote": "Það sama, auk frétta af herferðinni í tölvupósti um það bil á tveggja vikna fresti. Afskráning með einum smelli: stjarnan þín helst á kortinu.",
+  "js.doneConfirm": "Eitt skref í viðbót: við sendum þér tengil í tölvupósti. Smelltu á hann til að staðfesta og stjarnan þín fer á kortið og á listann."
 }

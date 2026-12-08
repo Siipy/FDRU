@@ -8,12 +8,20 @@ Plain static site for GitHub Pages: no build step at deploy time, no dependencie
 
 ```
 index.html              the homepage
+                        links to the quiz, open letter and countries: a small header menu (wide screens), an "explore" band above the sign-up, and the footer. Events: "Homepage link click" with data-track-to (quiz, petition, countries) and data-track-place (header, explore, footer). The quiz link is per language via the explore.quiz.href key (French points at /fr/quiz/). /share/ is deliberately not linked.
 privacy.html            privacy policy
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
 donate/                 "Support running costs" page (English only): bank details behind a reveal button, estimated monthly costs. To add a platform such as Ko-fi, copy the commented-out button in donate/index.html
 assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
 contributor/            contributor dashboard for approved volunteer helpers (English only): sign in by emailed link, see their contributions with status, our feedback and a conversation thread, save drafts, edit and resend when changes are requested, pick open jobs, send translation or article drafts to a review queue. Never publishes. Needs supabase/contributions.sql, approval.sql and contributor-dashboard.sql in Siipy/emp and the redirect URL https://federalise.eu/contributor/ in Supabase Auth
 assets/contributor.js   sign-in, dashboard, editor, drafts, thread and submit logic; events "Contributor link requested", "Contribution sent", "Contribution draft saved", "Contribution reply sent" and others (listed at the top of the file)
+petition/               the open letter with a live signature counter (English only). Edit the wording in petition/index.html. Needs supabase/petition.sql in Siipy/emp
+assets/petition.js      counter, recent signers, sign form and thank-you; events "Petition form started", "Petition signed", "Petition sign blocked", "Petition sign failed", "Petition next step"
+assets/petition.css     styles for the letter page only
+share/                 public share kit page for partners (English at /share/, French at /fr/partager/): download the quiz pictures, copy ready-made captions, with a box that sets utm_source on every link. noindex and not in the sitemap, on purpose: it is for people we send the link to. All wording, pictures and captions live in share/kits.<lang>.json; to add a language, add share/kits.<code>.json and copy the page to /<code>/ (set <html lang>); to add a kit, add an entry to "kits" and its pictures in share/img/. Partner link: /share/?utm_source=their-name fills the box. Events: "Share kit download", "Share kit copy", "Share kit link copy"
+assets/share.js         the share kit page logic
+quiz/                   "How federal are you?" quiz (English at /quiz/, French, Dutch, Spanish, German and Italian at /<code>/quiz/ via quiz.<code>.json; a new language needs a copy of the page under /<code>/quiz/ with <html lang>). Ten statements, 5-point answers, score 0-100% with a share picture. All wording lives in quiz/quiz.en.json; to translate, add quiz/quiz.<code>.json with the same keys (ids, reverse flags and URLs unchanged) and the page picks it up from <html lang>. Events: Quiz start, Quiz question, Quiz complete, Quiz share, Quiz sign-up click, Quiz retake
+assets/quiz.js, quiz.css  the quiz logic and styles
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
 articles/               longer sourced explainers (English only), same look as questions/. Plain HTML: edit directly,
@@ -24,10 +32,16 @@ robots.txt              lets every crawler in and points to the sitemap
 sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
+assets/card.js          shareable member card (story and square PNG drawn in the browser; events "Card opened", "Card download", "Card share")
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
+                        join also sends the member's confirmed country (p_country) and falls back to the older calls on 404; visitorCountry() pre-fills the country box. Needs supabase/member-country-choice.sql in Siipy/emp; until it is run the box stays hidden and sign-up works as before
 supabase/star-count.sql SQL for the public star counter (run once in Supabase)
 supabase/star-map.sql   SQL for the public star map: members per country only (run once in Supabase)
+countries/              generated country landing pages: /countries/ (English index) and /countries/<country>/ for the 27 EU states, each in that country's main language with its flag, star count, a map of the country, a local pitch and the sign-up form. Don't edit by hand: run `node tools/build-countries.mjs`
+assets/country.js       star count, country map and sign-up for those pages; assets/country.css styles them; assets/flags/ holds the flags (flag-icons, MIT; Spain and Croatia simplified to stripes)
+tools/countries-data.mjs  which countries, their address slug, page language and European Parliament seats
+tools/build-countries.mjs builds the country pages (run build-i18n.mjs first if the English words changed); new words for these pages are in i18n/countries.json
 map/index.html          the full-screen star map (federalise.eu/map/); add ?demo to see it with made-up numbers
 assets/starmap.js       draws the star map (full page and the small one next to the counter), no libraries
 assets/map.js           the map page: totals, brightest countries, hover/tap a country, share
@@ -64,6 +78,10 @@ After joining, a member's Share, WhatsApp and Copy link buttons share `federalis
 
 Needs `supabase/referrals.sql` from the Siipy/emp repo, run once in Supabase. Until then sign-ups work exactly as before (the site notices and falls back), and `?mine=` links just show the normal page. In analytics, `Sign-up` events carry `invited: yes/no`, and visits from an invite link log an `Invite visit` event.
 
+### Badges and the top-inviters board
+
+The thank-you panel (and the `?mine=` page) also shows four badges (1, 3, 10 and 25 friends), how far to the next one, and a "Top inviters" list of the ten members with the most friends. Nobody is listed unless they type a name or nickname and press "Add me"; only that name and their count are shown, never an email. Needs `supabase/leaderboard.sql` from Siipy/emp, run once after `referrals.sql`. Until then the badges and board stay hidden. The new words are in English only for now (other languages fall back to English until translated).
+
 ## Languages
 
 The homepage and the star map are in English plus 28 other languages: all 24 official EU languages, and Norwegian (Bokmål), Icelandic, Ukrainian, Serbian (Cyrillic) and Albanian. Each language has its own address (`federalise.eu/de/`, `federalise.eu/fr/map/` …) with `hreflang` links between them, so search engines and link previews pick up the right one.
@@ -95,7 +113,7 @@ Until that SQL has been run, the map page says it lights up soon and the small m
 
 Sign-ups go to the shared Supabase project used by all of the campaigns, under the campaign `federalise-europe`. The database schema lives in the Siipy/emp repo (`supabase/schema.sql`). This site's key can only call `join_campaign()` and `leave_campaign()`; it can't read the member list. Never put the secret or service_role key in this repo.
 
-The consent box starts unticked, and the exact consent wording is saved with each sign-up. Unsubscribe links in emails should point to `https://federalise.eu/unsubscribe.html?t=<unsubscribe token>`.
+There is no tick box: the sign-up shows a notice beside the button that membership includes campaign updates (`f.consent`, with a `data-terms` version on the element). The notice text, prefixed with `[terms <version>]`, is saved as the consent text with each sign-up. Change the version whenever the wording's meaning changes. Unsubscribe links in emails should point to `https://federalise.eu/unsubscribe.html?t=<unsubscribe token>`.
 
 ## Search
 
