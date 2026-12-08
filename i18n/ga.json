@@ -67,7 +67,7 @@
   "f.name": "Céadainm (roghnach)",
   "f.namePh": "Aoife",
   "f.email": "Ríomhphost",
-  "f.consent": "Taifeadann bheith linn do thacaíocht do chúis pholaitiúil, rud atá ina shonraí pearsanta íogaire. Úsáidimid iad chun do réalta a chur ar an léarscáil amháin agus, má roghnaíonn tú bheith i do bhall, chun ríomhphost a sheoladh chugat faoin bhfeachtas. Ní roinnimid ná ní dhíolaimid iad choíche.",
+  "f.consent": "Taifeadann bheith linn do thacaíocht do chúis pholaitiúil, rud atá ina shonraí pearsanta íogaire. Úsáidimid iad chun do réalta a chur ar an léarscáil amháin agus, má roghnaíonn tú ríomhphoist a fháil, chun ríomhphost a sheoladh chugat faoin bhfeachtas. Ní roinnimid ná ní dhíolaimid iad choíche.",
   "f.submit": "Cuir mo réalta leis",
   "f.fine": "Saor in aisce. Bain do réalta anuas am ar bith: <a href=\"remove-star.html\">bain mo réalta</a>. <a href=\"privacy.html\">Beartas príobháideachta (i mBéarla)</a>.",
   "done.h": "Tá do réalta ar lasadh.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Réaltaí a tháinig trí do nasc: {n}",
   "js.mineNone": "Níl aon réalta tagtha trí do nasc fós. Seol chuig triúr é.",
   "f.why": "Cén fáth do ríomhphost? Is duine fíor í gach réalta, mar sin iarraimid ríomhphost amháin in aghaidh na réalta. Mura gcuireann tú ach do réalta leis, ní scríobhaimid chugat choíche.",
-  "f.star": "Cuir mo réalta leis",
+  "f.star": "Cuir mo réalta amháin leis (gan ríomhphoist)",
   "f.starNote": "Téann do réalta ar an léarscáil. Ní sheolaimid ríomhphoist chugat.",
-  "f.member": "Cuir mo réalta leis agus bí i do bhall (saor in aisce)",
+  "f.member": "Cuir mo réalta leis agus faigh ríomhphoist an fheachtais",
   "f.memberNote": "An rud céanna, móide nuacht feachtais le ríomhphost thart ar gach coicís. Díliostáil le cliceáil amháin: fanann do réalta ar an léarscáil.",
-  "js.doneConfirm": "Céim eile: sheolamar nasc chugat le ríomhphost. Cliceáil air le deimhniú, agus beidh do réalta ar an léarscáil agus ar an liosta."
+  "js.doneConfirm": "Céim eile: sheolamar nasc chugat le ríomhphost. Cliceáil air le deimhniú, agus beidh do réalta ar an léarscáil agus ar an liosta.",
+  "up.h": "Ar mhaith leat ríomhphoist an fheachtais freisin?",
+  "up.p": "Tá do réalta ar an léarscáil agus ní sheolaimid aon ríomhphost chugat. Más mian leat, is féidir linn nuacht an fheachtais a sheoladh chugat trí ríomhphost thart ar gach coicís. Díliostáil le cliceáil amháin: fanann do réalta ar an léarscáil.",
+  "up.go": "Ba mhaith, seol ríomhphoist an fheachtais chugam",
+  "up.no": "Níor mhaith, go raibh maith agat, gan ríomhphoist"
 }

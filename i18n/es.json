@@ -70,7 +70,7 @@
   "f.why": "¿Por qué tu correo? Cada estrella es una persona real, así que pedimos un correo por estrella. Si solo añades tu estrella, nunca te escribimos.",
   "f.country": "Tu país",
   "f.countryNote": "Rellenado según tu conexión. Cámbialo si no es correcto, por ejemplo si usas una VPN. Solo guardamos el país, nunca tu ubicación exacta.",
-  "f.consent": "Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si eliges hacerte miembro, para escribirte sobre la campaña. Nunca los compartimos ni los vendemos.",
+  "f.consent": "Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si eliges recibir correos, para escribirte sobre la campaña. Nunca los compartimos ni los vendemos.",
   "f.submit": "Añadir mi estrella",
   "f.fine": "Gratis. Retira tu estrella cuando quieras: <a href=\"remove-star.html\">quitar mi estrella</a>. <a href=\"privacy.html\">Política de privacidad (en inglés)</a>.",
   "done.h": "Tu estrella ya brilla.",
@@ -133,9 +133,13 @@
   "js.inviteNote": "Quien se una con tus enlaces cuenta como tuyo. Mira tu cifra cuando quieras en {link}",
   "js.mineTitle": "Estrellas añadidas con tu enlace: {n}",
   "js.mineNone": "Aún no hay estrellas con tu enlace. Envíalo a tres personas.",
-  "f.star": "Añadir mi estrella",
+  "f.star": "Añadir solo mi estrella (sin correos)",
   "f.starNote": "Tu estrella va al mapa. No te enviamos correos.",
-  "f.member": "Añadir mi estrella y hacerme miembro (gratis)",
+  "f.member": "Añadir mi estrella y recibir correos de la campaña",
   "f.memberNote": "Lo mismo, más novedades de la campaña por correo cada dos semanas aproximadamente. Date de baja con un clic: tu estrella sigue en el mapa.",
-  "js.doneConfirm": "Un paso más: te hemos enviado un enlace por correo. Haz clic para confirmar y tu estrella entrará en el mapa y en la lista."
+  "js.doneConfirm": "Un paso más: te hemos enviado un enlace por correo. Haz clic para confirmar y tu estrella entrará en el mapa y en la lista.",
+  "up.h": "¿Quieres también correos de la campaña?",
+  "up.p": "Tu estrella ya está en el mapa y no te escribimos. Si quieres, también podemos enviarte novedades de la campaña por correo cada dos semanas más o menos. Te das de baja con un clic: tu estrella sigue en el mapa.",
+  "up.go": "Sí, envíenme correos de la campaña",
+  "up.no": "No, gracias, sin correos"
 }

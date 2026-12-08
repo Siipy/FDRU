@@ -326,16 +326,18 @@ addEventListener('submit',e=>{
 },true);
 // After a map-only sign-up: one gentle invitation to also become a member. The email is already given, so it is one click.
 // It is the person's own explicit choice, and what they agree to is the notice above it, recorded the same way as the form does.
-const squashT=x=>x.textContent.replace(/\s+/g,' ').trim();let lastStar=null;const upBox=$('#upgrade'),upBtn=$('#upgradeBtn'),upMsg=$('#upgradeMsg');
+const squashT=x=>x.textContent.replace(/\s+/g,' ').trim();let lastStar=null;const upBox=$('#upgrade'),upBtn=$('#upgradeBtn'),upNo=$('#upgradeNo'),upChoices=$('.choices',upBox),upMsg=$('#upgradeMsg');
+// Shown once, right after a map-only star, with an equally easy "no": it just closes and nothing is saved or sent.
+upNo.addEventListener('click',()=>{lastStar=null;upBox.hidden=true;upMsg.textContent=''});
 upBtn.addEventListener('click',async()=>{
   if(!lastStar)return;const s=lastStar;
   const note=squashT($('.upgrade-note')),consentText=('[terms '+$('.consent-text',form).dataset.terms+'] [choice: member, offered after star] '+s.consent+' '+note).trim();
-  upBtn.disabled=true;upMsg.textContent=t('js.adding');upMsg.classList.remove('err');
+  upBtn.disabled=true;upNo.disabled=true;upMsg.textContent=t('js.adding');upMsg.classList.remove('err');
   let result;
   try{result=await window.empDb.join(s.email,s.first,consentText,myCode,'',s.country,'member')}
-  catch(err){upBtn.disabled=false;upMsg.textContent=t('js.failed');upMsg.classList.add('err');return}
+  catch(err){upBtn.disabled=false;upNo.disabled=false;upMsg.textContent=t('js.failed');upMsg.classList.add('err');return}
   if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:'member',upgrade:'yes'},true);
-  lastStar=null;upBtn.hidden=true;$('.upgrade-note').hidden=true;
+  lastStar=null;upChoices.hidden=true;$('.upgrade-note').hidden=true;
   upMsg.textContent=t(result==='confirm'?'js.upConfirm':'js.upDone');
 });
 form.addEventListener('submit',async e=>{
@@ -365,7 +367,7 @@ form.addEventListener('submit',async e=>{
   doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
   lastStar=kind==='star'?{email,first,country:countryReady?countrySel.value:undefined,consent:squash(cn)}:null;
-  upBox.hidden=!lastStar;if(lastStar){upMsg.textContent='';upBtn.disabled=false;upBtn.hidden=false}
+  upBox.hidden=!lastStar;if(lastStar){upMsg.textContent='';upBtn.disabled=false;upNo.disabled=false;upChoices.hidden=false;$('.upgrade-note').hidden=false}
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
   setInvite(code);
   const needsConfirm=result==='confirm';$('#doneConfirm').hidden=!needsConfirm;

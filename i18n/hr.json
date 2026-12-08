@@ -67,7 +67,7 @@
   "f.name": "Ime (neobavezno)",
   "f.namePh": "Ana",
   "f.email": "E-pošta",
-  "f.consent": "Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako se odlučiš postati član, da ti šaljemo e-poštu o kampanji. Nikada ih ne dijelimo niti prodajemo.",
+  "f.consent": "Pridruživanjem se bilježi tvoja potpora političkom cilju, što su osjetljivi osobni podaci. Koristimo ih samo da tvoju zvijezdu stavimo na kartu i, ako se odlučiš primati e-poštu, da ti šaljemo e-poštu o kampanji. Nikada ih ne dijelimo niti prodajemo.",
   "f.submit": "Dodaj moju zvijezdu",
   "f.fine": "Besplatno. Skini svoju zvijezdu bilo kada: <a href=\"remove-star.html\">ukloni moju zvijezdu</a>. <a href=\"privacy.html\">Pravila privatnosti (na engleskom)</a>.",
   "done.h": "Tvoja zvijezda sja.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Zvijezde dodane preko tvoje poveznice: {n}",
   "js.mineNone": "Preko tvoje poveznice još nema zvijezda. Pošalji je trojici ljudi.",
   "f.why": "Zašto tvoj e-mail? Svaka zvijezda je jedna stvarna osoba, pa tražimo jedan e-mail po zvijezdi. Ako samo dodaš svoju zvijezdu, nikada ti ne pišemo.",
-  "f.star": "Dodaj moju zvijezdu",
+  "f.star": "Dodaj samo moju zvijezdu (bez e-pošte)",
   "f.starNote": "Tvoja zvijezda ide na kartu. Ne šaljemo ti e-poštu.",
-  "f.member": "Dodaj moju zvijezdu i postani član (besplatno)",
+  "f.member": "Dodaj moju zvijezdu i primaj e-poštu o kampanji",
   "f.memberNote": "Isto, plus novosti kampanje e-poštom otprilike svaka dva tjedna. Odjava jednim klikom: tvoja zvijezda ostaje na karti.",
-  "js.doneConfirm": "Još jedan korak: poslali smo ti poveznicu e-poštom. Klikni na nju za potvrdu i tvoja zvijezda ulazi na kartu i popis."
+  "js.doneConfirm": "Još jedan korak: poslali smo ti poveznicu e-poštom. Klikni na nju za potvrdu i tvoja zvijezda ulazi na kartu i popis.",
+  "up.h": "Želiš li i e-poštu o kampanji?",
+  "up.p": "Tvoja je zvijezda na karti i ne šaljemo ti poruke. Ako želiš, možemo ti otprilike svaka dva tjedna slati novosti o kampanji e-poštom. Odjava jednim klikom: tvoja zvijezda ostaje na karti.",
+  "up.go": "Da, šaljite mi e-poštu o kampanji",
+  "up.no": "Ne, hvala, bez e-pošte"
 }

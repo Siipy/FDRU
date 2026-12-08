@@ -67,7 +67,7 @@
   "f.name": "Förnamn (frivilligt)",
   "f.namePh": "Elsa",
   "f.email": "E-post",
-  "f.consent": "När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du väljer att bli medlem, för att mejla dig om kampanjen. Vi delar eller säljer dem aldrig.",
+  "f.consent": "När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du väljer att få mejl, för att mejla dig om kampanjen. Vi delar eller säljer dem aldrig.",
   "f.submit": "Lägg till min stjärna",
   "f.fine": "Gratis. Ta bort din stjärna när du vill: <a href=\"remove-star.html\">ta bort min stjärna</a>. <a href=\"privacy.html\">Integritetspolicy (på engelska)</a>.",
   "done.h": "Din stjärna lyser.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Stjärnor via din länk: {n}",
   "js.mineNone": "Inga stjärnor via din länk än. Skicka den till tre personer.",
   "f.why": "Varför din e-postadress? Varje stjärna är en riktig människa, så vi ber om en e-postadress per stjärna. Om du bara lägger till din stjärna skriver vi aldrig till dig.",
-  "f.star": "Lägg till min stjärna",
+  "f.star": "Lägg bara till min stjärna (inga mejl)",
   "f.starNote": "Din stjärna hamnar på kartan. Vi skickar inga e-postmeddelanden till dig.",
-  "f.member": "Lägg till min stjärna och bli medlem (gratis)",
+  "f.member": "Lägg till min stjärna och få mejl om kampanjen",
   "f.memberNote": "Samma sak, plus nyheter från kampanjen via e-post ungefär varannan vecka. Avsluta med ett klick: din stjärna ligger kvar på kartan.",
-  "js.doneConfirm": "Ett steg till: vi har skickat en länk till dig via e-post. Klicka på den för att bekräfta, så hamnar din stjärna på kartan och i listan."
+  "js.doneConfirm": "Ett steg till: vi har skickat en länk till dig via e-post. Klicka på den för att bekräfta, så hamnar din stjärna på kartan och i listan.",
+  "up.h": "Vill du också ha mejl om kampanjen?",
+  "up.p": "Din stjärna är på kartan och vi mejlar dig inte. Om du vill kan vi också skicka kampanjnyheter med mejl ungefär varannan vecka. Du avanmäler dig med ett klick: din stjärna ligger kvar på kartan.",
+  "up.go": "Ja, skicka mejl om kampanjen till mig",
+  "up.no": "Nej tack, inga mejl"
 }

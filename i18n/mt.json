@@ -67,7 +67,7 @@
   "f.name": "Isem (mhux obbligatorju)",
   "f.namePh": "Maria",
   "f.email": "Email",
-  "f.consent": "Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk tagħżel li ssir membru, biex nibagħtulek emails dwar il-kampanja. Qatt ma naqsmuha jew inbigħuha.",
+  "f.consent": "Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk tagħżel li tirċievi emails, biex nibagħtulek emails dwar il-kampanja. Qatt ma naqsmuha jew inbigħuha.",
   "f.submit": "Żid l-istilla tiegħi",
   "f.fine": "B'xejn. Neħħi l-istilla tiegħek meta trid: <a href=\"remove-star.html\">neħħi l-istilla tiegħi</a>. <a href=\"privacy.html\">Politika tal-privatezza (bl-Ingliż)</a>.",
   "done.h": "L-istilla tiegħek tiddi.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Stilel miżjuda permezz tal-link tiegħek: {n}",
   "js.mineNone": "Għad m'hemm l-ebda stilla permezz tal-link tiegħek. Ibagħtu lil tliet persuni.",
   "f.why": "Għaliex l-email tiegħek? Kull stilla hija persuna reali, għalhekk nitolbu email waħda għal kull stilla. Jekk iżżid biss l-istilla tiegħek, ma nibagħtulek qatt email.",
-  "f.star": "Żid l-istilla tiegħi",
+  "f.star": "Żid l-istilla tiegħi biss (l-ebda email)",
   "f.starNote": "L-istilla tiegħek tmur fuq il-mappa. Ma nibagħtulek l-ebda email.",
-  "f.member": "Żid l-istilla tiegħi u sir membru (b'xejn)",
+  "f.member": "Żid l-istilla tiegħi u irċievi l-emails tal-kampanja",
   "f.memberNote": "Bl-istess mod, flimkien ma' aġġornamenti tal-kampanja bl-email madwar kull ġimagħtejn. Titfi l-abbonament b'click wieħed: l-istilla tiegħek tibqa' fuq il-mappa.",
-  "js.doneConfirm": "Pass ieħor: bgħatnielek link bl-email. Agħfas fuqu biex tikkonferma u l-istilla tiegħek tidħol fuq il-mappa u fil-lista."
+  "js.doneConfirm": "Pass ieħor: bgħatnielek link bl-email. Agħfas fuqu biex tikkonferma u l-istilla tiegħek tidħol fuq il-mappa u fil-lista.",
+  "up.h": "Trid ukoll l-emails tal-kampanja?",
+  "up.p": "L-istilla tiegħek hija fuq il-mappa u ma nibagħtulek xejn. Jekk trid, nistgħu nibagħtulek aħbarijiet tal-kampanja bl-email madwar kull ġimagħtejn. Tiddiżabbona b'click wieħed: l-istilla tiegħek tibqa' fuq il-mappa.",
+  "up.go": "Iva, ibagħtuli l-emails tal-kampanja",
+  "up.no": "Le, grazzi, bla emails"
 }

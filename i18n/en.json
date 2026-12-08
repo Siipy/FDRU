@@ -53,6 +53,6 @@
   "js.refOn": "You're on the board as {name}.",
   "js.refBad": "That name can't be used. Use 2 to 24 letters or digits, no links.",
   "js.refErr": "Something went wrong. Please try again.",
-  "js.upDone": "You're a member now. Thank you.",
+  "js.upDone": "Done: you'll get our campaign emails. Thank you.",
   "js.upConfirm": "Almost there: we've emailed you a link. Click it to confirm your membership."
 }

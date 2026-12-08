@@ -70,7 +70,7 @@
   "f.why": "Porquê o teu e-mail? Cada estrela é uma pessoa real, por isso pedimos um e-mail por estrela. Se só adicionares a tua estrela, nunca te escrevemos.",
   "f.country": "O teu país",
   "f.countryNote": "Preenchido com base na tua ligação. Altera-o se estiver errado, por exemplo se usas uma VPN. Guardamos apenas o país, nunca a tua localização exata.",
-  "f.consent": "Aderir regista o teu apoio a uma causa política, o que são dados pessoais sensíveis. Usamo-los apenas para pôr a tua estrela no mapa e, se escolheres tornar-te membro, para te escrever sobre a campanha. Nunca os partilhamos nem vendemos.",
+  "f.consent": "Aderir regista o teu apoio a uma causa política, o que são dados pessoais sensíveis. Usamo-los apenas para pôr a tua estrela no mapa e, se escolheres receber e-mails, para te escrever sobre a campanha. Nunca os partilhamos nem vendemos.",
   "f.submit": "Juntar a minha estrela",
   "f.fine": "Grátis. Retira a tua estrela quando quiseres: <a href=\"remove-star.html\">remover a minha estrela</a>. <a href=\"privacy.html\">Política de privacidade (em inglês)</a>.",
   "done.h": "A tua estrela já brilha.",
@@ -133,9 +133,13 @@
   "js.inviteNote": "Quem se juntar pelos teus links conta como teu. Vê o teu número quando quiseres em {link}",
   "js.mineTitle": "Estrelas juntadas pelo teu link: {n}",
   "js.mineNone": "Ainda nenhuma estrela pelo teu link. Envia-o a três pessoas.",
-  "f.star": "Adicionar a minha estrela",
+  "f.star": "Adicionar só a minha estrela (sem e-mails)",
   "f.starNote": "A tua estrela vai para o mapa. Não te enviamos e-mails.",
-  "f.member": "Adicionar a minha estrela e tornar-me membro (grátis)",
+  "f.member": "Adicionar a minha estrela e receber os e-mails da campanha",
   "f.memberNote": "O mesmo, mais novidades da campanha por e-mail cerca de duas em duas semanas. Cancela a subscrição com um clique: a tua estrela fica no mapa.",
-  "js.doneConfirm": "Mais um passo: enviámos-te um link por e-mail. Clica nele para confirmar e a tua estrela entra no mapa e na lista."
+  "js.doneConfirm": "Mais um passo: enviámos-te um link por e-mail. Clica nele para confirmar e a tua estrela entra no mapa e na lista.",
+  "up.h": "Queres também os e-mails da campanha?",
+  "up.p": "A tua estrela já está no mapa e não te escrevemos. Se quiseres, podemos também enviar-te novidades da campanha por e-mail cerca de duas em duas semanas. Cancelas com um clique: a tua estrela continua no mapa.",
+  "up.go": "Sim, enviem-me os e-mails da campanha",
+  "up.no": "Não, obrigado, sem e-mails"
 }

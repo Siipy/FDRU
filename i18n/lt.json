@@ -67,7 +67,7 @@
   "f.name": "Vardas (nebūtina)",
   "f.namePh": "Gabija",
   "f.email": "El. paštas",
-  "f.consent": "Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei nuspręsite tapti nariu, el. laiškams apie kampaniją siųsti. Niekada jų neteikiame kitiems ir neparduodame.",
+  "f.consent": "Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei nuspręsite gauti el. laiškus, el. laiškams apie kampaniją siųsti. Niekada jų neteikiame kitiems ir neparduodame.",
   "f.submit": "Pridėti mano žvaigždę",
   "f.fine": "Nemokama. Savo žvaigždę galite nuimti bet kada: <a href=\"remove-star.html\">pašalinti mano žvaigždę</a>. <a href=\"privacy.html\">Privatumo politika (anglų k.)</a>.",
   "done.h": "Tavo žvaigždė šviečia.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Per tavo nuorodą pridėtos žvaigždės: {n}",
   "js.mineNone": "Per tavo nuorodą dar nėra žvaigždžių. Nusiųsk ją trims žmonėms.",
   "f.why": "Kodėl jūsų el. paštas? Kiekviena žvaigždė yra tikras žmogus, todėl prašome vieno el. pašto vienai žvaigždei. Jei pridėsite tik savo žvaigždę, niekada jums nerašysime.",
-  "f.star": "Pridėti mano žvaigždę",
+  "f.star": "Pridėti tik mano žvaigždę (be el. laiškų)",
   "f.starNote": "Jūsų žvaigždė atsiduria žemėlapyje. Nesiunčiame jums el. laiškų.",
-  "f.member": "Pridėti mano žvaigždę ir tapti nariu (nemokama)",
+  "f.member": "Pridėti mano žvaigždę ir gauti kampanijos el. laiškus",
   "f.memberNote": "Tas pat, ir kampanijos naujienos el. paštu maždaug kas dvi savaites. Atsisakyti galite vienu paspaudimu: jūsų žvaigždė lieka žemėlapyje.",
-  "js.doneConfirm": "Dar vienas žingsnis: el. paštu atsiuntėme nuorodą. Paspauskite ją patvirtinti, ir jūsų žvaigždė atsidurs žemėlapyje ir sąraše."
+  "js.doneConfirm": "Dar vienas žingsnis: el. paštu atsiuntėme nuorodą. Paspauskite ją patvirtinti, ir jūsų žvaigždė atsidurs žemėlapyje ir sąraše.",
+  "up.h": "Ar norite ir kampanijos el. laiškų?",
+  "up.p": "Jūsų žvaigždė yra žemėlapyje, ir mes jums nerašome. Jei norite, galime maždaug kas dvi savaites el. paštu siųsti kampanijos naujienas. Atsisakyti galite vienu paspaudimu: jūsų žvaigždė liks žemėlapyje.",
+  "up.go": "Taip, siųskite man kampanijos el. laiškus",
+  "up.no": "Ne, ačiū, be el. laiškų"
 }
