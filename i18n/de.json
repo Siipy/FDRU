@@ -70,7 +70,7 @@
   "f.why": "Warum deine E-Mail? Jeder Stern ist ein echter Mensch, deshalb bitten wir um eine E-Mail pro Stern. Wenn du nur deinen Stern hinzufügst, schreiben wir dir nie.",
   "f.country": "Dein Land",
   "f.countryNote": "Aus deiner Verbindung vorausgefüllt. Ändere es, wenn es nicht stimmt, zum Beispiel bei einem VPN. Wir speichern nur das Land, niemals deinen genauen Standort.",
-  "f.consent": "Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du Mitglied werden möchtest, um dir E-Mails zur Kampagne zu schicken. Wir geben sie nie weiter und verkaufen sie nie.",
+  "f.consent": "Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du E-Mails zur Kampagne erhalten möchtest, um sie dir zu schicken. Wir geben sie nie weiter und verkaufen sie nie.",
   "f.submit": "Meinen Stern setzen",
   "f.fine": "Kostenlos. Nimm deinen Stern jederzeit herunter: <a href=\"remove-star.html\">meinen Stern entfernen</a>. <a href=\"privacy.html\">Datenschutzerklärung (Englisch)</a>.",
   "done.h": "Dein Stern leuchtet.",
@@ -133,9 +133,13 @@
   "js.inviteNote": "Wer über deine Links mitmacht, zählt für dich. Deine Zahl siehst du jederzeit unter {link}",
   "js.mineTitle": "Sterne über deinen Link: {n}",
   "js.mineNone": "Über deinen Link ist noch kein Stern dazugekommen. Schick ihn an drei Leute.",
-  "f.star": "Meinen Stern hinzufügen",
+  "f.star": "Nur meinen Stern hinzufügen (keine E-Mails)",
   "f.starNote": "Dein Stern kommt auf die Karte. Wir schicken dir keine E-Mails.",
-  "f.member": "Meinen Stern hinzufügen und Mitglied werden (kostenlos)",
+  "f.member": "Meinen Stern hinzufügen und Kampagnen-E-Mails erhalten",
   "f.memberNote": "Dasselbe, plus Neuigkeiten zur Kampagne per E-Mail etwa alle zwei Wochen. Abmelden mit einem Klick: dein Stern bleibt auf der Karte.",
-  "js.doneConfirm": "Noch ein Schritt: Wir haben dir einen Link per E-Mail geschickt. Klicke darauf, um zu bestätigen, dann kommt dein Stern auf die Karte und in die Liste."
+  "js.doneConfirm": "Noch ein Schritt: Wir haben dir einen Link per E-Mail geschickt. Klicke darauf, um zu bestätigen, dann kommt dein Stern auf die Karte und in die Liste.",
+  "up.h": "Möchtest du auch E-Mails zur Kampagne?",
+  "up.p": "Dein Stern ist auf der Karte und wir schreiben dir nicht. Wenn du magst, schicken wir dir etwa alle zwei Wochen Neuigkeiten zur Kampagne per E-Mail. Abmelden mit einem Klick: dein Stern bleibt auf der Karte.",
+  "up.go": "Ja, schickt mir E-Mails zur Kampagne",
+  "up.no": "Nein danke, keine E-Mails"
 }

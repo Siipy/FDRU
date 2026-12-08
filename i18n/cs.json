@@ -67,7 +67,7 @@
   "f.name": "Křestní jméno (nepovinné)",
   "f.namePh": "Tereza",
   "f.email": "E-mail",
-  "f.consent": "Připojením se zaznamená tvá podpora politické věci, což jsou citlivé osobní údaje. Použijeme je jen k umístění tvé hvězdy na mapu a, pokud se rozhodneš stát se členem, k zasílání e-mailů o kampani. Nikdy je nesdílíme ani neprodáváme.",
+  "f.consent": "Připojením se zaznamená tvá podpora politické věci, což jsou citlivé osobní údaje. Použijeme je jen k umístění tvé hvězdy na mapu a, pokud se rozhodneš e-maily dostávat, k zasílání e-mailů o kampani. Nikdy je nesdílíme ani neprodáváme.",
   "f.submit": "Přidat mou hvězdu",
   "f.fine": "Zdarma. Svou hvězdu můžeš kdykoli sundat: <a href=\"remove-star.html\">odebrat mou hvězdu</a>. <a href=\"privacy.html\">Zásady ochrany soukromí (anglicky)</a>.",
   "done.h": "Tvá hvězda svítí.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Hvězdy přidané přes tvůj odkaz: {n}",
   "js.mineNone": "Přes tvůj odkaz zatím nepřibyla žádná hvězda. Pošli ho třem lidem.",
   "f.why": "Proč e-mail? Každá hvězda je jeden skutečný člověk, proto chceme jeden e-mail na hvězdu. Pokud přidáš jen svou hvězdu, nikdy ti nepíšeme.",
-  "f.star": "Přidat moji hvězdu",
+  "f.star": "Přidat jen moji hvězdu (bez e-mailů)",
   "f.starNote": "Tvá hvězda se objeví na mapě. Nepošleme ti žádné e-maily.",
-  "f.member": "Přidat moji hvězdu a stát se členem (zdarma)",
+  "f.member": "Přidat moji hvězdu a dostávat e-maily o kampani",
   "f.memberNote": "Totéž, plus novinky z kampaně e-mailem asi každé dva týdny. Odhlásíš se jedním kliknutím: tvá hvězda zůstane na mapě.",
-  "js.doneConfirm": "Ještě jeden krok: poslali jsme ti e-mailem odkaz. Klikni na něj pro potvrzení a tvá hvězda se objeví na mapě i v seznamu."
+  "js.doneConfirm": "Ještě jeden krok: poslali jsme ti e-mailem odkaz. Klikni na něj pro potvrzení a tvá hvězda se objeví na mapě i v seznamu.",
+  "up.h": "Chceš i e-maily o kampani?",
+  "up.p": "Tvá hvězda je na mapě a nic ti neposíláme. Pokud chceš, můžeme ti asi jednou za dva týdny posílat novinky o kampani e-mailem. Odhlásit se můžeš jedním kliknutím: tvá hvězda zůstane na mapě.",
+  "up.go": "Ano, posílejte mi e-maily o kampani",
+  "up.no": "Ne, děkuji, bez e-mailů"
 }

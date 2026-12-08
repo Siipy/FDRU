@@ -67,7 +67,7 @@
   "f.name": "Keresztnév (nem kötelező)",
   "f.namePh": "Anna",
   "f.email": "E-mail",
-  "f.consent": "A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha úgy döntesz, hogy tag leszel, hogy e-mailt küldjünk a kampányról. Soha nem adjuk át és nem adjuk el.",
+  "f.consent": "A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha úgy döntesz, hogy kéred az e-maileket, hogy e-mailt küldjünk a kampányról. Soha nem adjuk át és nem adjuk el.",
   "f.submit": "Hozzáadom a csillagom",
   "f.fine": "Ingyenes. A csillagodat bármikor levehetd: <a href=\"remove-star.html\">csillagom eltávolítása</a>. <a href=\"privacy.html\">Adatvédelmi tájékoztató (angolul)</a>.",
   "done.h": "Ragyog a csillagod.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "A linkeden keresztül hozzáadott csillagok: {n}",
   "js.mineNone": "A linkeden keresztül még nem jött csillag. Küldd el három embernek.",
   "f.why": "Miért kell az e-mail-címed? Minden csillag egy valódi ember, ezért csillagonként egy e-mail-címet kérünk. Ha csak a csillagodat adod hozzá, soha nem írunk neked.",
-  "f.star": "Hozzáadom a csillagomat",
+  "f.star": "Csak a csillagomat adom hozzá (e-mail nélkül)",
   "f.starNote": "A csillagod felkerül a térképre. Nem küldünk neked e-mailt.",
-  "f.member": "Hozzáadom a csillagomat és tag leszek (ingyenes)",
+  "f.member": "Hozzáadom a csillagomat, és kérem a kampány e-mailjeit",
   "f.memberNote": "Ugyanez, plusz kampányhírek e-mailben nagyjából kéthetente. Egy kattintással leiratkozhatsz: a csillagod a térképen marad.",
-  "js.doneConfirm": "Még egy lépés: e-mailben küldtünk egy linket. Kattints rá a megerősítéshez, és a csillagod felkerül a térképre és a listára."
+  "js.doneConfirm": "Még egy lépés: e-mailben küldtünk egy linket. Kattints rá a megerősítéshez, és a csillagod felkerül a térképre és a listára.",
+  "up.h": "Szeretnél kampány-e-maileket is?",
+  "up.p": "A csillagod a térképen van, és nem írunk neked. Ha szeretnéd, körülbelül kéthetente e-mailben híreket is küldünk a kampányról. Egy kattintással leiratkozhatsz: a csillagod a térképen marad.",
+  "up.go": "Igen, küldjetek e-mailt a kampányról",
+  "up.no": "Köszönöm, nem kérek e-mailt"
 }

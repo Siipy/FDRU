@@ -67,7 +67,7 @@
   "f.name": "Vārds (nav obligāts)",
   "f.namePh": "Laura",
   "f.email": "E-pasts",
-  "f.consent": "Pievienojoties tiek reģistrēts jūsu atbalsts politiskam mērķim, kas ir sensitīvi personas dati. Mēs tos izmantojam tikai, lai novietotu jūsu zvaigzni kartē un, ja izvēlēsieties kļūt par biedru, lai sūtītu e-pastus par kampaņu. Mēs tos nekad nedalāmies ar citiem un nepārdodam.",
+  "f.consent": "Pievienojoties tiek reģistrēts jūsu atbalsts politiskam mērķim, kas ir sensitīvi personas dati. Mēs tos izmantojam tikai, lai novietotu jūsu zvaigzni kartē un, ja izvēlēsieties saņemt e-pastus, lai sūtītu e-pastus par kampaņu. Mēs tos nekad nedalāmies ar citiem un nepārdodam.",
   "f.submit": "Pievienot manu zvaigzni",
   "f.fine": "Bez maksas. Noņemiet savu zvaigzni jebkurā laikā: <a href=\"remove-star.html\">noņemt manu zvaigzni</a>. <a href=\"privacy.html\">Privātuma politika (angļu valodā)</a>.",
   "done.h": "Tava zvaigzne mirdz.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Ar tavu saiti pievienotās zvaigznes: {n}",
   "js.mineNone": "Ar tavu saiti vēl nav nevienas zvaigznes. Nosūti to trim cilvēkiem.",
   "f.why": "Kāpēc jūsu e-pasts? Katra zvaigzne ir viens īsts cilvēks, tāpēc lūdzam vienu e-pastu uz zvaigzni. Ja pievienosiet tikai savu zvaigzni, mēs jums nekad nerakstīsim.",
-  "f.star": "Pievienot manu zvaigzni",
+  "f.star": "Pievienot tikai manu zvaigzni (bez e-pastiem)",
   "f.starNote": "Jūsu zvaigzne nonāk kartē. Mēs jums nesūtām e-pastus.",
-  "f.member": "Pievienot manu zvaigzni un kļūt par biedru (bez maksas)",
+  "f.member": "Pievienot manu zvaigzni un saņemt kampaņas e-pastus",
   "f.memberNote": "Tas pats, plus kampaņas jaunumi e-pastā apmēram reizi divās nedēļās. Atrakstīties var ar vienu klikšķi: jūsu zvaigzne paliek kartē.",
-  "js.doneConfirm": "Vēl viens solis: mēs nosūtījām jums saiti e-pastā. Noklikšķiniet uz tās, lai apstiprinātu, un jūsu zvaigzne parādīsies kartē un sarakstā."
+  "js.doneConfirm": "Vēl viens solis: mēs nosūtījām jums saiti e-pastā. Noklikšķiniet uz tās, lai apstiprinātu, un jūsu zvaigzne parādīsies kartē un sarakstā.",
+  "up.h": "Vai vēlaties arī kampaņas e-pastus?",
+  "up.p": "Jūsu zvaigzne ir kartē, un mēs jums nerakstām. Ja vēlaties, varam aptuveni reizi divās nedēļās sūtīt kampaņas jaunumus e-pastā. Atteikties var ar vienu klikšķi: jūsu zvaigzne paliek kartē.",
+  "up.go": "Jā, sūtiet man kampaņas e-pastus",
+  "up.no": "Nē, paldies, bez e-pastiem"
 }

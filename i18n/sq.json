@@ -67,7 +67,7 @@
   "f.name": "Emri (opsional)",
   "f.namePh": "Arta",
   "f.email": "Email",
-  "f.consent": "Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse zgjedh të bëhesh anëtar, për të të shkruar për fushatën. Nuk i ndajmë dhe nuk i shesim kurrë.",
+  "f.consent": "Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse zgjedh të marrësh email, për të të shkruar për fushatën. Nuk i ndajmë dhe nuk i shesim kurrë.",
   "f.submit": "Shto yllin tim",
   "f.fine": "Falas. Hiqe yllin tënd kur të duash: <a href=\"remove-star.html\">hiq yllin tim</a>. <a href=\"privacy.html\">Politika e privatësisë (në anglisht)</a>.",
   "done.h": "Ylli yt shkëlqen.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Yje të shtuar përmes lidhjes sate: {n}",
   "js.mineNone": "Ende asnjë yll përmes lidhjes sate. Dërgoja tre njerëzve.",
   "f.why": "Pse email-i yt? Çdo yll është një person i vërtetë, ndaj kërkojmë një email për yll. Nëse shton vetëm yllin tënd, nuk të shkruajmë kurrë.",
-  "f.star": "Shto yllin tim",
+  "f.star": "Shto vetëm yllin tim (pa email)",
   "f.starNote": "Ylli yt shkon në hartë. Nuk të dërgojmë email.",
-  "f.member": "Shto yllin tim dhe bëhu anëtar (falas)",
+  "f.member": "Shto yllin tim dhe merr email-et e fushatës",
   "f.memberNote": "Njësoj, plus lajme të fushatës me email afërsisht çdo dy javë. Çregjistrohesh me një klikim: ylli yt mbetet në hartë.",
-  "js.doneConfirm": "Edhe një hap: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar dhe ylli yt hyn në hartë dhe në listë."
+  "js.doneConfirm": "Edhe një hap: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar dhe ylli yt hyn në hartë dhe në listë.",
+  "up.h": "Do edhe email-et e fushatës?",
+  "up.p": "Ylli yt është në hartë dhe nuk të shkruajmë. Nëse dëshiron, mund të të dërgojmë edhe lajme të fushatës me email afërsisht çdo dy javë. Çregjistrohesh me një klik: ylli yt mbetet në hartë.",
+  "up.go": "Po, më dërgoni email-et e fushatës",
+  "up.no": "Jo, faleminderit, pa email"
 }

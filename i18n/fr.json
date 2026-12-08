@@ -70,7 +70,7 @@
   "f.why": "Pourquoi votre e-mail ? Chaque étoile est une vraie personne, donc nous demandons un e-mail par étoile. Si vous ajoutez seulement votre étoile, nous ne vous écrivons jamais.",
   "f.country": "Votre pays",
   "f.countryNote": "Rempli d'après votre connexion. Modifiez-le s'il est faux, par exemple si vous utilisez un VPN. Nous ne conservons que le pays, jamais votre position exacte.",
-  "f.consent": "Rejoindre enregistre votre soutien à une cause politique, ce qui constitue des données personnelles sensibles. Nous ne les utilisons que pour placer votre étoile sur la carte et, si vous choisissez de devenir membre, pour vous écrire au sujet de la campagne. Nous ne les partageons ni ne les vendons jamais.",
+  "f.consent": "Rejoindre enregistre votre soutien à une cause politique, ce qui constitue des données personnelles sensibles. Nous ne les utilisons que pour placer votre étoile sur la carte et, si vous choisissez de recevoir des e-mails, pour vous écrire au sujet de la campagne. Nous ne les partageons ni ne les vendons jamais.",
   "f.submit": "Ajouter mon étoile",
   "f.fine": "Gratuit. Retirez votre étoile à tout moment : <a href=\"remove-star.html\">retirer mon étoile</a>. <a href=\"privacy.html\">Politique de confidentialité (en anglais)</a>.",
   "done.h": "Votre étoile brille.",
@@ -149,9 +149,13 @@
   "explore.countries.t": "Trouver votre pays",
   "explore.countries.p": "Une page pour chacun des 27 États membres, dans sa propre langue.",
   "explore.countries.go": "Choisir un pays",
-  "f.star": "Ajouter mon étoile",
+  "f.star": "Ajouter seulement mon étoile (aucun e-mail)",
   "f.starNote": "Votre étoile va sur la carte. Nous ne vous envoyons aucun e-mail.",
-  "f.member": "Ajouter mon étoile et devenir membre (gratuit)",
+  "f.member": "Ajouter mon étoile et recevoir les e-mails de la campagne",
   "f.memberNote": "Pareil, plus des nouvelles de la campagne par e-mail environ toutes les deux semaines. Désabonnement en un clic : votre étoile reste sur la carte.",
-  "js.doneConfirm": "Encore une étape : nous vous avons envoyé un lien par e-mail. Cliquez dessus pour confirmer, et votre étoile rejoindra la carte et la liste."
+  "js.doneConfirm": "Encore une étape : nous vous avons envoyé un lien par e-mail. Cliquez dessus pour confirmer, et votre étoile rejoindra la carte et la liste.",
+  "up.h": "Voulez-vous aussi les e-mails de la campagne ?",
+  "up.p": "Votre étoile est sur la carte et nous ne vous écrivons pas. Si vous le souhaitez, nous pouvons aussi vous envoyer des nouvelles de la campagne par e-mail environ toutes les deux semaines. Désabonnement en un clic : votre étoile reste sur la carte.",
+  "up.go": "Oui, envoyez-moi les e-mails de la campagne",
+  "up.no": "Non merci, pas d'e-mails"
 }

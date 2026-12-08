@@ -67,7 +67,7 @@
   "f.name": "Fornavn (valgfritt)",
   "f.namePh": "Ingrid",
   "f.email": "E-post",
-  "f.consent": "Når du blir med, registreres støtten din til en politisk sak, som er sensitive personopplysninger. Vi bruker dem bare til å sette stjernen din på kartet og, hvis du velger å bli medlem, til å sende deg e-post om kampanjen. Vi deler eller selger dem aldri.",
+  "f.consent": "Når du blir med, registreres støtten din til en politisk sak, som er sensitive personopplysninger. Vi bruker dem bare til å sette stjernen din på kartet og, hvis du velger å få e-post, til å sende deg e-post om kampanjen. Vi deler eller selger dem aldri.",
   "f.submit": "Legg til stjernen min",
   "f.fine": "Gratis. Ta ned stjernen din når som helst: <a href=\"remove-star.html\">fjern stjernen min</a>. <a href=\"privacy.html\">Personvern (på engelsk)</a>.",
   "done.h": "Stjernen din lyser.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Stjerner lagt til via lenken din: {n}",
   "js.mineNone": "Ingen stjerner via lenken din ennå. Send den til tre personer.",
   "f.why": "Hvorfor e-posten din? Hver stjerne er ett ekte menneske, så vi ber om én e-post per stjerne. Hvis du bare legger til stjernen din, skriver vi aldri til deg.",
-  "f.star": "Legg til stjernen min",
+  "f.star": "Legg bare til stjernen min (ingen e-post)",
   "f.starNote": "Stjernen din kommer på kartet. Vi sender deg ingen e-post.",
-  "f.member": "Legg til stjernen min og bli medlem (gratis)",
+  "f.member": "Legg til stjernen min og få e-post om kampanjen",
   "f.memberNote": "Det samme, pluss nytt fra kampanjen på e-post omtrent annenhver uke. Meld deg av med ett klikk: stjernen din blir på kartet.",
-  "js.doneConfirm": "Ett steg til: vi har sendt deg en lenke på e-post. Klikk på den for å bekrefte, så kommer stjernen din på kartet og på listen."
+  "js.doneConfirm": "Ett steg til: vi har sendt deg en lenke på e-post. Klikk på den for å bekrefte, så kommer stjernen din på kartet og på listen.",
+  "up.h": "Vil du også ha e-post om kampanjen?",
+  "up.p": "Stjernen din er på kartet, og vi sender deg ingenting. Hvis du vil, kan vi også sende kampanjenytt på e-post omtrent annenhver uke. Du melder deg av med ett klikk: stjernen din blir på kartet.",
+  "up.go": "Ja, send meg e-post om kampanjen",
+  "up.no": "Nei takk, ingen e-post"
 }

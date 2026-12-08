@@ -67,7 +67,7 @@
   "f.name": "Eesnimi (vabatahtlik)",
   "f.namePh": "Liis",
   "f.email": "E-post",
-  "f.consent": "Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui otsustad liikmeks hakata, kampaania kohta e-kirju saata. Me ei jaga ega müü neid kunagi.",
+  "f.consent": "Liitumine salvestab sinu toetuse poliitilisele eesmärgile, mis on delikaatsed isikuandmed. Kasutame neid ainult selleks, et panna sinu täht kaardile ja, kui otsustad e-kirju saada, kampaania kohta e-kirju saata. Me ei jaga ega müü neid kunagi.",
   "f.submit": "Lisa minu täht",
   "f.fine": "Tasuta. Võta oma täht alla millal tahes: <a href=\"remove-star.html\">eemalda minu täht</a>. <a href=\"privacy.html\">Privaatsuspoliitika (inglise keeles)</a>.",
   "done.h": "Su täht särab.",
@@ -130,9 +130,13 @@
   "js.mineTitle": "Sinu lingi kaudu lisatud tähed: {n}",
   "js.mineNone": "Sinu lingi kaudu pole veel ühtegi tähte. Saada see kolmele inimesele.",
   "f.why": "Miks sinu e-post? Iga täht on üks päris inimene, seega küsime ühe e-posti tähe kohta. Kui lisad ainult oma tähe, ei kirjuta me sulle kunagi.",
-  "f.star": "Lisa minu täht",
+  "f.star": "Lisa ainult minu täht (e-kirju ei saada)",
   "f.starNote": "Sinu täht jõuab kaardile. Me ei saada sulle e-kirju.",
-  "f.member": "Lisa minu täht ja hakka liikmeks (tasuta)",
+  "f.member": "Lisa minu täht ja saada mulle kampaania e-kirju",
   "f.memberNote": "Sama, lisaks kampaania uudised e-kirjaga umbes iga kahe nädala tagant. Tellimuse saad lõpetada ühe klõpsuga: sinu täht jääb kaardile.",
-  "js.doneConfirm": "Veel üks samm: saatsime sulle e-kirjaga lingi. Klõpsa sellel, et kinnitada, ja sinu täht jõuab kaardile ja nimekirja."
+  "js.doneConfirm": "Veel üks samm: saatsime sulle e-kirjaga lingi. Klõpsa sellel, et kinnitada, ja sinu täht jõuab kaardile ja nimekirja.",
+  "up.h": "Kas soovid ka kampaania e-kirju?",
+  "up.p": "Sinu täht on kaardil ja me ei kirjuta sulle. Kui soovid, saadame sulle ka kampaania uudiseid e-postiga umbes iga kahe nädala tagant. Tellimuse saab lõpetada ühe klõpsuga: sinu täht jääb kaardile.",
+  "up.go": "Jah, saatke mulle kampaania e-kirju",
+  "up.no": "Ei aitäh, e-kirju ei soovi"
 }
