@@ -452,3 +452,26 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bank-form p{margin:0}
 .bank-form .submit{justify-self:start;margin-top:0}
 .bank-form label.err input{border-color:#FF8A7A}
+
+/* vote pages: /votes/ */
+.doc.votes{max-width:980px}
+.votes .cgrid{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.votes .cgrid a{display:block;padding:13px 16px;border:1.5px solid var(--hair);border-radius:12px;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;transition:border-color .25s,color .25s}
+.votes .cgrid a:hover,.votes .cgrid a:focus-visible{border-color:var(--gold);color:var(--gold)}
+.votes .vn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:700;font-size:12px}
+.votes .vlist{list-style:none;padding:0;margin:20px 0 0}
+.votes .vlist li{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:0 0 22px}
+.votes .vlist li>span{margin-top:3px}
+.votes .vlist small,.votes td small,.votes th small{display:block;font-size:13px;color:var(--mist);font-weight:400;letter-spacing:0;text-transform:none}
+.votes .vlist p{margin:6px 0 0;font-size:16px}
+.votes .fine{font-size:14px;color:var(--mist)}
+.votes table.vsum td.n,.votes table.vsum th.n{text-align:right;font-variant-numeric:tabular-nums}
+.votes .f{color:#7DE0A0}.votes .a{color:#FF9A8A}.votes .b{color:#FFD966}.votes .x,.votes .d{color:var(--mist)}
+.votes .vtab{max-height:80vh;overflow:auto;border:1px solid var(--hair);border-radius:12px}
+.votes table.vmep{margin:0;min-width:640px;font-size:14px}
+.votes table.vmep thead th{position:sticky;top:0;background:#00287a;z-index:2;text-align:center;padding:10px 6px}
+.votes table.vmep thead th:first-child{text-align:left;padding-left:14px}
+.votes table.vmep tbody th{position:sticky;left:0;background:#00287a;z-index:1;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:#fff;font-weight:600;padding:8px 10px 8px 14px;min-width:190px}
+.votes table.vmep td{text-align:center;padding:8px 6px;font-weight:600;white-space:nowrap}
+.votes table.vmep thead th:first-child{z-index:3}
+@media (max-width:600px){.votes table.vmep tbody th{min-width:150px}}
