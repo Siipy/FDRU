@@ -141,5 +141,9 @@
   "up.h": "Trid ukoll l-emails tal-kampanja?",
   "up.p": "Int membru u l-istilla tiegħek hija fuq il-mappa. Ma nibagħtulek xejn. Jekk trid, nistgħu nibagħtulek aħbarijiet tal-kampanja bl-email madwar kull ġimagħtejn (b'xejn). Tiddiżabbona b'click wieħed: tibqa' membru.",
   "up.go": "Iva, ibagħtuli l-emails tal-kampanja",
-  "up.no": "Le, grazzi, bla emails"
+  "up.no": "Le, grazzi, bla emails",
+  "b.card": "Agħmel il-karta tiegħi",
+  "foot.articles": "Artikli",
+  "foot.help": "Għin il-kampanja",
+  "foot.donate": "Appoġġa l-ispejjeż tat-tħaddim"
 }

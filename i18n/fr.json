@@ -160,5 +160,9 @@
   "up.h": "Voulez-vous aussi les e-mails de la campagne ?",
   "up.p": "Vous êtes membre et votre étoile est sur la carte. Nous ne vous écrivons pas. Si vous le souhaitez, nous pouvons aussi vous envoyer des nouvelles de la campagne par e-mail environ toutes les deux semaines (gratuit). Désabonnement en un clic : vous restez membre.",
   "up.go": "Oui, envoyez-moi les e-mails de la campagne",
-  "up.no": "Non merci, pas d'e-mails"
+  "up.no": "Non merci, pas d'e-mails",
+  "b.card": "Créer ma carte",
+  "foot.articles": "Articles",
+  "foot.help": "Aidez la campagne",
+  "foot.donate": "Soutenir les frais de fonctionnement"
 }

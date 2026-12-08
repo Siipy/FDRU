@@ -159,7 +159,7 @@ const scenes={
   line(t,sy){
     const out=[],nd=M.nodes,L=M.line,k=nd.length,big=phone?11:15;
     for(let i=0;i<N;i++){
-      if(i<k){const n=nd[i];out.push({x:n.x,y:n.y-sy,z:0,s:big,a:1,ry:0,w:i===k-1?0:0,g:0})}
+      if(i<k){const n=nd[i];out.push({x:n.x,y:n.y-sy,z:0,s:big,a:1,ry:0,w:0,g:0})}
       else{const j=i-k,m=N-k,f=(j+.5)/m,y=lerp(L.y0,L.y1,f);out.push({x:L.x,y:y-sy,z:0,s:3.2,a:.75,ry:0,w:.6,g:0})}
     }
     return{st:out,bg:BG.blue,ring:null,lineA:0,dust:.8};
@@ -257,9 +257,8 @@ function render(now){
   topEl.style.backgroundColor=sy>40?rgba(S.bg,.94):'transparent';
   const q=(sy-M.vetoT)/M.vetoSpan;setStep(q<.26?0:q<.5?1:q<.74?2:3);
   const L=M.line;tlFill.style.transform=`scaleY(${clamp((sy+H*.5-L.y0)/(L.y1-L.y0)).toFixed(4)})`;
-  if(!RM){const off=(sy-M.tickT+H);rows.forEach(r=>{const d=+r.dataset.dir;r.style.transform=`translate3d(${(d>0?-r.scrollWidth*.25:0)+d*off*.35*-1}px,0,0)`})}
+  if(!RM){const off=(sy-M.tickT+H);rows.forEach(r=>{const d=+r.dataset.dir;r.style.transform=`translate3d(${-r.scrollWidth*.25-d*off*.35}px,0,0)`})}
 }
-let lastFrame=0;
 function loop(now){render(now);requestAnimationFrame(loop)}
 resize(true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitWords();resize(true)});

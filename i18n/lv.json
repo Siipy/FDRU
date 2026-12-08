@@ -141,5 +141,9 @@
   "up.h": "Vai vēlaties arī kampaņas e-pastus?",
   "up.p": "Jūs esat biedrs, un jūsu zvaigzne ir kartē. Mēs jums nerakstām. Ja vēlaties, varam aptuveni reizi divās nedēļās sūtīt kampaņas jaunumus e-pastā (bez maksas). Atteikties var ar vienu klikšķi: jūs paliekat biedrs.",
   "up.go": "Jā, sūtiet man kampaņas e-pastus",
-  "up.no": "Nē, paldies, bez e-pastiem"
+  "up.no": "Nē, paldies, bez e-pastiem",
+  "b.card": "Izveidot manu karti",
+  "foot.articles": "Raksti",
+  "foot.help": "Palīdzi kampaņai",
+  "foot.donate": "Atbalstīt uzturēšanas izmaksas"
 }

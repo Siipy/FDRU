@@ -144,5 +144,9 @@
   "up.h": "Möchtest du auch E-Mails zur Kampagne?",
   "up.p": "Du bist Mitglied und dein Stern ist auf der Karte. Wir schreiben dir nicht. Wenn du magst, schicken wir dir etwa alle zwei Wochen Neuigkeiten zur Kampagne per E-Mail (kostenlos). Abmelden mit einem Klick: Mitglied bleibst du trotzdem.",
   "up.go": "Ja, schickt mir E-Mails zur Kampagne",
-  "up.no": "Nein danke, keine E-Mails"
+  "up.no": "Nein danke, keine E-Mails",
+  "b.card": "Meine Karte erstellen",
+  "foot.articles": "Artikel",
+  "foot.help": "Kampagne unterstützen",
+  "foot.donate": "Betriebskosten unterstützen"
 }

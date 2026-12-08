@@ -141,5 +141,9 @@
   "up.h": "Ar mhaith leat ríomhphoist an fheachtais freisin?",
   "up.p": "Is ball thú agus tá do réalta ar an léarscáil. Ní sheolaimid aon ríomhphost chugat. Más mian leat, is féidir linn nuacht an fheachtais a sheoladh chugat trí ríomhphost thart ar gach coicís (saor in aisce). Díliostáil le cliceáil amháin: fanann tú i do bhall.",
   "up.go": "Ba mhaith, seol ríomhphoist an fheachtais chugam",
-  "up.no": "Níor mhaith, go raibh maith agat, gan ríomhphoist"
+  "up.no": "Níor mhaith, go raibh maith agat, gan ríomhphoist",
+  "b.card": "Déan mo chárta",
+  "foot.articles": "Alt",
+  "foot.help": "Cabhraigh leis an bhfeachtas",
+  "foot.donate": "Tacaigh leis na costais reatha"
 }

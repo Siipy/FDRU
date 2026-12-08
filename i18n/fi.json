@@ -141,5 +141,9 @@
   "up.h": "Haluatko myös kampanjan sähköpostit?",
   "up.p": "Olet jäsen ja tähtesi on kartalla. Emme lähetä sinulle viestejä. Jos haluat, voimme lähettää kampanjan kuulumisia sähköpostilla noin kahden viikon välein (ilmaiseksi). Voit perua tilauksen yhdellä napsautuksella: pysyt silti jäsenenä.",
   "up.go": "Kyllä, lähettäkää kampanjan sähköpostit",
-  "up.no": "Ei kiitos, ei sähköposteja"
+  "up.no": "Ei kiitos, ei sähköposteja",
+  "b.card": "Tee korttini",
+  "foot.articles": "Artikkelit",
+  "foot.help": "Auta kampanjaa",
+  "foot.donate": "Tue ylläpitokuluja"
 }

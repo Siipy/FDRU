@@ -144,5 +144,9 @@
   "up.h": "Vuoi anche le email della campagna?",
   "up.p": "Sei membro e la tua stella è sulla mappa. Non ti scriviamo. Se vuoi, possiamo anche mandarti aggiornamenti sulla campagna via email circa ogni due settimane (gratis). Annulli l'iscrizione con un clic: resti membro.",
   "up.go": "Sì, mandatemi le email della campagna",
-  "up.no": "No grazie, niente email"
+  "up.no": "No grazie, niente email",
+  "b.card": "Crea la mia carta",
+  "foot.articles": "Articoli",
+  "foot.help": "Aiuta la campagna",
+  "foot.donate": "Sostieni i costi di gestione"
 }

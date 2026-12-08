@@ -141,5 +141,9 @@
   "up.h": "Vill du också ha mejl om kampanjen?",
   "up.p": "Du är medlem och din stjärna är på kartan. Vi mejlar dig inte. Om du vill kan vi också skicka kampanjnyheter med mejl ungefär varannan vecka (gratis). Du avanmäler dig med ett klick: du är kvar som medlem.",
   "up.go": "Ja, skicka mejl om kampanjen till mig",
-  "up.no": "Nej tack, inga mejl"
+  "up.no": "Nej tack, inga mejl",
+  "b.card": "Skapa mitt kort",
+  "foot.articles": "Artiklar",
+  "foot.help": "Hjälp kampanjen",
+  "foot.donate": "Stötta driftskostnaderna"
 }

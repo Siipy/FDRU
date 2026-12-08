@@ -144,5 +144,9 @@
   "up.h": "¿Quieres también correos de la campaña?",
   "up.p": "Eres miembro y tu estrella ya está en el mapa. No te escribimos. Si quieres, también podemos enviarte novedades de la campaña por correo cada dos semanas más o menos (gratis). Te das de baja con un clic: sigues siendo miembro.",
   "up.go": "Sí, envíenme correos de la campaña",
-  "up.no": "No, gracias, sin correos"
+  "up.no": "No, gracias, sin correos",
+  "b.card": "Crear mi tarjeta",
+  "foot.articles": "Artículos",
+  "foot.help": "Ayuda a la campaña",
+  "foot.donate": "Apoya los costes de funcionamiento"
 }

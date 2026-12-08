@@ -144,5 +144,9 @@
   "up.h": "Wil je ook e-mails over de campagne?",
   "up.p": "Je bent lid en je ster staat op de kaart. We mailen je niet. Als je wilt, sturen we je ook ongeveer elke twee weken nieuws over de campagne per e-mail (gratis). Afmelden kan met één klik: je blijft lid.",
   "up.go": "Ja, stuur me e-mails over de campagne",
-  "up.no": "Nee bedankt, geen e-mails"
+  "up.no": "Nee bedankt, geen e-mails",
+  "b.card": "Maak mijn kaart",
+  "foot.articles": "Artikelen",
+  "foot.help": "Help de campagne",
+  "foot.donate": "Steun de lopende kosten"
 }
