@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Nome (facoltativo)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Perché la tua e-mail? Ogni membro è una persona reale, quindi chiediamo una e-mail per membro. Le email della campagna sono facoltative: le mandiamo solo se spunti la casella qui sotto.</p>
+        <p class="why">Perché la tua e-mail? Ogni membro è una persona reale, quindi chiediamo una e-mail per membro. Le email della campagna sono una tua scelta qui sotto.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se spunti la casella qui sotto, per scriverti sulla campagna. Non li condividiamo né li vendiamo mai.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Mandatemi le email della campagna (facoltativo, puoi annullare quando vuoi)</span></label>
-        <button class="submit submit-member" type="submit"><span>Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Aderire registra il tuo sostegno a una causa politica, che sono dati personali sensibili. Li usiamo solo per mettere la tua stella sulla mappa e, se sotto scegli le email della campagna, per scriverti su di essa. Non li condividiamo né li vendiamo mai.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>Email della campagna</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Mandatemi le email della campagna</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Niente email</span></label>
+          </div>
+          <p class="why">Aggiornamenti occasionali. Puoi annullare quando vuoi.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Diventa membro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Scegli un'opzione email per continuare.</p>
+        <p class="why member-hint" id="memberNote" hidden>La tua iscrizione mette la tua stella sulla mappa.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Gratis. Togli la tua stella quando vuoi: <a href="/remove-star.html">rimuovi la mia stella</a>. <a href="/privacy.html">Informativa sulla privacy (in inglese)</a>.</p>
       </form>

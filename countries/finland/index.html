@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Etunimi (vapaaehtoinen)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Aino"></label>
         <label class="req"><span>Sähköposti</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Miksi sähköpostisi? Jokainen jäsen on yksi oikea ihminen, joten pyydämme yhden sähköpostin jäsentä kohti. Kampanjan sähköpostit ovat valinnaisia: lähetämme niitä vain, jos rastitat alla olevan ruudun.</p>
+        <p class="why">Miksi sähköpostisi? Jokainen jäsen on yksi oikea ihminen, joten pyydämme yhden sähköpostin jäsentä kohti. Kampanjan sähköpostit ovat oma valintasi alla.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos rastitat alla olevan ruudun, kampanjasta kertovien sähköpostien lähettämiseen. Emme koskaan jaa tai myy sitä.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Lähettäkää minulle kampanjan sähköpostit (valinnainen, tilauksen voi perua milloin tahansa)</span></label>
-        <button class="submit submit-member" type="submit"><span>Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos valitset alla kampanjan sähköpostit, niiden lähettämiseen. Emme koskaan jaa tai myy sitä.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>Kampanjan sähköpostit</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Lähettäkää minulle kampanjan sähköpostit</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Ei sähköposteja</span></label>
+          </div>
+          <p class="why">Satunnaisia uutisia. Tilauksen voi perua milloin tahansa.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Valitse sähköpostivaihtoehto jatkaaksesi.</p>
+        <p class="why member-hint" id="memberNote" hidden>Jäsenyytesi laittaa tähtesi kartalle.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Ilmainen. Voit poistaa tähtesi milloin tahansa: <a href="/remove-star.html">poista tähteni</a>. <a href="/privacy.html">Tietosuojaseloste (englanniksi)</a>.</p>
       </form>

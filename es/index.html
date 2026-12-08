@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Nombre (opcional)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Lucía"></label>
         <label class="req"><span data-i="f.email">Correo electrónico</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">¿Por qué tu correo? Cada miembro es una persona real, así que pedimos un correo por miembro. Los correos de la campaña son opcionales: solo los enviamos si marcas la casilla de abajo.</p>
+        <p class="why" id="whyEmail" data-i="f.why">¿Por qué tu correo? Cada miembro es una persona real, así que pedimos un correo por miembro. Los correos de la campaña son decisión tuya, más abajo.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Tu país</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Rellenado según tu conexión. Cámbialo si no es correcto, por ejemplo si usas una VPN. Solo guardamos el país, nunca tu ubicación exacta.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si marcas la casilla de abajo, para escribirte sobre la campaña. Nunca los compartimos ni los vendemos.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Quiero recibir correos de la campaña (opcional, puedes darte de baja cuando quieras)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Hacerme miembro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Unirte registra tu apoyo a una causa política, que son datos personales sensibles. Solo los usamos para poner tu estrella en el mapa y, si abajo eliges recibir correos de la campaña, para escribirte sobre ella. Nunca los compartimos ni los vendemos.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Correos de la campaña</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Quiero recibir correos de la campaña</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Sin correos</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Novedades ocasionales. Puedes darte de baja cuando quieras.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Hacerme miembro (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Elige una opción de correo para continuar.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tu membresía pone tu estrella en el mapa.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Gratis. Retira tu estrella cuando quieras: <a href="remove-star.html">quitar mi estrella</a>. <a href="/privacy.html">Política de privacidad (en inglés)</a>.</p>
       </form>

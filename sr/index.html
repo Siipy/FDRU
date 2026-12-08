@@ -270,15 +270,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Име (није обавезно)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Милица"></label>
         <label class="req"><span data-i="f.email">Имејл</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Зашто твој имејл? Сваки члан је једна стварна особа, па тражимо један имејл по члану. Имејлови о кампањи су необавезни: шаљемо их само ако означиш поље испод.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Зашто твој имејл? Сваки члан је једна стварна особа, па тражимо један имејл по члану. Имејлови о кампањи су твој избор у наставку.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">Придруживањем се бележи твоја подршка политичком циљу, што су осетљиви лични подаци. Користимо их само да твоју звезду ставимо на мапу и, ако означиш поље испод, да ти шаљемо имејлове о кампањи. Никада их не делимо нити продајемо.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Шаљите ми имејлове о кампањи (необавезно, одјава у сваком тренутку)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Постани члан (бесплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Придруживањем се бележи твоја подршка политичком циљу, што су осетљиви лични подаци. Користимо их само да твоју звезду ставимо на мапу и, ако испод изабереш имејлове о кампањи, да ти пишемо о њој. Никада их не делимо нити продајемо.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">Имејлови о кампањи</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Шаљите ми имејлове о кампањи</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Без имејлова</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Повремене новости. Одјава у сваком тренутку.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Постани члан (бесплатно)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Изабери опцију имејлова да наставиш.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Твоје чланство ставља твоју звезду на мапу.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Бесплатно. Скини своју звезду кад год желиш: <a href="remove-star.html">уклони моју звезду</a>. <a href="/privacy.html">Политика приватности (на енглеском)</a>.</p>
       </form>

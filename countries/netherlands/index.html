@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Voornaam (optioneel)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Sanne"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Waarom je e-mailadres? Elk lid is één echt mens, dus we vragen één e-mailadres per lid. E-mails over de campagne zijn optioneel: we sturen ze alleen als je het vakje hieronder aanvinkt.</p>
+        <p class="why">Waarom je e-mailadres? Elk lid is één echt mens, dus we vragen één e-mailadres per lid. E-mails over de campagne zijn jouw keuze hieronder.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Door mee te doen leggen we je steun voor een politieke zaak vast, en dat zijn gevoelige persoonsgegevens. We gebruiken ze alleen om je ster op de kaart te zetten en, als je het vakje hieronder aanvinkt, om je te mailen over de campagne. We delen of verkopen ze nooit.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Stuur me e-mails over de campagne (optioneel, altijd uitschrijven mogelijk)</span></label>
-        <button class="submit submit-member" type="submit"><span>Word lid (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Door mee te doen leggen we je steun voor een politieke zaak vast, en dat zijn gevoelige persoonsgegevens. We gebruiken ze alleen om je ster op de kaart te zetten en, als je hieronder e-mails over de campagne kiest, om je erover te mailen. We delen of verkopen ze nooit.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>E-mails over de campagne</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Stuur me e-mails over de campagne</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Geen e-mails</span></label>
+          </div>
+          <p class="why">Af en toe nieuws. Altijd uitschrijven mogelijk.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Word lid (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Kies een e-mailoptie om door te gaan.</p>
+        <p class="why member-hint" id="memberNote" hidden>Met je lidmaatschap komt je ster op de kaart.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Gratis. Haal je ster op elk moment weg: <a href="/remove-star.html">mijn ster verwijderen</a>. <a href="/privacy.html">Privacybeleid (in het Engels)</a>.</p>
       </form>

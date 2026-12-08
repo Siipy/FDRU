@@ -274,8 +274,13 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 
 /* ---------- join ---------- */
 const form=$('#joinForm'),done=$('#done');
-const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],emailsIn=$('#j-emails'),nameIn=$('#j-name'),emailIn=$('#j-email');
-let fbtn=fbtns[0];const busy=()=>fbtns.some(b=>b.disabled),setBusy=v=>fbtns.forEach(b=>b.disabled=v);
+const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],picks=[...form.querySelectorAll('input[name=emailchoice]')],nameIn=$('#j-name'),emailIn=$('#j-email');
+let fbtn=fbtns[0];
+// The email choice is required and starts empty. The button stays disabled until one of the two equal options is picked.
+const chosen=()=>picks.find(r=>r.checked),hint=$('#memberHint'),mnote=$('#memberNote');let sending=false;
+const sync=()=>{fbtns.forEach(b=>b.disabled=sending||!chosen());hint.hidden=!!chosen();mnote.hidden=!chosen();$('#emailPick').classList.remove('err');if(chosen()&&fmsg.classList.contains('err')){fmsg.textContent='';fmsg.classList.remove('err')}};
+const busy=()=>sending,setBusy=v=>{sending=v;sync()};
+picks.forEach(r=>r.addEventListener('change',sync));form.addEventListener('reset',()=>setTimeout(sync));sync();
 // One membership button. The unticked box decides the email choice: ticked = database kind "member" (campaign emails, confirmation link),
 // unticked = kind "star" (member and star on the map, never emailed). Needs supabase/star-signup.sql; until it is run, an unticked sign-up is refused, never turned into an email subscription.
 const ready=window.empDb&&window.empDb.ready?window.empDb.signupReady():Promise.resolve(false);
@@ -319,6 +324,7 @@ addEventListener('submit',e=>{
   if(busy())why='busy'; // already sending: a second press does nothing
   else if(form.elements.fe_hp.value){why='honeypot';say(t('js.failed'),1)} // bots fill hidden fields
   else if(badEmail){why='email';say(t('js.errEmail'),1);emailIn.focus()}
+  else if(!chosen()){why='no-email-choice';$('#emailPick').classList.add('err');say(hint.textContent,1)}
   else if(!window.empDb||!window.empDb.ready){why='not-open';say(t('js.notOpen'),1)}
   if(!why)return;
   e.preventDefault();e.stopImmediatePropagation();
@@ -342,10 +348,10 @@ upBtn.addEventListener('click',async()=>{
 });
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const wantsEmails=!!emailsIn.checked,kind=wantsEmails?'member':'star'; // database kinds: member = campaign emails, star = no emails
+  const wantsEmails=chosen().value==='yes',kind=wantsEmails?'member':'star'; // database kinds: member = campaign emails, star = no emails
   fbtn=e.submitter||fbtns[0];
   const email=emailIn.value.trim(),first=nameIn.value.trim();
-  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),emailLabel=squash($('.emails-label',form)),consentText=('[terms '+cn.dataset.terms+'] [choice: '+(wantsEmails?'member, emails ticked':'member, emails not ticked')+'] '+squash(cn)+' '+emailLabel).trim(); // the notice and the email box's wording, with the version and whether it was ticked, are the record
+  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),pickText=squash($('#emailPick legend'))+': '+squash(chosen().nextElementSibling)+'. '+squash($('#emailPick .why')),consentText=('[terms '+cn.dataset.terms+'] [choice: '+(wantsEmails?'member, emails: send me campaign emails':'member, emails: no emails')+'] '+squash(cn)+' '+pickText).trim(); // the notice and the email choice's wording, with the version and which option was picked, are the record
   const isReady=await ready;
   if(kind==='star'&&!isReady){say(t('js.notOpen'),1);blocked('not-open');return}
   setBusy(true);say(t('js.adding'));

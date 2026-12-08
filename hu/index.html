@@ -269,15 +269,24 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Keresztnév (nem kötelező)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Anna"></label>
         <label class="req"><span data-i="f.email">E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Miért kell az e-mail-címed? Minden tag egy valódi ember, ezért tagonként egy e-mail-címet kérünk. A kampány e-mailjei nem kötelezők: csak akkor küldjük őket, ha bejelölöd az alábbi négyzetet.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Miért kell az e-mail-címed? Minden tag egy valódi ember, ezért tagonként egy e-mail-címet kérünk. A kampány e-mailjei az alábbi saját döntésed.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Your country</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
           <p class="why" id="countryNote" data-i="f.countryNote">Filled in from your connection. Change it if it's wrong, for example if you use a VPN. We only ever keep the country, never your exact location.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d" data-i="f.consent">A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha bejelölöd az alábbi négyzetet, hogy e-mailt küldjünk a kampányról. Soha nem adjuk át és nem adjuk el.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label" data-i="f.emails">Kérem a kampány e-mailjeit (nem kötelező, bármikor leiratkozhatsz)</span></label>
-        <button class="submit submit-member" type="submit"><span data-i="f.member">Tag leszek (ingyenes)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha lent a kampány e-mailjeit választod, hogy írjunk neked róla. Soha nem adjuk át és nem adjuk el.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend data-i="f.emailQ">A kampány e-mailjei</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Kérem a kampány e-mailjeit</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Nem kérek e-mailt</span></label>
+          </div>
+          <p class="why" data-i="f.emailsNote">Alkalmi hírek. Bármikor leiratkozhatsz.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Tag leszek (ingyenes)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">A folytatáshoz válassz egy e-mail-lehetőséget.</p>
+        <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">A tagságoddal a csillagod felkerül a térképre.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine" data-i="f.fine">Ingyenes. A csillagodat bármikor levehetd: <a href="remove-star.html">csillagom eltávolítása</a>. <a href="/privacy.html">Adatvédelmi tájékoztató (angolul)</a>.</p>
       </form>

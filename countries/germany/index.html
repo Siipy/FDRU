@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Vorname (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Lena"></label>
         <label class="req"><span>E-Mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Warum deine E-Mail? Jedes Mitglied ist ein echter Mensch, deshalb bitten wir um eine E-Mail pro Mitglied. E-Mails zur Kampagne sind freiwillig: Wir schicken sie nur, wenn du das Kästchen unten ankreuzt.</p>
+        <p class="why">Warum deine E-Mail? Jedes Mitglied ist ein echter Mensch, deshalb bitten wir um eine E-Mail pro Mitglied. E-Mails zur Kampagne sind deine Entscheidung unten.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du das Kästchen unten ankreuzt, um dir E-Mails zur Kampagne zu schicken. Wir geben sie nie weiter und verkaufen sie nie.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Schickt mir E-Mails zur Kampagne (freiwillig, jederzeit abbestellbar)</span></label>
-        <button class="submit submit-member" type="submit"><span>Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du unten E-Mails zur Kampagne wählst, um dir solche zu schicken. Wir geben sie nie weiter und verkaufen sie nie.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>E-Mails zur Kampagne</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Schickt mir E-Mails zur Kampagne</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Keine E-Mails</span></label>
+          </div>
+          <p class="why">Gelegentliche Neuigkeiten. Jederzeit abbestellbar.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Wähle eine E-Mail-Option, um fortzufahren.</p>
+        <p class="why member-hint" id="memberNote" hidden>Mit deiner Mitgliedschaft kommt dein Stern auf die Karte.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Kostenlos. Nimm deinen Stern jederzeit herunter: <a href="/remove-star.html">meinen Stern entfernen</a>. <a href="/privacy.html">Datenschutzerklärung (Englisch)</a>.</p>
       </form>

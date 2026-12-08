@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Isem (mhux obbligatorju)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Maria"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Għaliex l-email tiegħek? Kull membru huwa persuna reali, għalhekk nitolbu email waħda għal kull membru. L-emails tal-kampanja mhumiex obbligatorji: nibagħtuhom biss jekk timmarka l-kaxxa hawn taħt.</p>
+        <p class="why">Għaliex l-email tiegħek? Kull membru huwa persuna reali, għalhekk nitolbu email waħda għal kull membru. L-emails tal-kampanja huma għażla tiegħek hawn taħt.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk timmarka l-kaxxa hawn taħt, biex nibagħtulek emails dwar il-kampanja. Qatt ma naqsmuha jew inbigħuha.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Ibagħtuli l-emails tal-kampanja (mhux obbligatorju, tiddiżabbona meta trid)</span></label>
-        <button class="submit submit-member" type="submit"><span>Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Meta tingħaqad jiġi rreġistrat is-sapport tiegħek għal kawża politika, li huma dejta personali sensittiva. Nużawha biss biex inpoġġu l-istilla tiegħek fuq il-mappa u, jekk hawn taħt tagħżel l-emails tal-kampanja, biex nikteb lilek dwarha. Qatt ma naqsmuha jew inbigħuha.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>Emails tal-kampanja</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Ibagħtuli l-emails tal-kampanja</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Bla emails</span></label>
+          </div>
+          <p class="why">Aħbarijiet kultant. Tiddiżabbona meta trid.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Sir membru (b'xejn)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Agħżel għażla tal-emails biex tkompli.</p>
+        <p class="why member-hint" id="memberNote" hidden>Is-sħubija tiegħek tpoġġi l-istilla tiegħek fuq il-mappa.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">B'xejn. Neħħi l-istilla tiegħek meta trid: <a href="/remove-star.html">neħħi l-istilla tiegħi</a>. <a href="/privacy.html">Politika tal-privatezza (bl-Ingliż)</a>.</p>
       </form>

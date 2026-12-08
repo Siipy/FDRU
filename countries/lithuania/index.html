@@ -132,11 +132,20 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Vardas (nebūtina)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Gabija"></label>
         <label class="req"><span>El. paštas</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Kodėl jūsų el. paštas? Kiekvienas narys yra tikras žmogus, todėl prašome vieno el. pašto vienam nariui. Kampanijos el. laiškai neprivalomi: siunčiame juos tik pažymėjus žemiau esantį langelį.</p>
+        <p class="why">Kodėl jūsų el. paštas? Kiekvienas narys yra tikras žmogus, todėl prašome vieno el. pašto vienam nariui. Kampanijos el. laiškai yra jūsų pasirinkimas žemiau.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-d">Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei pažymėsite žemiau esantį langelį, el. laiškams apie kampaniją siųsti. Niekada jų neteikiame kitiems ir neparduodame.</p>
-        <label class="check"><input type="checkbox" id="j-emails" name="emails"><span class="emails-label">Siųskite man kampanijos el. laiškus (neprivaloma, galite atsisakyti bet kada)</span></label>
-        <button class="submit submit-member" type="submit"><span>Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei žemiau pasirinksite kampanijos el. laiškus, rašyti jums apie ją. Niekada jų neteikiame kitiems ir neparduodame.</p>
+        <fieldset class="emailpick" id="emailPick">
+          <legend>Kampanijos el. laiškai</legend>
+          <div class="seg">
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Siųskite man kampanijos el. laiškus</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Be el. laiškų</span></label>
+          </div>
+          <p class="why">Retkarčiais naujienos. Atsisakyti galite bet kada.</p>
+        </fieldset>
+        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Norėdami tęsti, pasirinkite el. laiškų variantą.</p>
+        <p class="why member-hint" id="memberNote" hidden>Jūsų narystė uždeda jūsų žvaigždę žemėlapyje.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Nemokama. Savo žvaigždę galite nuimti bet kada: <a href="/remove-star.html">pašalinti mano žvaigždę</a>. <a href="/privacy.html">Privatumo politika (anglų k.)</a>.</p>
       </form>
