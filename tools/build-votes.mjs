@@ -33,9 +33,9 @@ const VOTES = [
   { id: 172867, topic: 'Defence', short: 'White paper on the future of European defence',
     note: 'Called for more arms and ammunition for Ukraine and for simpler defence decision-making.' },
   { id: 180195, topic: 'Enlargement', short: 'Institutional consequences of enlargement',
-    note: 'Resolution on the institutional consequences of the EU enlargement negotiations. It describes enlargement as a long-term geostrategic investment.' },
+    note: 'Resolution on the institutional consequences of the EU enlargement negotiations. It says institutional and budget reforms should be completed before enlargement, that qualified majority voting must be redefined to balance larger and smaller states, and that Parliament should be on an equal footing with the Council, including a right of legislative initiative. It also describes enlargement as a long-term geostrategic investment.' },
   { id: 181542, topic: 'Institutions', short: 'Institutional aspects of the Draghi report',
-    note: 'Resolution on the institutional aspects of the report on the future of European competitiveness.' },
+    note: 'Resolution on the institutional aspects of the Draghi report on the future of European competitiveness. It invites the European Council to consider Treaty revision using the simplified procedure, calls for qualified majority voting and the ordinary legislative procedure in key areas where necessary, and says Parliament should have a right of legislative initiative. It also covers simplification, the EU budget and own resources.' },
   { id: 181566, topic: 'Limits on EU action', short: 'Subsidiarity and national parliaments',
     note: 'Resolution on subsidiarity, proportionality and the role of national parliaments. It restates that decisions should be taken as close to citizens as possible.' },
   { id: 186518, topic: 'Enlargement', short: 'EU enlargement strategy',
@@ -168,8 +168,8 @@ ${FOOTER}
 `;
 }
 
-const LABEL = { FOR: 'For', AGAINST: 'Against', ABSTENTION: 'Abstained', DID_NOT_VOTE: 'Absent' };
-const SHORT = { FOR: 'For', AGAINST: 'Against', ABSTENTION: 'Abst.', DID_NOT_VOTE: 'Absent' };
+const LABEL = { FOR: 'For', AGAINST: 'Against', ABSTENTION: 'Abstained', DID_NOT_VOTE: 'No vote' };
+const SHORT = { FOR: 'For', AGAINST: 'Against', ABSTENTION: 'Abst.', DID_NOT_VOTE: 'No vote' };
 const CLS = { FOR: 'f', AGAINST: 'a', ABSTENTION: 'b', DID_NOT_VOTE: 'x' };
 const voteLink = v => `https://howtheyvote.eu/votes/${v.id}`;
 
@@ -177,8 +177,9 @@ const methodology = `  <h2 id="how">How this works</h2>
   <p><b>The data.</b> Every vote here is a roll-call vote in a plenary session of the European Parliament, where each MEP's vote is recorded by name. The records come from <a href="https://howtheyvote.eu">HowTheyVote.eu</a>, which collects them from the Parliament's own official records. Each vote below links to its page there, and you can compare it with the official record.</p>
   <p><b>Which votes.</b> Federalise Europe is a campaign for a federal Europe, so you should know we chose the list. The rule is written down: <i>final votes on a whole resolution that is mainly about changing the Treaties, how EU decisions are taken, the powers of the Parliament, the institutional side of enlargement, common defence, or the limits on EU action.</i> Votes are included whichever way they went and whoever backed them, and one of them (subsidiarity and national parliaments) is on the other side of the debate from our campaign. We do not pick out amendments or leave out votes because of the result. If you think a vote that fits the rule is missing, write to <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a>.</p>
   <p><b>What a vote does and does not tell you.</b> A vote is not a person's whole position. Some of these resolutions cover several issues at once, so an MEP can vote for or against for reasons that have nothing to do with the topic in the title. Most are Parliament resolutions that do not change the law. We give no score, no ranking and no "agrees with us" label. We show only what was recorded.</p>
-  <p><b>Reading the table.</b> <i>Absent</i> means the MEP was in office but did not vote. A dash means the MEP was not yet in Parliament on that date, because the 2024 election brought a new Parliament. The table lists the MEPs currently in office; the totals above it count everyone who was an MEP for that country on the day.</p>
+  <p><b>Reading the table.</b> <i>No vote</i> means the MEP was in office but no vote was recorded for them. There are many possible reasons, including illness, authorised absence or other Parliament business, so please do not read it as a judgement. A dash means the MEP was not yet in Parliament on that date, because the 2024 election brought a new Parliament. The table lists the MEPs currently in office; the totals above it count everyone who was an MEP for that country on the day.</p>
   <p><b>Mistakes.</b> The data is checked before each publication (the per-MEP records add up to the official totals for every vote). If something looks wrong, tell us at <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a> and we will check it against the Parliament's record.</p>
+  <p><b>Personal data.</b> The names, parties and votes of MEPs are public record: they are recorded and published by the Parliament itself, and how elected representatives vote in office is a matter of public interest. We publish only what is listed under Licence below, and only for MEPs currently in office. Any MEP, or anyone else, can ask us to correct or remove an entry by writing to <a href="mailto:privacy@federalise.eu">privacy@federalise.eu</a>. See our <a href="/privacy.html">privacy policy</a>.</p>
   <p><b>Licence.</b> Data source: <a href="https://howtheyvote.eu">HowTheyVote.eu</a> (<a href="https://opendatacommons.org/licenses/odbl/1.0/">Open Database License</a>). The MEP-by-MEP list we publish is available to download as <a href="/votes/data/mep-votes.csv">mep-votes.csv</a> under the same licence. Only names, country, group, party and votes are used: no photos and no personal contact details.</p>`;
 
 function voteList() {
@@ -241,7 +242,7 @@ for (const cc of list) {
   <p class="updated">Data to ${updated}</p>
   <p>${VOTES.length} votes in the European Parliament about changing the Treaties, how EU decisions are taken, the Parliament's powers, enlargement and defence. A vote is not a person's whole position: <a href="/votes/#how">read how to use this page</a>.</p>
   <h2>${esc(name)} as a whole</h2>
-  <div class="tbl"><table class="vsum"><thead><tr><th></th><th>Vote</th><th class="n">For</th><th class="n">Against</th><th class="n">Abst.</th><th class="n">Absent</th></tr></thead><tbody>
+  <div class="tbl"><table class="vsum"><thead><tr><th></th><th>Vote</th><th class="n">For</th><th class="n">Against</th><th class="n">Abst.</th><th class="n">No vote</th></tr></thead><tbody>
 ${sum}
 </tbody></table></div>
   <p class="fine">Counts everyone who was an MEP for ${esc(name)} on the day of the vote.</p>
