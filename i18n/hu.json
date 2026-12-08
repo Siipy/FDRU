@@ -67,9 +67,9 @@
   "f.name": "Keresztnév (nem kötelező)",
   "f.namePh": "Anna",
   "f.email": "E-mail",
-  "f.consent": "Küldjetek nekem e-mailben híreket a Federalise Europe kampányról. Bármikor leiratkozhatok.",
+  "f.consent": "A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha úgy döntesz, hogy tag leszel, hogy e-mailt küldjünk a kampányról. Soha nem adjuk át és nem adjuk el.",
   "f.submit": "Hozzáadom a csillagom",
-  "f.fine": "Ingyenes, és a címedet csak a kampánnyal kapcsolatos levelekre használjuk. Az adataidat soha nem adjuk tovább és nem adjuk el. <a href=\"privacy.html\">Adatvédelmi tájékoztató (angolul)</a>.",
+  "f.fine": "Ingyenes. A csillagodat bármikor levehetd: <a href=\"remove-star.html\">csillagom eltávolítása</a>. <a href=\"privacy.html\">Adatvédelmi tájékoztató (angolul)</a>.",
   "done.h": "Ragyog a csillagod.",
   "done.p": "Az égbolt csillagról csillagra telik meg. Kérj meg valakit, hogy ő is adja hozzá a sajátját.",
   "b.share": "Megosztás",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">tagállam</span>", "450 millió <span class=\"o\">ember</span>", "24 <span class=\"o\">nyelv</span>"],
   "js.tick2": ["720 <span class=\"o\">választott képviselő</span>", "12 <span class=\"o\">csillag</span>", "1 <em>vétó</em> <span class=\"o\">mindent megállít</span>"],
   "js.errEmail": "Adj meg egy érvényes e-mail-címet.",
-  "js.errConsent": "Jelöld be a négyzetet, hogy írhassunk neked.",
   "js.notOpen": "A feliratkozás hamarosan indul. Semmi sem lett elmentve.",
   "js.adding": "Hozzáadjuk a csillagod…",
   "js.failed": "Valami hiba történt, és nem sikerült a feliratkozás. Próbáld újra egy perc múlva.",
@@ -129,5 +128,11 @@
   "js.invited": "Egy barátod küldött ide. Tedd a csillagod az övé mellé.",
   "js.inviteNote": "Mindenki, aki a linkjeiden keresztül csatlakozik, neked számít. A számodat bármikor megnézheted itt: {link}",
   "js.mineTitle": "A linkeden keresztül hozzáadott csillagok: {n}",
-  "js.mineNone": "A linkeden keresztül még nem jött csillag. Küldd el három embernek."
+  "js.mineNone": "A linkeden keresztül még nem jött csillag. Küldd el három embernek.",
+  "f.why": "Miért kell az e-mail-címed? Minden csillag egy valódi ember, ezért csillagonként egy e-mail-címet kérünk. Ha csak a csillagodat adod hozzá, soha nem írunk neked.",
+  "f.star": "Hozzáadom a csillagomat",
+  "f.starNote": "A csillagod felkerül a térképre. Nem küldünk neked e-mailt.",
+  "f.member": "Hozzáadom a csillagomat és tag leszek (ingyenes)",
+  "f.memberNote": "Ugyanez, plusz kampányhírek e-mailben nagyjából kéthetente. Egy kattintással leiratkozhatsz: a csillagod a térképen marad.",
+  "js.doneConfirm": "Még egy lépés: e-mailben küldtünk egy linket. Kattints rá a megerősítéshez, és a csillagod felkerül a térképre és a listára."
 }

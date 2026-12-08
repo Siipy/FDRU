@@ -1,0 +1,125 @@
+{
+ "ui": {
+  "title": "Share kit",
+  "lead": "Free pictures and ready-to-post words to help people find the quiz and our explainers. Download an image, copy a caption, post it. No sign-up.",
+  "sourceH": "Tag your links",
+  "sourceP": "Type the name of your group or newsletter (letters and numbers). It is added to every link below, so we can see how many visitors came from you.",
+  "sourceLabel": "Your name or group",
+  "sourcePh": "e.g. my-newsletter",
+  "sourceDefault": "share",
+  "linkH": "The link",
+  "copy": "Copy",
+  "copied": "Copied ✓",
+  "copyFail": "Couldn't copy. Select the text and copy it by hand.",
+  "download": "Download",
+  "imagesH": "Pictures",
+  "textsH": "Words to copy",
+  "licenceH": "Free to share",
+  "licence": "These pictures and words are free to use, on any channel and for any group or audience. Please link to federalise.eu when you share them. Federalise Europe is an independent citizens' campaign, not tied to any party. Questions, or want it in another language? Write to hello@federalise.eu.",
+  "err": "The kit couldn't load. Please refresh the page.",
+  "brandLabel": "Federalise Europe, home",
+  "home": "/",
+  "homeName": "Federalise Europe",
+  "cta": "Add your star",
+  "ctaHref": "/#join",
+  "foot": "Federalise Europe",
+  "tabsLabel": "Choose a kit"
+ },
+ "kits": [
+  {
+   "id": "quiz",
+   "title": "“How federal are you?” quiz",
+   "intro": "A two-minute quiz with ten statements on how Europe should be run. It shows what EU rules say today and the best argument for the other side. There are no right answers, and answers stay in the browser.",
+   "path": "/quiz/",
+   "images": [
+    {
+     "file": "/share/img/quiz-square-en.png",
+     "label": "Square, 1080 × 1080",
+     "use": "Instagram, Facebook, LinkedIn feed",
+     "w": 1080,
+     "h": 1080,
+     "alt": "Blue card reading: How federal are you? 10 statements, 2 minutes, no right answers. federalise.eu/quiz"
+    },
+    {
+     "file": "/share/img/quiz-story-en.png",
+     "label": "Story, 1080 × 1920",
+     "use": "Stories, Reels, TikTok",
+     "w": 1080,
+     "h": 1920,
+     "alt": "Tall blue card reading: How federal are you? Ten statements about Europe, two minutes, no right answers. federalise.eu/quiz"
+    }
+   ],
+   "texts": [
+    {
+     "id": "short",
+     "label": "Short (X, Threads, Bluesky)",
+     "body": "Ten statements about how Europe should be run. Two minutes, no right answers. How federal are you? 🇪🇺\n{link}"
+    },
+    {
+     "id": "long",
+     "label": "Longer (Instagram, Facebook, LinkedIn)",
+     "body": "The national veto, tax, defence, who decides in Brussels: where do you really stand? This two-minute quiz gives you ten statements, each with what EU rules say today (with a source) and the best argument from the other side. There are no right answers, and your answers never leave your browser. At the end you get a score to compare with your friends.\n\nThe quiz is by Federalise Europe, an independent citizens' campaign not affiliated with any party.\n\n👉 {link}\n\n#Europe #EU #Federalism #Quiz"
+    },
+    {
+     "id": "story",
+     "label": "Story caption",
+     "body": "How federal are you? Ten statements, two minutes. Link in the sticker 👆"
+    },
+    {
+     "id": "newsletter",
+     "label": "Newsletter blurb",
+     "body": "How federal are you?\nTen statements about how Europe should be run, each with what EU rules say today and the best argument from the other side. Two minutes, no right answers, and your answers stay in your browser. A quiz by Federalise Europe, an independent citizens' campaign.\nTake the quiz: {link}"
+    }
+   ],
+   "tab": "Quiz"
+  },
+  {
+   "id": "uk-explainer",
+   "tab": "UK explainer",
+   "campaign": "kit-uk",
+   "title": "“What could the UK look like back in a reformed EU?” explainer",
+   "intro": "A factual article on what rejoining would involve, what polls say, and the trade-offs on the euro and the budget rebate. It is written by Federalise Europe, an independent citizens' campaign. It quotes Volt UK's published documents but Volt UK has not endorsed it, so please don't present it as a Volt UK publication.",
+   "path": "/articles/what-could-the-uk-look-like-back-in-a-reformed-eu/",
+   "images": [
+    {
+     "file": "/share/img/uk-explainer-square.png",
+     "label": "Square, 1080 × 1080",
+     "use": "Instagram, Facebook, LinkedIn feed",
+     "w": 1080,
+     "h": 1080,
+     "alt": "Blue card reading: What could the UK look like back in a reformed EU? How rejoining would work, polls, euro and rebate. An independent explainer, not endorsed by any party."
+    },
+    {
+     "file": "/share/img/uk-explainer-story.png",
+     "label": "Story, 1080 × 1920",
+     "use": "Stories, Reels, TikTok",
+     "w": 1080,
+     "h": 1920,
+     "alt": "Tall blue card reading: What could the UK look like back in a reformed EU? Read the explainer. An independent explainer by Federalise Europe, not endorsed by any party."
+    }
+   ],
+   "texts": [
+    {
+     "id": "short",
+     "label": "Short (X, Threads, Bluesky)",
+     "body": "What could the UK look like back in a reformed EU? A factual explainer on how rejoining would work, what the polls say, and the euro and rebate trade-offs. 🇬🇧🇪🇺\n{link}"
+    },
+    {
+     "id": "long",
+     "label": "Longer (Instagram, Facebook, LinkedIn)",
+     "body": "Rejoining the EU would be a negotiation, not a switch: the UK would have to apply, all 27 governments would have to agree, and every member state would have to ratify the result. This explainer sets out how that would work, what recent polls say (and how much the terms matter), and the hardest trade-offs: the euro, the old budget rebate and how far decisions would be shared.\n\nIt is a factual summary by Federalise Europe, an independent citizens' campaign not affiliated with any party. It quotes Volt UK's published policies; Volt UK has not endorsed it.\n\n👉 {link}\n\n#UK #EU #Brexit #Europe"
+    },
+    {
+     "id": "story",
+     "label": "Story caption",
+     "body": "What could the UK look like back in a reformed EU? A factual explainer. Link in the sticker 👆"
+    },
+    {
+     "id": "newsletter",
+     "label": "Newsletter blurb",
+     "body": "What could the UK look like back in a reformed EU?\nA factual explainer on how rejoining would work, what the polls say and the trade-offs on the euro and the budget rebate. Published by Federalise Europe, an independent citizens' campaign. Volt UK's published positions are quoted, but Volt UK has not endorsed the article.\nRead it: {link}"
+    }
+   ]
+  }
+ ]
+}

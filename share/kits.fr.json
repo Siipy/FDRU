@@ -1,0 +1,75 @@
+{
+ "ui": {
+  "title": "Kit de partage",
+  "lead": "Des images libres et des textes prêts à publier pour faire connaître le quiz. Téléchargez une image, copiez un texte, publiez. Sans inscription.",
+  "sourceH": "Repérez vos liens",
+  "sourceP": "Indiquez le nom de votre groupe ou de votre newsletter (lettres et chiffres). Il est ajouté à tous les liens ci-dessous, ce qui nous permet de voir combien de visiteurs viennent de chez vous.",
+  "sourceLabel": "Votre nom ou groupe",
+  "sourcePh": "p. ex. ma-newsletter",
+  "sourceDefault": "partage",
+  "linkH": "Le lien",
+  "copy": "Copier",
+  "copied": "Copié ✓",
+  "copyFail": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+  "download": "Télécharger",
+  "imagesH": "Images",
+  "textsH": "Textes à copier",
+  "licenceH": "Libre de partage",
+  "licence": "Ces images et ces textes sont libres d'usage, sur tous les canaux et pour tous les groupes ou publics. Merci d'ajouter un lien vers federalise.eu lorsque vous les partagez. Federalise Europe est une campagne citoyenne indépendante, sans lien avec un parti. Une question, ou envie d'une autre langue ? Écrivez à hello@federalise.eu.",
+  "err": "Le kit n'a pas pu se charger. Veuillez actualiser la page.",
+  "brandLabel": "Federalise Europe, accueil",
+  "home": "/fr/",
+  "homeName": "Federalise Europe",
+  "cta": "Ajoutez votre étoile",
+  "ctaHref": "/fr/#join",
+  "foot": "Federalise Europe"
+ },
+ "kits": [
+  {
+   "id": "quiz",
+   "title": "Le quiz « Quel est votre degré de fédéralisme ? »",
+   "intro": "Un quiz de deux minutes : dix affirmations sur la manière dont l'Europe devrait être gouvernée, avec ce que disent aujourd'hui les règles de l'UE et le meilleur argument de l'autre camp. Aucune bonne réponse, et les réponses restent dans le navigateur.",
+   "path": "/fr/quiz/",
+   "images": [
+    {
+     "file": "/share/img/quiz-square-fr.png",
+     "label": "Carré, 1080 × 1080",
+     "use": "Fil Instagram, Facebook, LinkedIn",
+     "w": 1080,
+     "h": 1080,
+     "alt": "Carte bleue : Quel est votre degré de fédéralisme ? 10 affirmations, 2 minutes, aucune bonne réponse. federalise.eu/fr/quiz"
+    },
+    {
+     "file": "/share/img/quiz-story-fr.png",
+     "label": "Story, 1080 × 1920",
+     "use": "Stories, Reels, TikTok",
+     "w": 1080,
+     "h": 1920,
+     "alt": "Carte bleue verticale : Quel est votre degré de fédéralisme ? Dix affirmations sur l'Europe, deux minutes, aucune bonne réponse. federalise.eu/fr/quiz"
+    }
+   ],
+   "texts": [
+    {
+     "id": "short",
+     "label": "Court (X, Threads, Bluesky)",
+     "body": "Dix affirmations sur la manière dont l'Europe devrait être gouvernée. Deux minutes, aucune bonne réponse. Quel est votre degré de fédéralisme ? 🇪🇺\n{link}"
+    },
+    {
+     "id": "long",
+     "label": "Plus complet (Instagram, Facebook, LinkedIn)",
+     "body": "Veto national, fiscalité, défense, qui décide à Bruxelles : où vous situez-vous vraiment ? Ce quiz de deux minutes vous propose dix affirmations, chacune accompagnée de ce que disent les règles de l'UE aujourd'hui (avec la source) et du meilleur argument de l'autre camp. Pas de bonne réponse, et vos réponses ne quittent pas votre navigateur. À la fin, vous obtenez un score que vous pouvez comparer à celui de vos amis.\n\nLe quiz est proposé par Federalise Europe, une campagne citoyenne indépendante, qui n'est affiliée à aucun parti.\n\n👉 {link}\n\n#Europe #UE #Fédéralisme #Quiz"
+    },
+    {
+     "id": "story",
+     "label": "Légende de story",
+     "body": "Quel est votre degré de fédéralisme ? Dix affirmations, deux minutes. Lien en autocollant 👆"
+    },
+    {
+     "id": "newsletter",
+     "label": "Encart newsletter",
+     "body": "Quel est votre degré de fédéralisme ?\nDix affirmations sur la manière dont l'Europe devrait être gouvernée, chacune avec ce que disent les règles de l'UE aujourd'hui et le meilleur argument de l'autre camp. Deux minutes, aucune bonne réponse, et vos réponses restent dans votre navigateur. Un quiz proposé par Federalise Europe, campagne citoyenne indépendante.\nFaire le quiz : {link}"
+    }
+   ]
+  }
+ ]
+}

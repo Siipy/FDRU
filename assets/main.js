@@ -4,7 +4,7 @@ doc.classList.remove('no-js');doc.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 // invite links: ?r=<code> is the friend who sent this visitor, ?mine=<code> is a member checking their own link
-let myCode='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
+let myCode='',memberName='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
 let invitedBy=CODE_RE.test(qs.get('r')||'')?qs.get('r'):'', mine=CODE_RE.test(qs.get('mine')||'')?qs.get('mine'):'';
 // drop utm_*/fbclid etc. from the address bar (links from Instagram/Facebook), keep any #anchor
 try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$|r$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
@@ -274,40 +274,85 @@ requestAnimationFrame(()=>setTimeout(()=>$('.hero-h').classList.add('in'),RM?0:5
 
 /* ---------- join ---------- */
 const form=$('#joinForm'),done=$('#done');
-const fmsg=$('.form-msg',form),fbtn=$('.submit',form),nameIn=$('#j-name'),emailIn=$('#j-email'),consentBox=form.elements.consent;
+const fmsg=$('.form-msg',form),fbtns=[...form.querySelectorAll('.submit')],nameIn=$('#j-name'),emailIn=$('#j-email');
+let fbtn=fbtns[0];const busy=()=>fbtns.some(b=>b.disabled),setBusy=v=>fbtns.forEach(b=>b.disabled=v);
+// Two choices: map only, or map + member emails. Before supabase/star-signup.sql is run, only the member button is shown.
+const ready=window.empDb&&window.empDb.ready?window.empDb.signupReady():Promise.resolve(false);
+ready.then(ok=>{if(!ok)$('.choices',form).classList.add('legacy')});
 const say=(t,err)=>{fmsg.textContent=t;fmsg.classList.toggle('err',!!err)};
 // Every press of "Add my star" used to be logged as "Form submitted", even when it was turned back
 // (box not ticked, email mistyped), so most members showed 2 or 3 submits. Presses that are turned
 // back are now stopped here, before the analytics script sees them, and logged as "Sign-up blocked"
 // with the reason. "Form submitted" now means a sign-up that was actually sent to the database.
 // (A window capture listener runs before analytics.js's document listener.)
+/* Country box. Pre-filled from the visitor's connection (the database answers with a country code only),
+   so a VPN can't silently give a wrong country; the member can change it or choose not to say.
+   If the database can't say (supabase/member-country-choice.sql not run yet), the box stays hidden
+   and sign-up works the old way. */
+const countrySel=$('#j-country'),countryBox=$('#countryField');
+let countryGuess='',countryReady=false;
+(function(){
+  if(!countrySel||!window.empDb||!window.empDb.ready)return;
+  const ALL='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+  let dn=null;try{dn=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'})}catch(_){}
+  const nm=c=>c==='XK'?'Kosovo':(dn&&dn.of(c))||c;
+  const loc=document.documentElement.lang||'en';
+  const list=ALL.map(c=>[c,nm(c)]).sort((a,b)=>a[1].localeCompare(b[1],loc));
+  window.empDb.visitorCountry().then(code=>{
+    code=String(code||'').toUpperCase();
+    if(!/^[A-Z]{2}$/.test(code)||!ALL.includes(code))code='';
+    countryGuess=code;
+    const add=(v,txt,sel)=>{const o=document.createElement('option');o.value=v;o.textContent=txt;if(sel)o.setAttribute('selected','');countrySel.appendChild(o)};
+    list.forEach(([c,n])=>add(c,n,c===code));
+    add('ZZ',t('js.countryNone'),!code); // "prefer not to say": nothing is stored
+    countryBox.hidden=false;countryReady=true;
+  }).catch(()=>{}); // not set up yet, or offline: leave the box hidden
+  countrySel.addEventListener('change',()=>{if(window.track)window.track('Sign-up country changed',{to:countrySel.value==='ZZ'?'none':(countrySel.value===countryGuess?'same':'other')})});
+})();
 const blocked=reason=>{if(window.track)window.track('Sign-up blocked',{reason})};
 addEventListener('submit',e=>{
   if(e.target!==form)return;
   const email=emailIn.value.trim();
   const badEmail=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   emailIn.closest('label').classList.toggle('err',badEmail);
-  consentBox.closest('label').classList.toggle('err',!consentBox.checked);
   let why='';
-  if(fbtn.disabled)why='busy'; // already sending: a second press does nothing
+  if(busy())why='busy'; // already sending: a second press does nothing
   else if(form.elements.fe_hp.value){why='honeypot';say(t('js.failed'),1)} // bots fill hidden fields
   else if(badEmail){why='email';say(t('js.errEmail'),1);emailIn.focus()}
-  else if(!consentBox.checked){why='consent';say(t('js.errConsent'),1);consentBox.focus()}
   else if(!window.empDb||!window.empDb.ready){why='not-open';say(t('js.notOpen'),1)}
   if(!why)return;
   e.preventDefault();e.stopImmediatePropagation();
   if(why!=='busy')blocked(why);
 },true);
+// After a map-only sign-up: one gentle invitation to also become a member. The email is already given, so it is one click.
+// It is the person's own explicit choice, and what they agree to is the notice above it, recorded the same way as the form does.
+const squashT=x=>x.textContent.replace(/\s+/g,' ').trim();let lastStar=null;const upBox=$('#upgrade'),upBtn=$('#upgradeBtn'),upMsg=$('#upgradeMsg');
+upBtn.addEventListener('click',async()=>{
+  if(!lastStar)return;const s=lastStar;
+  const note=squashT($('.upgrade-note')),consentText=('[terms '+$('.consent-text',form).dataset.terms+'] [choice: member, offered after star] '+s.consent+' '+note).trim();
+  upBtn.disabled=true;upMsg.textContent=t('js.adding');upMsg.classList.remove('err');
+  let result;
+  try{result=await window.empDb.join(s.email,s.first,consentText,myCode,'',s.country,'member')}
+  catch(err){upBtn.disabled=false;upMsg.textContent=t('js.failed');upMsg.classList.add('err');return}
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:'member',upgrade:'yes'},true);
+  lastStar=null;upBtn.hidden=true;$('.upgrade-note').hidden=true;
+  upMsg.textContent=t(result==='confirm'?'js.upConfirm':'js.upDone');
+});
 form.addEventListener('submit',async e=>{
   e.preventDefault();
+  const kind=(e.submitter&&e.submitter.dataset.kind)||'member';
+  fbtn=e.submitter||fbtns[1];
   const email=emailIn.value.trim(),first=nameIn.value.trim();
-  const consentText=$('.consent-text',form).textContent.replace(/\s+/g,' ').trim();
-  fbtn.disabled=true;say(t('js.adding'));
+  const cn=$('.consent-text',form),squash=x=>x.textContent.replace(/\s+/g,' ').trim(),note=form.querySelector('[data-kind-note="'+kind+'"]'),consentText=('[terms '+cn.dataset.terms+'] [choice: '+kind+'] '+squash(cn)+' '+(note?squash(note):'')).trim(); // the notice and the chosen option's wording, with the version, are the record
+  const isReady=await ready;
+  if(kind==='star'&&!isReady){say(t('js.notOpen'),1);blocked('not-open');return}
+  setBusy(true);say(t('js.adding'));
   const code=newCode();
-  try{await window.empDb.join(email,first,consentText,code,invitedBy)}
-  catch(err){fbtn.disabled=false;say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
-  fbtn.disabled=false;say('');
-  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',invited:invitedBy?'yes':'no'},true);
+  let result;
+  try{result=await window.empDb.join(email,first,consentText,code,invitedBy,countryReady?countrySel.value:undefined,kind)}
+  catch(err){setBusy(false);say(t('js.failed'),1);if(window.track)window.track('Sign-up failed',{error:String(err&&err.message||err).slice(0,40)});return}
+  setBusy(false);say('');
+  if(window.track)window.track('Sign-up',{campaign:'federalise-europe',type:kind,invited:invitedBy?'yes':'no',country:!countryReady?'n/a':countrySel.value==='ZZ'?'none':countrySel.value===countryGuess?'kept':'changed'},kind==='member');
   const b=fbtn.getBoundingClientRect();
   const rr=rng(Date.now()|0);
   const x=phone?lerp(.12,.88,rr()):lerp(.6,.94,rr()), y=phone?lerp(.12,.32,rr()):lerp(.16,.84,rr());
@@ -316,12 +361,15 @@ form.addEventListener('submit',async e=>{
   d.sort((a,b)=>a[0]-b[0]);
   if(phone){scrollTo({top:M.joinT,behavior:RM?'auto':'smooth'});userStars.push({x,y,sx:W*.5,sy:H*1.05,born:performance.now()+500,links:[d[0][1],d[1][1]]})}
   else userStars.push({x,y,sx:b.right-30,sy:b.top+b.height/2,born:performance.now(),links:[d[0][1],d[1][1]]});
-  const name=first.split(' ')[0],doneT=$('#doneTitle');
+  const name=first.split(' ')[0],doneT=$('#doneTitle');memberName=name.slice(0,18);
   doneT.dataset.plain=doneT.dataset.plain||doneT.textContent;
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
+  lastStar=kind==='star'?{email,first,country:countryReady?countrySel.value:undefined,consent:squash(cn)}:null;
+  upBox.hidden=!lastStar;if(lastStar){upMsg.textContent='';upBtn.disabled=false;upBtn.hidden=false}
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
   setInvite(code);
-  tallyAdd();
+  const needsConfirm=result==='confirm';$('#doneConfirm').hidden=!needsConfirm;
+  if(!needsConfirm)tallyAdd(); // a member's star counts after they confirm
 });
 /* ---------- live star count ---------- */
 // The database returns sign-ups before the current hour, rounded down to 10 (see supabase/star-count.sql).
@@ -383,20 +431,55 @@ function tallyAdd(){
   io.observe(join);
 })();
 $('#againBtn').addEventListener('click',()=>{if(myCode)invitedBy=myCode; // whoever they sign up counts as their invite
-  done.hidden=true;form.hidden=false;nameIn.focus()});
+  done.hidden=true;upBox.hidden=true;lastStar=null;form.hidden=false;nameIn.focus()});
 /* ---------- sharing and invite links ---------- */
 // Share the canonical address (never the URL this visitor arrived on). After joining, it carries
 // the new member's invite code, so friends who join through it are counted for them (supabase/referrals.sql in Siipy/emp).
 const home=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
 let url=home;
 function newCode(){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return[...b].map(x=>a[x%a.length]).join('')}
-function setShare(u){url=u;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
+/* ---------- badges and the top-inviters board (supabase/leaderboard.sql in Siipy/emp) ---------- */
+const BADGES=[1,3,10,25];
+function referral(code){
+  const box=$('#referral');if(!box||!window.empDb||!window.empDb.summary)return;
+  Promise.all([window.empDb.summary(code),window.empDb.board().catch(()=>null)]).then(([me,rows])=>{
+    if(!me||typeof me.count!=='number')return;
+    const n=me.count;box.textContent='';
+    const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+    const row=el('div','badges');
+    BADGES.forEach(b=>{const x=el('span','badge'+(n>=b?' on':''));x.append(el('b',null,b),el('i',null,t('js.badge'+b)));row.append(x)});
+    box.append(row);
+    const next=BADGES.find(b=>b>n);
+    box.append(el('p','ref-next',next?t('js.refNext',{n:next-n,badge:t('js.badge'+next)}):t('js.refAll')));
+    if(rows){
+      box.append(el('h4',null,t('js.refBoardH')));
+      if(rows.length){const ol=el('ol','board');rows.forEach(r=>{const li=el('li');li.append(el('span',null,r.name),el('em',null,t('js.refBoardCount',{n:r.joined})));ol.append(li)});box.append(ol)}
+      else box.append(el('p','ref-next',t('js.refBoardEmpty')));
+      const form=el('form','ref-opt'),msg=el('p','ref-next'),inp=el('input'),go=el('button','btn',me.name?t('js.refRemove'):t('js.refAdd'));
+      inp.maxLength=24;inp.placeholder=t('js.refPlaceholder');inp.setAttribute('aria-label',t('js.refPlaceholder'));inp.autocomplete='off';
+      go.type='submit';
+      const state=name=>{msg.textContent=name?t('js.refOn',{name}):t('js.refOptP');inp.hidden=!!name;go.textContent=name?t('js.refRemove'):t('js.refAdd');form.dataset.name=name||''};
+      state(me.name);form.append(msg,inp,go);
+      form.addEventListener('submit',e=>{e.preventDefault();const clear=!!form.dataset.name;go.disabled=true;
+        window.empDb.boardName(code,clear?null:inp.value).then(ok=>{
+          if(!ok){msg.textContent=t('js.refBad');return}
+          if(window.track)window.track(clear?'Board left':'Board joined');
+          referral(code); // redraw with the new board
+        }).catch(()=>{msg.textContent=t('js.refErr')}).finally(()=>{go.disabled=false})});
+      box.append(form);
+    }
+    box.hidden=false;
+  }).catch(()=>{}); // leaderboard.sql not run yet: nothing shows
+}
+function setShare(u){url=u;if(window.feMember===undefined)Object.defineProperty(window,'feMember',{value:{get url(){return url},get name(){return memberName}}}); // read by card.js
+  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
 function setInvite(code){
   myCode=code;
   setShare(home+'?r='+code);
   const note=$('#inviteNote'),own=home+'?mine='+code;
   note.innerHTML=t('js.inviteNote',{link:'<a href="'+own+'#join">'+own.replace(/^https:\/\//,'')+'</a>'});
   note.hidden=false;
+  referral(code);
 }
 setShare(home);
 if(invitedBy){const inv=$('#invited');$('span',inv).textContent=t('js.invited');inv.hidden=false;if(window.track)window.track('Invite visit')}

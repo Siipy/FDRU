@@ -67,9 +67,9 @@
   "f.name": "Krstné meno (nepovinné)",
   "f.namePh": "Zuzana",
   "f.email": "E-mail",
-  "f.consent": "Posielajte mi e-mailom novinky z kampane Federalise Europe. Odhlásiť sa môžem kedykoľvek.",
+  "f.consent": "Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak sa rozhodneš stať sa členom, na posielanie e-mailov o kampani. Nikdy ich nezdieľame ani nepredávame.",
   "f.submit": "Pridať moju hviezdu",
-  "f.fine": "Zadarmo a len na to, aby sme ti písali o tejto kampani. Tvoje údaje nikdy nezdieľame ani nepredávame. <a href=\"privacy.html\">Zásady ochrany súkromia (po anglicky)</a>.",
+  "f.fine": "Zadarmo. Svoju hviezdu môžeš kedykoľvek zložiť: <a href=\"remove-star.html\">odstrániť moju hviezdu</a>. <a href=\"privacy.html\">Zásady ochrany súkromia (po anglicky)</a>.",
   "done.h": "Tvoja hviezda svieti.",
   "done.p": "Nebo sa plní hviezdu po hviezde. Požiadaj niekoho, nech pridá svoju.",
   "b.share": "Zdieľať",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">členských štátov</span>", "450 miliónov <span class=\"o\">ľudí</span>", "24 <span class=\"o\">jazykov</span>"],
   "js.tick2": ["720 <span class=\"o\">zvolených europoslancov</span>", "12 <span class=\"o\">hviezd</span>", "1 <em>veto</em> <span class=\"o\">zastaví všetko</span>"],
   "js.errEmail": "Zadaj platnú e-mailovú adresu.",
-  "js.errConsent": "Zaškrtni políčko, aby sme ti mohli písať.",
   "js.notOpen": "Prihlasovanie sa otvorí už čoskoro. Nič sa neuložilo.",
   "js.adding": "Pridávame tvoju hviezdu…",
   "js.failed": "Niečo sa pokazilo a prihlásenie sa nepodarilo. Skús to prosím o minútu znova.",
@@ -129,5 +128,11 @@
   "js.invited": "Poslal ťa sem priateľ. Pridaj svoju hviezdu vedľa jeho.",
   "js.inviteNote": "Každý, kto sa pridá cez tvoje odkazy, sa počíta tebe. Svoj počet uvidíš kedykoľvek na {link}",
   "js.mineTitle": "Hviezdy pridané cez tvoj odkaz: {n}",
-  "js.mineNone": "Cez tvoj odkaz zatiaľ nepribudla žiadna hviezda. Pošli ho trom ľuďom."
+  "js.mineNone": "Cez tvoj odkaz zatiaľ nepribudla žiadna hviezda. Pošli ho trom ľuďom.",
+  "f.why": "Prečo tvoj e-mail? Každá hviezda je jeden skutočný človek, preto žiadame jeden e-mail na hviezdu. Ak pridáš len svoju hviezdu, nikdy ti nenapíšeme.",
+  "f.star": "Pridať moju hviezdu",
+  "f.starNote": "Tvoja hviezda sa objaví na mape. Nepošleme ti žiadne e-maily.",
+  "f.member": "Pridať moju hviezdu a stať sa členom (zadarmo)",
+  "f.memberNote": "To isté, plus novinky z kampane e-mailom približne každé dva týždne. Odhlásiš sa jedným kliknutím: tvoja hviezda zostane na mape.",
+  "js.doneConfirm": "Ešte jeden krok: poslali sme ti e-mailom odkaz. Klikni naň na potvrdenie a tvoja hviezda sa objaví na mape aj v zozname."
 }

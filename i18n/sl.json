@@ -67,9 +67,9 @@
   "f.name": "Ime (neobvezno)",
   "f.namePh": "Nika",
   "f.email": "E-pošta",
-  "f.consent": "Po e-pošti mi pošiljajte novice o kampanji Federalise Europe. Odjavim se lahko kadar koli.",
+  "f.consent": "S pridružitvijo se zabeleži tvoja podpora političnemu cilju, kar so občutljivi osebni podatki. Uporabimo jih samo za to, da tvojo zvezdo postavimo na zemljevid in, če se odločiš postati član, da ti pošiljamo e-pošto o kampanji. Nikoli jih ne delimo ali prodajamo.",
   "f.submit": "Dodaj mojo zvezdo",
-  "f.fine": "Brezplačno, naslov pa uporabljamo samo za sporočila o tej kampanji. Tvojih podatkov nikoli ne delimo ali prodajamo. <a href=\"privacy.html\">Politika zasebnosti (v angleščini)</a>.",
+  "f.fine": "Brezplačno. Svojo zvezdo lahko kadar koli odstraniš: <a href=\"remove-star.html\">odstrani mojo zvezdo</a>. <a href=\"privacy.html\">Politika zasebnosti (v angleščini)</a>.",
   "done.h": "Tvoja zvezda sveti.",
   "done.p": "Nebo se polni zvezdo za zvezdo. Prosi koga, naj doda svojo.",
   "b.share": "Deli",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">držav članic</span>", "450 milijonov <span class=\"o\">ljudi</span>", "24 <span class=\"o\">jezikov</span>"],
   "js.tick2": ["720 <span class=\"o\">izvoljenih poslancev</span>", "12 <span class=\"o\">zvezd</span>", "1 <em>veto</em> <span class=\"o\">ustavi vse</span>"],
   "js.errEmail": "Vpiši veljaven e-poštni naslov.",
-  "js.errConsent": "Označi polje, da ti lahko pišemo.",
   "js.notOpen": "Prijave se odprejo zelo kmalu. Nič ni bilo shranjeno.",
   "js.adding": "Dodajamo tvojo zvezdo …",
   "js.failed": "Nekaj je šlo narobe in prijava ni uspela. Poskusi znova čez minuto.",
@@ -129,5 +128,11 @@
   "js.invited": "Sem te je poslal prijatelj. Dodaj svojo zvezdo poleg njegove.",
   "js.inviteNote": "Vsak, ki se pridruži prek tvojih povezav, šteje tebi. Svoje število lahko kadar koli vidiš na {link}",
   "js.mineTitle": "Zvezde, dodane prek tvoje povezave: {n}",
-  "js.mineNone": "Prek tvoje povezave še ni nobene zvezde. Pošlji jo trem ljudem."
+  "js.mineNone": "Prek tvoje povezave še ni nobene zvezde. Pošlji jo trem ljudem.",
+  "f.why": "Zakaj tvoj e-naslov? Vsaka zvezda je ena resnična oseba, zato prosimo za en e-naslov na zvezdo. Če dodaš samo svojo zvezdo, ti nikoli ne pišemo.",
+  "f.star": "Dodaj mojo zvezdo",
+  "f.starNote": "Tvoja zvezda gre na zemljevid. E-pošte ti ne pošiljamo.",
+  "f.member": "Dodaj mojo zvezdo in postani član (brezplačno)",
+  "f.memberNote": "Enako, poleg tega novice o kampanji po e-pošti približno vsaka dva tedna. Odjava z enim klikom: tvoja zvezda ostane na zemljevidu.",
+  "js.doneConfirm": "Še en korak: po e-pošti smo ti poslali povezavo. Klikni nanjo za potrditev in tvoja zvezda se bo pojavila na zemljevidu in na seznamu."
 }

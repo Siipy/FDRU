@@ -67,9 +67,9 @@
   "f.name": "Emri (opsional)",
   "f.namePh": "Arta",
   "f.email": "Email",
-  "f.consent": "Më dërgoni me email lajme për fushatën e Federalise Europe. Mund të çregjistrohem në çdo kohë.",
+  "f.consent": "Bashkimi regjistron mbështetjen tënde për një kauzë politike, që janë të dhëna personale të ndjeshme. I përdorim vetëm për të vendosur yllin tënd në hartë dhe, nëse zgjedh të bëhesh anëtar, për të të shkruar për fushatën. Nuk i ndajmë dhe nuk i shesim kurrë.",
   "f.submit": "Shto yllin tim",
-  "f.fine": "Falas, dhe përdoret vetëm për të të shkruar për këtë fushatë. Nuk i ndajmë dhe nuk i shesim kurrë të dhënat e tua. <a href=\"privacy.html\">Politika e privatësisë (në anglisht)</a>.",
+  "f.fine": "Falas. Hiqe yllin tënd kur të duash: <a href=\"remove-star.html\">hiq yllin tim</a>. <a href=\"privacy.html\">Politika e privatësisë (në anglisht)</a>.",
   "done.h": "Ylli yt shkëlqen.",
   "done.p": "Qielli mbushet yll pas ylli. Kërkoji dikujt të shtojë yllin e vet.",
   "b.share": "Ndaj",
@@ -99,7 +99,6 @@
   "js.tick1": ["27 <span class=\"o\">shtete anëtare</span>", "450 milionë <span class=\"o\">njerëz</span>", "24 <span class=\"o\">gjuhë</span>"],
   "js.tick2": ["720 <span class=\"o\">eurodeputetë</span>", "12 <span class=\"o\">yje</span>", "1 <em>veto</em> <span class=\"o\">ndalon gjithçka</span>"],
   "js.errEmail": "Shkruaj një adresë email të vlefshme.",
-  "js.errConsent": "Shëno kutinë që të mund të të shkruajmë.",
   "js.notOpen": "Regjistrimet hapen shumë shpejt. Asgjë nuk u ruajt.",
   "js.adding": "Po shtojmë yllin tënd…",
   "js.failed": "Diçka shkoi keq dhe nuk u regjistrove. Provo sërish pas një minute.",
@@ -129,5 +128,11 @@
   "js.invited": "Të ka dërguar këtu një mik. Shto yllin tënd pranë tij.",
   "js.inviteNote": "Kushdo që bashkohet përmes lidhjeve të tua llogaritet për ty. Shiko numrin tënd kur të duash te {link}",
   "js.mineTitle": "Yje të shtuar përmes lidhjes sate: {n}",
-  "js.mineNone": "Ende asnjë yll përmes lidhjes sate. Dërgoja tre njerëzve."
+  "js.mineNone": "Ende asnjë yll përmes lidhjes sate. Dërgoja tre njerëzve.",
+  "f.why": "Pse email-i yt? Çdo yll është një person i vërtetë, ndaj kërkojmë një email për yll. Nëse shton vetëm yllin tënd, nuk të shkruajmë kurrë.",
+  "f.star": "Shto yllin tim",
+  "f.starNote": "Ylli yt shkon në hartë. Nuk të dërgojmë email.",
+  "f.member": "Shto yllin tim dhe bëhu anëtar (falas)",
+  "f.memberNote": "Njësoj, plus lajme të fushatës me email afërsisht çdo dy javë. Çregjistrohesh me një klikim: ylli yt mbetet në hartë.",
+  "js.doneConfirm": "Edhe një hap: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar dhe ylli yt hyn në hartë dhe në listë."
 }

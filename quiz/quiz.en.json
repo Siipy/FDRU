@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "How federal are you?",
+    "intro": "Ten statements about how Europe should be run. Say how far you agree with each one. There are no right answers, and nobody sees your answers: they stay in your browser.",
+    "start": "Start the quiz",
+    "time": "About two minutes",
+    "of": "{n} of {total}",
+    "agree5": "Strongly agree",
+    "agree4": "Agree",
+    "agree3": "Neutral",
+    "agree2": "Disagree",
+    "agree1": "Strongly disagree",
+    "skip": "Not sure, skip",
+    "skipped": "Skipped",
+    "back": "Back",
+    "fact": "What the rules say today",
+    "source": "Source",
+    "resultKicker": "Your result",
+    "resultLine": "You're {pct}% federalist",
+    "resultSkipped": "You skipped {n} of the {total} statements, so this is based on the rest.",
+    "tooFew": "You skipped too many statements for a fair result. Try again and answer at least five.",
+    "scale": "From 0% (decisions stay with national governments) to 100% (decisions move to European institutions).",
+    "howScored": "How this is worked out",
+    "howScoredText": "Each answer scores from 0 to 4 in the federal direction. Four of the ten statements are worded the other way round on purpose, so agreeing with everything doesn't push the score up. Your score is the total as a percentage of the most you could have scored on the statements you answered.",
+    "yourAnswers": "Your answers, and the case on the other side",
+    "otherSide": "The other side's best argument",
+    "youSaid": "You said",
+    "shareH": "Share your result",
+    "shareText": "I'm {pct}% federalist. How federal are you?",
+    "shareImage": "Share as picture",
+    "shareLink": "Copy link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link copied",
+    "downloaded": "Picture saved",
+    "retake": "Take it again",
+    "friend": "A friend scored {pct}%. Where do you land?",
+    "ctaH": "Want a Europe where citizens decide?",
+    "ctaP": "Federalise Europe is an independent citizens' campaign for a democratic, federal Europe. Adding your star takes ten seconds.",
+    "ctaBtn": "Add your star",
+    "whoH": "Who made this quiz",
+    "whoText": "Federalise Europe is a campaign for a federal Europe, so we have a point of view. We wrote the statements to be fair to both sides, and each one says what the rules are today with a source. If you think a statement is slanted or a fact is wrong, tell us at hello@federalise.eu and we'll fix it.",
+    "loadError": "The quiz couldn't load. Please refresh the page.",
+    "bands": [
+      { "max": 20, "name": "Firmly national", "text": "You want decisions to stay with national governments and parliaments, and you're wary of handing more to Brussels." },
+      { "max": 40, "name": "Leaning national", "text": "You prefer to keep most power at home, with European cooperation where countries choose it." },
+      { "max": 60, "name": "In the middle", "text": "You see a case on both sides. Some things work best together, others closer to home." },
+      { "max": 80, "name": "Leaning federal", "text": "You think Europe should be able to act as one on the big things, with clearer democratic control." },
+      { "max": 100, "name": "Firmly federal", "text": "You want Europe to be run as one democracy, with national vetoes replaced by votes." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "On foreign policy and sanctions, the EU should decide by majority vote, even if a country's government disagrees.",
+      "reverse": false,
+      "fact": "Today these decisions need all 27 governments to agree (unanimity), so any one can block. Most other EU laws pass by qualified majority: at least 55% of countries representing at least 65% of the EU population.",
+      "source": { "label": "Articles 24 and 31 TEU; Article 16 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "A country's foreign policy is bound up with its security and history. A government outvoted on sanctions or war could be forced to back a policy its voters reject, and that could break the union."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Each country should keep a veto over EU-wide tax rules.",
+      "reverse": true,
+      "fact": "EU tax rules such as VAT harmonisation need unanimity today. Countries can still set their own income and company tax rates unless all agree to change that.",
+      "source": { "label": "Articles 113 and 115 TFEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Taxes are how a country pays for its schools, hospitals and pensions. Voters expect their own parliament to decide them, and tax competition keeps governments honest."
+    },
+    {
+      "id": "defence",
+      "text": "Defence should remain a national responsibility, with countries cooperating only when they choose to.",
+      "reverse": true,
+      "fact": "The EU has no standing army. 23 of the 27 member states belong to NATO, and defence is decided country by country; EU countries can cooperate on defence projects by choice.",
+      "source": { "label": "Article 42 TEU; NATO member list", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Sending young people to fight is the most serious decision a state takes. Many argue it should answer only to a national parliament, and NATO already provides collective defence."
+    },
+    {
+      "id": "commission-president",
+      "text": "The head of the EU's executive, the Commission president, should be chosen democratically, either directly by voters or by the elected European Parliament, rather than picked by national leaders.",
+      "reverse": false,
+      "fact": "Today national leaders in the European Council propose the Commission president, and the European Parliament approves or rejects them. Voters do not choose them directly.",
+      "source": { "label": "Article 17 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "National leaders are themselves elected, and their say keeps the Commission answerable to the countries that must carry out its decisions. A president chosen by Parliament or by a Europe-wide vote could clash with them or be less accountable to smaller countries."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "The European Parliament should be able to propose laws itself, as national parliaments can.",
+      "reverse": false,
+      "fact": "Only the European Commission can formally propose EU laws. Parliament and the Council can ask it to, but can't write the proposal themselves.",
+      "source": { "label": "Article 17 TEU; Article 225 TFEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "A single body proposing laws keeps them coherent and focused on the whole union. Many parliaments of 700 people would find it hard to draft balanced legislation."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Decisions should be taken at national level wherever possible, even if the EU then does less about problems that cross borders, like climate or migration.",
+      "reverse": true,
+      "fact": "The EU's subsidiarity principle already says the EU should act only where goals can't be met well enough by member states alone.",
+      "source": { "label": "Article 5 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problems that cross borders can't be solved by one country alone, and 27 separate rules mean gaps and delays. Acting together is often the only way to get a result."
+    },
+    {
+      "id": "own-taxes",
+      "text": "The EU should be able to raise its own taxes, instead of relying mainly on payments from national governments.",
+      "reverse": false,
+      "fact": "The EU budget is about 1% of the EU's combined economy. It is funded by customs duties, a share of VAT, a plastics levy and contributions from national governments. Changing how it is funded needs all 27 governments, plus national ratification.",
+      "source": { "label": "EU budget: where the money comes from", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Taxing citizens is the heart of a state's power. Without national governments in control of the money, voters lose the ability to hold anyone to account for how it's spent."
+    },
+    {
+      "id": "court-last-word",
+      "text": "A country's own constitution and courts should always have the last word over EU law.",
+      "reverse": true,
+      "fact": "The EU Court of Justice has held since 1964 that EU law takes precedence over national law. Some national constitutional courts accept this only within limits.",
+      "source": { "label": "Costa v ENEL (1964), Case 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "If national law can be overridden whenever EU law says otherwise, citizens' own constitutions lose meaning. The final say should rest with the people and courts voters chose."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Changing the EU treaties should need approval from a majority, not from every single country.",
+      "reverse": false,
+      "fact": "Treaty change today needs every government to agree, and then every country has to ratify it, sometimes by referendum.",
+      "source": { "label": "Article 48 TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "The treaties are the deal each country signed up to. Letting a majority rewrite them could force changes on a country that never agreed, and that country would have no way out except leaving."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Any new European constitution should be drafted with the direct involvement of citizens, not only by governments.",
+      "reverse": false,
+      "fact": "The 2021 to 2022 Conference on the Future of Europe brought citizens and politicians together and produced 49 proposals. Any treaty change still has to be agreed by governments.",
+      "source": { "label": "Conference on the Future of Europe, final report", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Elected governments and parliaments already represent citizens, and constitutions have long been written by them. A citizens' assembly can be hard to make truly representative, and it could slow down or sidestep elected bodies."
+    }
+  ]
+}
