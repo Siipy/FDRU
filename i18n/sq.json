@@ -141,5 +141,9 @@
   "up.h": "Do edhe email-et e fushatës?",
   "up.p": "Je anëtar dhe ylli yt është në hartë. Nuk të shkruajmë. Nëse dëshiron, mund të të dërgojmë edhe lajme të fushatës me email afërsisht çdo dy javë (falas). Çregjistrohesh me një klik: mbetesh anëtar.",
   "up.go": "Po, më dërgoni email-et e fushatës",
-  "up.no": "Jo, faleminderit, pa email"
+  "up.no": "Jo, faleminderit, pa email",
+  "b.card": "Krijo kartën time",
+  "foot.articles": "Artikuj",
+  "foot.help": "Ndihmo fushatën",
+  "foot.donate": "Mbështet kostot e funksionimit"
 }

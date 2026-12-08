@@ -141,5 +141,9 @@
   "up.h": "Ar norite ir kampanijos el. laiškų?",
   "up.p": "Jūs esate narys, ir jūsų žvaigždė yra žemėlapyje. Mes jums nerašome. Jei norite, galime maždaug kas dvi savaites el. paštu siųsti kampanijos naujienas (nemokamai). Atsisakyti galite vienu paspaudimu: liksite nariu.",
   "up.go": "Taip, siųskite man kampanijos el. laiškus",
-  "up.no": "Ne, ačiū, be el. laiškų"
+  "up.no": "Ne, ačiū, be el. laiškų",
+  "b.card": "Sukurti mano kortelę",
+  "foot.articles": "Straipsniai",
+  "foot.help": "Padėkite kampanijai",
+  "foot.donate": "Paremkite veiklos išlaidas"
 }

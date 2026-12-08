@@ -141,5 +141,9 @@
   "up.h": "Vil du også have e-mails om kampagnen?",
   "up.p": "Du er medlem, og din stjerne er på kortet. Vi sender dig ingen e-mails. Hvis du har lyst, kan vi også sende kampagnenyt på e-mail cirka hver anden uge (gratis). Du kan afmelde dig med ét klik: du forbliver medlem.",
   "up.go": "Ja, send mig e-mails om kampagnen",
-  "up.no": "Nej tak, ingen e-mails"
+  "up.no": "Nej tak, ingen e-mails",
+  "b.card": "Lav mit kort",
+  "foot.articles": "Artikler",
+  "foot.help": "Hjælp kampagnen",
+  "foot.donate": "Støt driftsomkostningerne"
 }

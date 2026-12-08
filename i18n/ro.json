@@ -141,5 +141,9 @@
   "up.h": "Vrei și e-mailurile campaniei?",
   "up.p": "Ești membru și steaua ta e pe hartă. Nu îți scriem. Dacă vrei, îți putem trimite și noutăți despre campanie prin e-mail cam la două săptămâni (gratuit). Te dezabonezi dintr-un clic: rămâi membru.",
   "up.go": "Da, trimiteți-mi e-mailurile campaniei",
-  "up.no": "Nu, mulțumesc, fără e-mailuri"
+  "up.no": "Nu, mulțumesc, fără e-mailuri",
+  "b.card": "Creează cardul meu",
+  "foot.articles": "Articole",
+  "foot.help": "Ajută campania",
+  "foot.donate": "Susține costurile de funcționare"
 }

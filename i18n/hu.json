@@ -141,5 +141,9 @@
   "up.h": "Szeretnél kampány-e-maileket is?",
   "up.p": "Tag vagy, és a csillagod a térképen van. Nem írunk neked. Ha szeretnéd, körülbelül kéthetente e-mailben híreket is küldünk a kampányról (ingyen). Egy kattintással leiratkozhatsz: tag maradsz.",
   "up.go": "Igen, küldjetek e-mailt a kampányról",
-  "up.no": "Köszönöm, nem kérek e-mailt"
+  "up.no": "Köszönöm, nem kérek e-mailt",
+  "b.card": "Elkészítem a kártyámat",
+  "foot.articles": "Cikkek",
+  "foot.help": "Segíts a kampánynak",
+  "foot.donate": "Támogasd a működési költségeket"
 }

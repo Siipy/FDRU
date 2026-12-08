@@ -141,5 +141,9 @@
   "up.h": "Želiš li i e-poštu o kampanji?",
   "up.p": "Ti si član i tvoja je zvijezda na karti. Ne šaljemo ti poruke. Ako želiš, možemo ti otprilike svaka dva tjedna slati novosti o kampanji e-poštom (besplatno). Odjava jednim klikom: ostaješ član.",
   "up.go": "Da, šaljite mi e-poštu o kampanji",
-  "up.no": "Ne, hvala, bez e-pošte"
+  "up.no": "Ne, hvala, bez e-pošte",
+  "b.card": "Izradi moju karticu",
+  "foot.articles": "Članci",
+  "foot.help": "Pomozi kampanji",
+  "foot.donate": "Podrži troškove rada"
 }

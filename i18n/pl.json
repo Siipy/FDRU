@@ -144,5 +144,9 @@
   "up.h": "Chcesz też e-maile o kampanii?",
   "up.p": "Jesteś członkiem, a twoja gwiazda jest na mapie. Nic ci nie wysyłamy. Jeśli chcesz, możemy też mniej więcej co dwa tygodnie wysyłać ci e-mailem nowości o kampanii (bezpłatnie). Wypisujesz się jednym kliknięciem: nadal jesteś członkiem.",
   "up.go": "Tak, wysyłajcie mi e-maile o kampanii",
-  "up.no": "Nie, dziękuję, bez e-maili"
+  "up.no": "Nie, dziękuję, bez e-maili",
+  "b.card": "Stwórz moją kartę",
+  "foot.articles": "Artykuły",
+  "foot.help": "Pomóż kampanii",
+  "foot.donate": "Wesprzyj koszty działania"
 }

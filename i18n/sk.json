@@ -141,5 +141,9 @@
   "up.h": "Chceš aj e-maily o kampani?",
   "up.p": "Si členom a tvoja hviezda je na mape. Nič ti neposielame. Ak chceš, môžeme ti približne raz za dva týždne posielať novinky o kampani e-mailom (zadarmo). Odhlásiť sa môžeš jedným kliknutím: členom zostaneš.",
   "up.go": "Áno, posielajte mi e-maily o kampani",
-  "up.no": "Nie, ďakujem, bez e-mailov"
+  "up.no": "Nie, ďakujem, bez e-mailov",
+  "b.card": "Vytvoriť moju kartu",
+  "foot.articles": "Články",
+  "foot.help": "Pomôžte kampani",
+  "foot.donate": "Podporte prevádzkové náklady"
 }

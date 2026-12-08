@@ -141,5 +141,9 @@
   "up.h": "Viltu líka fá tölvupóst um herferðina?",
   "up.p": "Þú ert félagi og stjarnan þín er á kortinu. Við sendum þér ekkert. Ef þú vilt getum við líka sent þér fréttir af herferðinni í tölvupósti á um tveggja vikna fresti (ókeypis). Þú segir upp með einum smelli: þú ert áfram félagi.",
   "up.go": "Já, sendið mér tölvupóst um herferðina",
-  "up.no": "Nei takk, enginn tölvupóstur"
+  "up.no": "Nei takk, enginn tölvupóstur",
+  "b.card": "Búa til kortið mitt",
+  "foot.articles": "Greinar",
+  "foot.help": "Hjálpaðu herferðinni",
+  "foot.donate": "Styðja rekstrarkostnað"
 }

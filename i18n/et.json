@@ -141,5 +141,9 @@
   "up.h": "Kas soovid ka kampaania e-kirju?",
   "up.p": "Sa oled liige ja sinu täht on kaardil. Me ei kirjuta sulle. Kui soovid, saadame sulle ka kampaania uudiseid e-postiga umbes iga kahe nädala tagant (tasuta). Tellimuse saab lõpetada ühe klõpsuga: liikmeks jääd sa edasi.",
   "up.go": "Jah, saatke mulle kampaania e-kirju",
-  "up.no": "Ei aitäh, e-kirju ei soovi"
+  "up.no": "Ei aitäh, e-kirju ei soovi",
+  "b.card": "Tee minu kaart",
+  "foot.articles": "Artiklid",
+  "foot.help": "Aita kampaaniat",
+  "foot.donate": "Toeta jooksvaid kulusid"
 }
