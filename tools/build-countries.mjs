@@ -188,21 +188,23 @@ function countryPage([cc, slug, , lang, meps]) {
       <p class="kicker">${d['join.kicker']}</p>
       <h2 class="big">${d['join.h']}</h2>
       <p>${d['join.p']}</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>${d['f.name']}</span><input id="j-name" name="name" autocomplete="given-name" placeholder="${esc(d['f.namePh'])}"></label>
         <label class="req"><span>${d['f.email']}</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">${d['f.why']}</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">${d['f.consent']}</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>${d['f.emailQ']}</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>${d['f.emailsYes']}</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>${d['f.emailsNo']}</span></label>
           </div>
           <p class="why">${d['f.emailsNote']}</p>
+          <p class="why">${d['f.emailsWhy']}</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>${d['f.member']}</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">${d['f.pick']}</p>
         <p class="why member-hint" id="memberNote" hidden>${d['f.memberNote']}</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -218,6 +220,7 @@ function countryPage([cc, slug, , lang, meps]) {
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">${d['b.copy']}</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">${d['b.again']}</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

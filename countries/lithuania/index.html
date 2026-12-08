@@ -127,21 +127,23 @@
       <p class="kicker">Prisijunk prie kampanijos</p>
       <h2 class="big">Tapkite <em>nariu.</em></h2>
       <p>Dvylika žvaigždžių niekada nebuvo skaičiavimas. Tai išbaigtumo pažadas. Pasirašyk, kad jis būtų įvykdytas, ir stebėk, kaip tavo žvaigždė prisijungia prie dangaus.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Vardas (nebūtina)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Gabija"></label>
         <label class="req"><span>El. paštas</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Kodėl jūsų el. paštas? Kiekvienas narys yra tikras žmogus, todėl prašome vieno el. pašto vienam nariui. Kampanijos el. laiškai yra jūsų pasirinkimas žemiau.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei žemiau pasirinksite kampanijos el. laiškus, rašyti jums apie ją. Niekada jų neteikiame kitiems ir neparduodame.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Kampanijos el. laiškai</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Siųskite man kampanijos el. laiškus</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Be el. laiškų</span></label>
           </div>
           <p class="why">Retkarčiais naujienos. Atsisakyti galite bet kada.</p>
+          <p class="why">Jūsų el. pašto adresas mums reikalingas ir pasirinkus „Be el. laiškų“. Jį naudojame tik tam, kad kiekvienas žmogus turėtų vieną žvaigždę, ir šalinimo nuorodoms siųsti. Kampanijos el. laiškų negausite, nebent juos pasirinksite.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Norėdami tęsti, pasirinkite el. laiškų variantą.</p>
         <p class="why member-hint" id="memberNote" hidden>Jūsų narystė uždeda jūsų žvaigždę žemėlapyje.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopijuoti nuorodą</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Užregistruoti dar ką nors</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

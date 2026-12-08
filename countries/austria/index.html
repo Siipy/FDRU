@@ -127,21 +127,23 @@
       <p class="kicker">Mach mit</p>
       <h2 class="big">Werde <em>Mitglied.</em></h2>
       <p>Zwölf Sterne waren nie eine Zählung. Sie sind ein Versprechen von Vollständigkeit. Setz deinen Namen darunter, es einzulösen, und sieh zu, wie dein Stern am Himmel aufgeht.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Vorname (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Lena"></label>
         <label class="req"><span>E-Mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Warum deine E-Mail? Jedes Mitglied ist ein echter Mensch, deshalb bitten wir um eine E-Mail pro Mitglied. E-Mails zur Kampagne sind deine Entscheidung unten.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du unten E-Mails zur Kampagne wählst, um dir solche zu schicken. Wir geben sie nie weiter und verkaufen sie nie.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>E-Mails zur Kampagne</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Schickt mir E-Mails zur Kampagne</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Keine E-Mails</span></label>
           </div>
           <p class="why">Gelegentliche Neuigkeiten. Jederzeit abbestellbar.</p>
+          <p class="why">Deine E-Mail brauchen wir auch, wenn du „Keine E-Mails“ wählst. Sie dient nur dazu, einen Stern pro Person zu sichern und Links zum Entfernen zu senden. E-Mails zur Kampagne bekommst du nur, wenn du sie wählst.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Wähle eine E-Mail-Option, um fortzufahren.</p>
         <p class="why member-hint" id="memberNote" hidden>Mit deiner Mitgliedschaft kommt dein Stern auf die Karte.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Link kopieren</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Noch jemanden eintragen</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă mai jos alegi e-mailurile campaniei, pentru a-ți scrie despre ea. Nu le partajăm și nu le vindem niciodată.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-mailurile campaniei</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Trimiteți-mi e-mailurile campaniei</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Fără e-mailuri</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Noutăți ocazionale. Te poți dezabona oricând.</p>
+          <p class="why" data-i="f.emailsWhy">Avem nevoie de e-mailul tău și dacă alegi „Fără e-mailuri”. Îl folosim doar ca să păstrăm o stea pe persoană și ca să trimitem linkuri de eliminare. Nu primești e-mailuri despre campanie decât dacă le alegi tu.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Devino membru (gratuit)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Devino membru (gratuit)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Alege o opțiune pentru e-mail ca să continui.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Calitatea de membru îți pune steaua pe hartă.</p>
         <p class="form-msg" aria-live="polite"></p>

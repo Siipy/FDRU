@@ -127,21 +127,23 @@
       <p class="kicker">Junta-te à campanha</p>
       <h2 class="big">Torna-te <em>membro.</em></h2>
       <p>As doze estrelas nunca foram uma contagem. São uma promessa de plenitude. Dá o teu nome para a cumprir e vê a tua estrela juntar-se ao céu.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Nome próprio (opcional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Inês"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Porquê o teu e-mail? Cada membro é uma pessoa real, por isso pedimos um e-mail por membro. Os e-mails da campanha são escolha tua, mais abaixo.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Aderir regista o teu apoio a uma causa política, o que são dados pessoais sensíveis. Usamo-los apenas para pôr a tua estrela no mapa e, se abaixo escolheres os e-mails da campanha, para te escrever sobre ela. Nunca os partilhamos nem vendemos.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>E-mails da campanha</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Enviem-me os e-mails da campanha</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Sem e-mails</span></label>
           </div>
           <p class="why">Novidades ocasionais. Podes cancelar quando quiseres.</p>
+          <p class="why">Precisamos do teu e-mail mesmo que escolhas «Sem e-mails». Só o usamos para manter uma estrela por pessoa e para enviar ligações de remoção. Não recebes e-mails da campanha, a não ser que os escolhas.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Tornar-me membro (grátis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Tornar-me membro (grátis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Escolhe uma opção de e-mail para continuar.</p>
         <p class="why member-hint" id="memberNote" hidden>A tua adesão põe a tua estrela no mapa.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Copiar link</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Inscrever outra pessoa</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

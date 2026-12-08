@@ -127,21 +127,23 @@
       <p class="kicker">Liity kampanjaan</p>
       <h2 class="big">Liity <em>jäseneksi.</em></h2>
       <p>Kaksitoista tähteä ei koskaan ollut laskelma. Se on lupaus täydellisyydestä. Anna nimesi sen lunastamiseksi ja katso, kun tähtesi syttyy taivaalle.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Etunimi (vapaaehtoinen)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Aino"></label>
         <label class="req"><span>Sähköposti</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Miksi sähköpostisi? Jokainen jäsen on yksi oikea ihminen, joten pyydämme yhden sähköpostin jäsentä kohti. Kampanjan sähköpostit ovat oma valintasi alla.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos valitset alla kampanjan sähköpostit, niiden lähettämiseen. Emme koskaan jaa tai myy sitä.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Kampanjan sähköpostit</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Lähettäkää minulle kampanjan sähköpostit</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Ei sähköposteja</span></label>
           </div>
           <p class="why">Satunnaisia uutisia. Tilauksen voi perua milloin tahansa.</p>
+          <p class="why">Tarvitsemme sähköpostiosoitteesi myös, jos valitset ”Ei sähköposteja”. Käytämme sitä vain siihen, että jokaisella on yksi tähti, ja poistolinkkien lähettämiseen. Kampanjan sähköposteja et saa, ellet valitse niitä.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Liity jäseneksi (ilmainen)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Valitse sähköpostivaihtoehto jatkaaksesi.</p>
         <p class="why member-hint" id="memberNote" hidden>Jäsenyytesi laittaa tähtesi kartalle.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopioi linkki</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Ilmoita joku muu</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

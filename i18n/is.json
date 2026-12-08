@@ -134,6 +134,7 @@
   "f.memberNote": "Með aðildinni kemur stjarnan þín á kortið.",
   "f.pick": "Veldu valkost um tölvupóst til að halda áfram.",
   "f.emailsNote": "Stöku fréttir. Þú getur sagt upp hvenær sem er.",
+  "f.emailsWhy": "Við þurfum netfangið þitt líka ef þú velur „Enginn tölvupóstur“. Það er aðeins notað til að tryggja eina stjörnu á mann og til að senda tengla til að fjarlægja hana. Þú færð engan tölvupóst um herferðina nema þú veljir það sjálf(ur).",
   "f.emailsNo": "Enginn tölvupóstur",
   "f.emailsYes": "Sendið mér tölvupóst um herferðina",
   "f.emailQ": "Tölvupóstur um herferðina",

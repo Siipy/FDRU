@@ -127,21 +127,23 @@
       <p class="kicker">Gå med i kampanjen</p>
       <h2 class="big">Bli <em>medlem.</em></h2>
       <p>Tolv stjärnor var aldrig en räkning. Det är ett löfte om fullbordan. Sätt ditt namn på att infria det, och se din stjärna tändas på himlen.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Förnamn (frivilligt)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Elsa"></label>
         <label class="req"><span>E-post</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Varför din e-postadress? Varje medlem är en riktig människa, så vi ber om en e-postadress per medlem. Mejl om kampanjen är ditt val nedan.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du nedan väljer mejl om kampanjen, för att skriva till dig om den. Vi delar eller säljer dem aldrig.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Mejl om kampanjen</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Skicka mejl om kampanjen till mig</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Inga mejl</span></label>
           </div>
           <p class="why">Då och då nyheter. Du kan avanmäla dig när som helst.</p>
+          <p class="why">Vi behöver din mejladress även om du väljer ”Inga mejl”. Den används bara för att hålla reda på en stjärna per person och för att skicka länkar för att ta bort den. Du får inga mejl om kampanjen om du inte själv väljer det.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Bli medlem (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Välj ett mejlalternativ för att fortsätta.</p>
         <p class="why member-hint" id="memberNote" hidden>Ditt medlemskap sätter din stjärna på kartan.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopiera länk</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Anmäl någon annan</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

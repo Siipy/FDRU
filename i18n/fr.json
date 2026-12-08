@@ -153,6 +153,7 @@
   "f.memberNote": "Votre adhésion place votre étoile sur la carte.",
   "f.pick": "Choisissez une option d'e-mail pour continuer.",
   "f.emailsNote": "Des nouvelles de temps en temps. Désabonnement à tout moment.",
+  "f.emailsWhy": "Nous avons quand même besoin de votre e-mail si vous choisissez « Pas d'e-mails ». Il sert uniquement à garder une étoile par personne et à envoyer des liens de retrait. Vous ne recevez pas d'e-mails de la campagne, sauf si vous les choisissez.",
   "f.emailsNo": "Pas d'e-mails",
   "f.emailsYes": "Envoyez-moi les e-mails de la campagne",
   "f.emailQ": "E-mails de la campagne",

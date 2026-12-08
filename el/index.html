@@ -275,15 +275,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Η εγγραφή καταγράφει τη στήριξή σου σε μια πολιτική υπόθεση, που είναι ευαίσθητα προσωπικά δεδομένα. Τα χρησιμοποιούμε μόνο για να βάλουμε το αστέρι σου στον χάρτη και, αν επιλέξεις παρακάτω email για την καμπάνια, για να σου γράφουμε γι' αυτήν. Δεν τα μοιραζόμαστε ούτε τα πουλάμε ποτέ.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Email για την καμπάνια</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Στείλτε μου email για την καμπάνια</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Χωρίς email</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Περιστασιακά νέα. Διαγραφή όποτε θέλεις.</p>
+          <p class="why" data-i="f.emailsWhy">Χρειαζόμαστε το email σου ακόμη κι αν επιλέξεις «Χωρίς email». Το χρησιμοποιούμε μόνο για να υπάρχει ένα αστέρι ανά άτομο και για να στέλνουμε συνδέσμους αφαίρεσης. Δεν θα λάβεις email για την καμπάνια, εκτός αν τα επιλέξεις.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Γίνε μέλος (δωρεάν)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Γίνε μέλος (δωρεάν)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Επίλεξε μια επιλογή email για να συνεχίσεις.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Η ιδιότητα μέλους βάζει το αστέρι σου στον χάρτη.</p>
         <p class="form-msg" aria-live="polite"></p>

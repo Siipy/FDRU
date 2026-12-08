@@ -127,23 +127,25 @@
       <p class="kicker">Join the campaign</p>
       <h2 class="big">Become a <em>member.</em></h2>
       <p>Twelve stars was never a headcount. It is a promise of completeness. Put your name to finishing it, and watch your star join the sky.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>First name (optional)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Giulia"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why">Why your email? Each member is one real person, so we ask for one email per member. Campaign emails are optional: we send them only if you tick the box below.</p>
+        <p class="why">Why your email? Each member is one real person, so we ask for one email per member. Campaign emails are your choice below.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
-        <p class="consent-notice consent-text" data-terms="2026-12-e">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you tick the box below, to email you about the campaign. We never share or sell it.</p>
-        <fieldset class="emailpick" id="emailPick">
-          <legend>undefined</legend>
+        <p class="consent-notice consent-text" data-terms="2026-12-e">Joining records your support for a political cause, which is sensitive personal data. We use it only to put your star on the map and, if you choose campaign emails below, to write to you about it. We never share or sell it.</p>
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
+          <legend>Campaign emails</legend>
           <div class="seg">
-            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>undefined</span></label>
-            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>undefined</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Send me campaign emails</span></label>
+            <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>No emails</span></label>
           </div>
-          <p class="why">undefined</p>
+          <p class="why">Occasional updates. Unsubscribe any time.</p>
+          <p class="why">We still need your email if you choose no emails. It is used only to keep one star per person and to send removal links, and you get no campaign emails unless you choose them.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
-        <p class="why member-hint" id="memberHint" aria-live="polite">undefined</p>
-        <p class="why member-hint" id="memberNote" hidden>undefined</p>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Become a member (free)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <p class="why member-hint" id="memberHint" aria-live="polite">Choose an email option to continue.</p>
+        <p class="why member-hint" id="memberNote" hidden>Your membership puts your star on the map.</p>
         <p class="form-msg" aria-live="polite"></p>
         <p class="fine">Free. Take your star down any time: <a href="/remove-star.html">remove my star</a>. <a href="/privacy.html">Privacy policy</a>.</p>
       </form>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Copy link</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Sign up someone else</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Dołączenie zapisuje twoje poparcie dla sprawy politycznej, co jest wrażliwą daną osobową. Używamy go tylko, by umieścić twoją gwiazdę na mapie i, jeśli poniżej wybierzesz e-maile o kampanii, by pisać do ciebie o niej. Nigdy go nie udostępniamy ani nie sprzedajemy.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-maile o kampanii</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Wysyłajcie mi e-maile o kampanii</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-maili</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Okazjonalne nowości. Możesz zrezygnować w każdej chwili.</p>
+          <p class="why" data-i="f.emailsWhy">Twój adres e-mail jest nam potrzebny także wtedy, gdy wybierzesz „Bez e-maili”. Używamy go tylko po to, by każda osoba miała jedną gwiazdę, i do wysyłania linków do usunięcia. E-maili o kampanii nie dostaniesz, jeśli ich nie wybierzesz.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Zostań członkiem (bezpłatnie)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Zostań członkiem (bezpłatnie)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Aby kontynuować, wybierz opcję e-maili.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Twoje członkostwo umieszcza twoją gwiazdę na mapie.</p>
         <p class="form-msg" aria-live="polite"></p>

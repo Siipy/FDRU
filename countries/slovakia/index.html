@@ -127,21 +127,23 @@
       <p class="kicker">Pridaj sa ku kampani</p>
       <h2 class="big">Staň sa <em>členom.</em></h2>
       <p>Dvanásť hviezd nikdy nebolo sčítaním. Je to sľub úplnosti. Podpíš sa pod jeho naplnenie a sleduj, ako sa tvoja hviezda pripojí k nebu.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Krstné meno (nepovinné)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Zuzana"></label>
         <label class="req"><span>E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Prečo tvoj e-mail? Každý člen je jeden skutočný človek, preto žiadame jeden e-mail na člena. E-maily o kampani sú tvojou voľbou nižšie.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak nižšie zvolíš e-maily o kampani, na písanie o nej. Nikdy ich nezdieľame ani nepredávame.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>E-maily o kampani</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Posielajte mi e-maily o kampani</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Bez e-mailov</span></label>
           </div>
           <p class="why">Občasné novinky. Odhlásiť sa môžeš kedykoľvek.</p>
+          <p class="why">Tvoj e-mail potrebujeme aj vtedy, keď zvolíš „Bez e-mailov“. Používame ho len na to, aby mal každý človek jednu hviezdu, a na odosielanie odkazov na odstránenie. E-maily o kampani ti nepošleme, ak si ich nezvolíš.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Pre pokračovanie vyber možnosť e-mailov.</p>
         <p class="why member-hint" id="memberNote" hidden>Tvoje členstvo umiestni tvoju hviezdu na mapu.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -157,6 +159,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Kopírovať odkaz</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Prihlásiť niekoho ďalšieho</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Taifeadann bheith linn do thacaíocht do chúis pholaitiúil, rud atá ina shonraí pearsanta íogaire. Úsáidimid iad chun do réalta a chur ar an léarscáil amháin agus, má roghnaíonn tú thíos ríomhphoist an fheachtais, chun scríobh chugat fúithi. Ní roinnimid ná ní dhíolaimid iad choíche.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Ríomhphoist an fheachtais</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Seol ríomhphoist an fheachtais chugam</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Gan ríomhphoist</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Nuacht ó am go chéile. Díliostáil am ar bith.</p>
+          <p class="why" data-i="f.emailsWhy">Teastaíonn do ríomhphost uainn fós má roghnaíonn tú “Gan ríomhphoist”. Úsáidtear é chun réalta amháin an duine a choinneáil agus chun naisc bhainte a sheoladh, agus sin amháin. Ní gheobhaidh tú ríomhphoist an fheachtais mura roghnaíonn tú iad.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Bí i do bhall (saor in aisce)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Bí i do bhall (saor in aisce)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Roghnaigh rogha ríomhphoist chun leanúint ar aghaidh.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Cuireann do bhallraíocht do réalta ar an léarscáil.</p>
         <p class="form-msg" aria-live="polite"></p>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Mit dem Beitritt wird deine Unterstützung für ein politisches Anliegen erfasst, das sind sensible personenbezogene Daten. Wir verwenden sie nur, um deinen Stern auf die Karte zu setzen und, wenn du unten E-Mails zur Kampagne wählst, um dir solche zu schicken. Wir geben sie nie weiter und verkaufen sie nie.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-Mails zur Kampagne</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Schickt mir E-Mails zur Kampagne</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Keine E-Mails</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Gelegentliche Neuigkeiten. Jederzeit abbestellbar.</p>
+          <p class="why" data-i="f.emailsWhy">Deine E-Mail brauchen wir auch, wenn du „Keine E-Mails“ wählst. Sie dient nur dazu, einen Stern pro Person zu sichern und Links zum Entfernen zu senden. E-Mails zur Kampagne bekommst du nur, wenn du sie wählst.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Mitglied werden (kostenlos)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Wähle eine E-Mail-Option, um fortzufahren.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Mit deiner Mitgliedschaft kommt dein Stern auf die Karte.</p>
         <p class="form-msg" aria-live="polite"></p>

@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Pripojením sa zaznamená tvoja podpora politickej veci, čo sú citlivé osobné údaje. Použijeme ich len na umiestnenie tvojej hviezdy na mapu a, ak nižšie zvolíš e-maily o kampani, na písanie o nej. Nikdy ich nezdieľame ani nepredávame.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-maily o kampani</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Posielajte mi e-maily o kampani</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-mailov</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Občasné novinky. Odhlásiť sa môžeš kedykoľvek.</p>
+          <p class="why" data-i="f.emailsWhy">Tvoj e-mail potrebujeme aj vtedy, keď zvolíš „Bez e-mailov“. Používame ho len na to, aby mal každý človek jednu hviezdu, a na odosielanie odkazov na odstránenie. E-maily o kampani ti nepošleme, ak si ich nezvolíš.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Stať sa členom (zadarmo)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Pre pokračovanie vyber možnosť e-mailov.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tvoje členstvo umiestni tvoju hviezdu na mapu.</p>
         <p class="form-msg" aria-live="polite"></p>

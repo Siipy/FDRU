@@ -137,6 +137,7 @@
   "f.memberNote": "Tu membresía pone tu estrella en el mapa.",
   "f.pick": "Elige una opción de correo para continuar.",
   "f.emailsNote": "Novedades ocasionales. Puedes darte de baja cuando quieras.",
+  "f.emailsWhy": "Seguimos necesitando tu correo si eliges «Sin correos». Solo lo usamos para mantener una estrella por persona y para enviar enlaces de retirada. No recibirás correos de la campaña a menos que los elijas.",
   "f.emailsNo": "Sin correos",
   "f.emailsYes": "Quiero recibir correos de la campaña",
   "f.emailQ": "Correos de la campaña",

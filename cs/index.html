@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Připojením se zaznamená tvá podpora politické věci, což jsou citlivé osobní údaje. Použijeme je jen k umístění tvé hvězdy na mapu a, pokud níže zvolíš e-maily o kampani, k zasílání e-mailů o ní. Nikdy je nesdílíme ani neprodáváme.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-maily o kampani</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Posílejte mi e-maily o kampani</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Bez e-mailů</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Občasné novinky. Odhlásit se můžeš kdykoli.</p>
+          <p class="why" data-i="f.emailsWhy">E-mail potřebujeme i tehdy, když zvolíš „Bez e-mailů“. Používáme ho jen k tomu, aby měl každý člověk jednu hvězdu, a k odeslání odkazů pro odstranění. E-maily o kampani ti nepošleme, pokud si je nezvolíš.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Stát se členem (zdarma)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Stát se členem (zdarma)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Pro pokračování vyber možnost e-mailů.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Tvé členství umístí tvou hvězdu na mapu.</p>
         <p class="form-msg" aria-live="polite"></p>

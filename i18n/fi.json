@@ -134,6 +134,7 @@
   "f.memberNote": "Jäsenyytesi laittaa tähtesi kartalle.",
   "f.pick": "Valitse sähköpostivaihtoehto jatkaaksesi.",
   "f.emailsNote": "Satunnaisia uutisia. Tilauksen voi perua milloin tahansa.",
+  "f.emailsWhy": "Tarvitsemme sähköpostiosoitteesi myös, jos valitset ”Ei sähköposteja”. Käytämme sitä vain siihen, että jokaisella on yksi tähti, ja poistolinkkien lähettämiseen. Kampanjan sähköposteja et saa, ellet valitse niitä.",
   "f.emailsNo": "Ei sähköposteja",
   "f.emailsYes": "Lähettäkää minulle kampanjan sähköpostit",
   "f.emailQ": "Kampanjan sähköpostit",

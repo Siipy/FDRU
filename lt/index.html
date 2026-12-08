@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Prisijungus užfiksuojama jūsų parama politiniam tikslui, tai yra jautrūs asmens duomenys. Naudojame juos tik jūsų žvaigždei uždėti žemėlapyje ir, jei žemiau pasirinksite kampanijos el. laiškus, rašyti jums apie ją. Niekada jų neteikiame kitiems ir neparduodame.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">Kampanijos el. laiškai</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Siųskite man kampanijos el. laiškus</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Be el. laiškų</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Retkarčiais naujienos. Atsisakyti galite bet kada.</p>
+          <p class="why" data-i="f.emailsWhy">Jūsų el. pašto adresas mums reikalingas ir pasirinkus „Be el. laiškų“. Jį naudojame tik tam, kad kiekvienas žmogus turėtų vieną žvaigždę, ir šalinimo nuorodoms siųsti. Kampanijos el. laiškų negausite, nebent juos pasirinksite.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Tapti nariu (nemokama)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Norėdami tęsti, pasirinkite el. laiškų variantą.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Jūsų narystė uždeda jūsų žvaigždę žemėlapyje.</p>
         <p class="form-msg" aria-live="polite"></p>

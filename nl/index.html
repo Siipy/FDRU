@@ -274,15 +274,16 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Door mee te doen leggen we je steun voor een politieke zaak vast, en dat zijn gevoelige persoonsgegevens. We gebruiken ze alleen om je ster op de kaart te zetten en, als je hieronder e-mails over de campagne kiest, om je erover te mailen. We delen of verkopen ze nooit.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend data-i="f.emailQ">E-mails over de campagne</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span data-i="f.emailsYes">Stuur me e-mails over de campagne</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span data-i="f.emailsNo">Geen e-mails</span></label>
           </div>
           <p class="why" data-i="f.emailsNote">Af en toe nieuws. Altijd uitschrijven mogelijk.</p>
+          <p class="why" data-i="f.emailsWhy">We hebben je e-mailadres ook nodig als je „Geen e-mails” kiest. We gebruiken het alleen om één ster per persoon te houden en om verwijderlinks te sturen. Je krijgt geen e-mails over de campagne, tenzij je daar zelf voor kiest.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span data-i="f.member">Word lid (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span data-i="f.member">Word lid (gratis)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite" data-i="f.pick">Kies een e-mailoptie om door te gaan.</p>
         <p class="why member-hint" id="memberNote" hidden data-i="f.memberNote">Met je lidmaatschap komt je ster op de kaart.</p>
         <p class="form-msg" aria-live="polite"></p>

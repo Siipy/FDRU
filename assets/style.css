@@ -306,6 +306,9 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
 .seg-opt input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .seg-opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
 .emailpick.err .seg-opt span{border-color:#FF8A7A}
+.emailpick:focus{outline:none}
+.emailpick.err:focus{outline:2px solid #FF8A7A;outline-offset:8px;border-radius:14px}
+.emailpick.err~.member-hint:not([hidden]){color:#FFB3A8}
 .member-hint[hidden]{display:none}
 .submit-member:disabled{opacity:.45;cursor:not-allowed}
 /* one membership button, enabled once an email option is chosen */

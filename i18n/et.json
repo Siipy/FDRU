@@ -134,6 +134,7 @@
   "f.memberNote": "Sinu liikmelisus paneb sinu tähe kaardile.",
   "f.pick": "Jätkamiseks vali e-kirjade valik.",
   "f.emailsNote": "Aeg-ajalt uudiseid. Tellimuse saab igal ajal lõpetada.",
+  "f.emailsWhy": "Sinu e-posti aadressi on meil vaja ka siis, kui valid „Ilma e-kirjadeta“. Kasutame seda ainult selleks, et igaühel oleks üks täht, ja eemaldamislinkide saatmiseks. Kampaania e-kirju sa ei saa, kui sa neid ise ei vali.",
   "f.emailsNo": "Ilma e-kirjadeta",
   "f.emailsYes": "Saatke mulle kampaania e-kirju",
   "f.emailQ": "Kampaania e-kirjad",

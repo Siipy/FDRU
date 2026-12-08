@@ -128,21 +128,23 @@
       <p class="kicker">Γίνε μέρος της εκστρατείας</p>
       <h2 class="big">Γίνε <em>μέλος.</em></h2>
       <p>Τα δώδεκα αστέρια δεν ήταν ποτέ καταμέτρηση. Είναι μια υπόσχεση πληρότητας. Βάλε την υπογραφή σου για να εκπληρωθεί και δες το αστέρι σου να ανεβαίνει στον ουρανό.</p>
+      <p class="invited" id="invited" hidden><svg aria-hidden="true"><use href="#star"/></svg><span></span></p>
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span>Όνομα (προαιρετικό)</span><input id="j-name" name="name" autocomplete="given-name" placeholder="Ελένη"></label>
         <label class="req"><span>Email</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
         <p class="why">Γιατί το email σου; Κάθε μέλος είναι ένας πραγματικός άνθρωπος, γι' αυτό ζητάμε ένα email ανά μέλος. Τα email της καμπάνιας είναι δική σου επιλογή παρακάτω.</p>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e">Η εγγραφή καταγράφει τη στήριξή σου σε μια πολιτική υπόθεση, που είναι ευαίσθητα προσωπικά δεδομένα. Τα χρησιμοποιούμε μόνο για να βάλουμε το αστέρι σου στον χάρτη και, αν επιλέξεις παρακάτω email για την καμπάνια, για να σου γράφουμε γι' αυτήν. Δεν τα μοιραζόμαστε ούτε τα πουλάμε ποτέ.</p>
-        <fieldset class="emailpick" id="emailPick">
+        <fieldset class="emailpick" id="emailPick" tabindex="-1" aria-describedby="memberHint">
           <legend>Email για την καμπάνια</legend>
           <div class="seg">
             <label class="seg-opt"><input type="radio" name="emailchoice" value="yes"><span>Στείλτε μου email για την καμπάνια</span></label>
             <label class="seg-opt"><input type="radio" name="emailchoice" value="no"><span>Χωρίς email</span></label>
           </div>
           <p class="why">Περιστασιακά νέα. Διαγραφή όποτε θέλεις.</p>
+          <p class="why">Χρειαζόμαστε το email σου ακόμη κι αν επιλέξεις «Χωρίς email». Το χρησιμοποιούμε μόνο για να υπάρχει ένα αστέρι ανά άτομο και για να στέλνουμε συνδέσμους αφαίρεσης. Δεν θα λάβεις email για την καμπάνια, εκτός αν τα επιλέξεις.</p>
         </fieldset>
-        <button class="submit submit-member" type="submit" disabled aria-describedby="memberHint"><span>Γίνε μέλος (δωρεάν)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
+        <button class="submit submit-member" type="submit" aria-describedby="memberHint"><span>Γίνε μέλος (δωρεάν)</span><svg aria-hidden="true"><use href="#star"/></svg></button>
         <p class="why member-hint" id="memberHint" aria-live="polite">Επίλεξε μια επιλογή email για να συνεχίσεις.</p>
         <p class="why member-hint" id="memberNote" hidden>Η ιδιότητα μέλους βάζει το αστέρι σου στον χάρτη.</p>
         <p class="form-msg" aria-live="polite"></p>
@@ -158,6 +160,7 @@
           <button class="btn" type="button" id="copyBtn" data-track="Share" data-track-method="copy link">Αντιγραφή συνδέσμου</button>
           <button class="btn again" type="button" id="againBtn" data-track="Sign up someone else">Εγγραφή κάποιου άλλου</button>
         </div>
+        <p class="invite-note" id="inviteNote" hidden></p>
       </div>
     </div>
   </section>
