@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Aký ste federalista?",
+    "intro": "Desať tvrdení o tom, ako by mala byť Európa spravovaná. Povedzte, nakoľko s každým súhlasíte. Správne odpovede neexistujú a vaše odpovede nikto nevidí: zostávajú vo vašom prehliadači.",
+    "start": "Začať kvíz",
+    "time": "Približne dve minúty",
+    "of": "{n} z {total}",
+    "agree5": "Rozhodne súhlasím",
+    "agree4": "Súhlasím",
+    "agree3": "Neutrálne",
+    "agree2": "Nesúhlasím",
+    "agree1": "Rozhodne nesúhlasím",
+    "skip": "Neviem, preskočiť",
+    "skipped": "Preskočené",
+    "back": "Späť",
+    "fact": "Čo hovoria pravidlá dnes",
+    "source": "Zdroj",
+    "resultKicker": "Váš výsledok",
+    "resultLine": "Ste federalista na {pct} %",
+    "resultSkipped": "Preskočili ste {n} z {total} tvrdení, výsledok preto vychádza z ostatných.",
+    "tooFew": "Preskočili ste príliš veľa tvrdení na to, aby bol výsledok spravodlivý. Skúste to znova a odpovedzte aspoň na päť.",
+    "scale": "Od 0 % (rozhodnutia zostávajú národným vládam) do 100 % (rozhodnutia prechádzajú na európske inštitúcie).",
+    "howScored": "Ako sa to počíta",
+    "howScoredText": "Každá odpoveď dostane 0 až 4 body vo federálnom smere. Štyri z desiatich tvrdení sú zámerne formulované opačne, aby súhlas so všetkým skóre nezvyšoval. Vaše skóre je súčet ako percento z maxima, ktoré ste mohli získať pri tvrdeniach, na ktoré ste odpovedali.",
+    "yourAnswers": "Vaše odpovede a argumenty druhej strany",
+    "otherSide": "Najlepší argument druhej strany",
+    "youSaid": "Odpovedali ste",
+    "shareH": "Zdieľajte svoj výsledok",
+    "shareText": "Som federalista na {pct} %. A vy?",
+    "shareImage": "Zdieľať ako obrázok",
+    "shareLink": "Kopírovať odkaz",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Odkaz skopírovaný",
+    "downloaded": "Obrázok uložený",
+    "retake": "Urobiť kvíz znova",
+    "friend": "Kamarát mal {pct} %. Kde ste vy?",
+    "ctaH": "Chcete Európu, kde rozhodujú občania?",
+    "ctaP": "Federalise Europe je nezávislá občianska kampaň za demokratickú a federálnu Európu. Stať sa členom trvá desať sekúnd.",
+    "ctaBtn": "Stať sa členom",
+    "whoH": "Kto vytvoril tento kvíz",
+    "whoText": "Federalise Europe je kampaň za federálnu Európu, takže máme svoj názor. Tvrdenia sme napísali tak, aby boli spravodlivé voči obom stranám, a každé uvádza aj so zdrojom, čo hovoria pravidlá dnes. Ak si myslíte, že je tvrdenie zaujaté alebo že fakt nie je správny, napíšte nám na hello@federalise.eu a opravíme to.",
+    "loadError": "Kvíz sa nepodarilo načítať. Obnovte stránku.",
+    "bands": [
+      { "max": 20, "name": "Rozhodne národný", "text": "Chcete, aby rozhodnutia zostali národným vládam a parlamentom, a nechcete Bruselu dávať ďalšie právomoci." },
+      { "max": 40, "name": "Skôr národný", "text": "Uprednostňujete, aby väčšina moci zostala doma, s európskou spoluprácou tam, kde ju štáty samy zvolia." },
+      { "max": 60, "name": "Uprostred", "text": "Vidíte argumenty na oboch stranách. Niečo funguje najlepšie spoločne, iné bližšie k domovu." },
+      { "max": 80, "name": "Skôr federálny", "text": "Myslíte si, že by Európa mala vedieť v zásadných veciach konať ako celok, s jasnejšou demokratickou kontrolou." },
+      { "max": 100, "name": "Rozhodne federálny", "text": "Chcete, aby bola Európa riadená ako jedna demokracia a národné veto nahradilo hlasovanie." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "V zahraničnej politike a pri sankciách by mala EÚ rozhodovať väčšinovo, aj keď vláda niektorej krajiny nesúhlasí.",
+      "reverse": false,
+      "fact": "Dnes tieto rozhodnutia vyžadujú súhlas všetkých 27 vlád (jednomyseľnosť), takže ich môže zablokovať ktorákoľvek. Väčšina ostatných právnych predpisov EÚ sa prijíma kvalifikovanou väčšinou: aspoň 55 % štátov zastupujúcich aspoň 65 % obyvateľov EÚ.",
+      "source": { "label": "Čl. 24 a 31 ZEÚ; čl. 16 ZEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Zahraničná politika krajiny súvisí s jej bezpečnosťou a históriou. Vláda prehlasovaná v otázke sankcií alebo vojny by mohla byť nútená podporiť politiku, ktorú jej voliči odmietajú, a to by mohlo rozbiť úniu."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Každá krajina by si mala ponechať právo veta nad daňovými pravidlami celej EÚ.",
+      "reverse": true,
+      "fact": "Daňové pravidlá EÚ, napríklad harmonizácia DPH, dnes vyžadujú jednomyseľnosť. Krajiny si stále samy určujú sadzby dane z príjmu a z podnikania, ak sa všetky nedohodnú na zmene.",
+      "source": { "label": "Čl. 113 a 115 ZFEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Z daní krajina platí školy, nemocnice a dôchodky. Voliči čakajú, že o nich rozhodne ich vlastný parlament, a daňová konkurencia drží vlády pri zemi."
+    },
+    {
+      "id": "defence",
+      "text": "Obrana by mala zostať národnou zodpovednosťou a štáty by spolupracovali, len keď sa tak rozhodnú.",
+      "reverse": true,
+      "fact": "EÚ nemá stálu armádu. 23 z 27 členských štátov je v NATO a o obrane sa rozhoduje štát od štátu; krajiny EÚ môžu dobrovoľne spolupracovať na obranných projektoch.",
+      "source": { "label": "Čl. 42 ZEÚ; zoznam členov NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Poslať mladých ľudí do boja je najvážnejšie rozhodnutie, aké štát robí. Mnohí tvrdia, že by malo závisieť len od národného parlamentu, a NATO už kolektívnu obranu zabezpečuje."
+    },
+    {
+      "id": "commission-president",
+      "text": "Šéf výkonnej moci EÚ, predseda Komisie, by mal byť zvolený demokraticky, priamo voličmi alebo zvoleným Európskym parlamentom, a nie vybraný národnými lídrami.",
+      "reverse": false,
+      "fact": "Dnes predsedu Komisie navrhujú národní lídri v Európskej rade a Európsky parlament ho schvaľuje alebo odmieta. Voliči ho priamo nevolia.",
+      "source": { "label": "Čl. 17 ZEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Národní lídri sú sami volení a ich slovo drží Komisiu zodpovednú krajinám, ktoré musia jej rozhodnutia vykonávať. Predseda zvolený parlamentom alebo celoeurópskym hlasovaním by mohol byť s nimi v konflikte alebo by bol menej zodpovedný menším krajinám."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Európsky parlament by mal vedieť sám navrhovať zákony, tak ako národné parlamenty.",
+      "reverse": false,
+      "fact": "Iba Európska komisia môže formálne navrhovať právne predpisy EÚ. Parlament a Rada ju o to môžu požiadať, ale návrh samy napísať nemôžu.",
+      "source": { "label": "Čl. 17 ZEÚ; čl. 225 ZFEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Jediný orgán navrhujúci zákony ich udržiava súdržné a zamerané na celú úniu. Mnohým parlamentom s 700 ľuďmi by bolo ťažké pripraviť vyvážené predpisy."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Rozhodnutia by sa mali prijímať na národnej úrovni, kedykoľvek je to možné, aj keď potom EÚ menej rieši problémy presahujúce hranice, ako je klíma alebo migrácia.",
+      "reverse": true,
+      "fact": "Zásada subsidiarity EÚ už hovorí, že EÚ má konať len tam, kde ciele nemôžu samotné členské štáty dosiahnuť dostatočne.",
+      "source": { "label": "Čl. 5 ZEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problémy presahujúce hranice nevyrieši jedna krajina sama a 27 oddelených pravidiel znamená medzery a oneskorenia. Spoločný postup býva často jedinou cestou k výsledku."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EÚ by mala môcť vyberať vlastné dane namiesto toho, aby sa spoliehala hlavne na platby národných vlád.",
+      "reverse": false,
+      "fact": "Rozpočet EÚ tvorí približne 1 % spoločnej ekonomiky EÚ. Financujú ho clá, podiel na DPH, poplatok z plastov a príspevky národných vlád. Zmena financovania vyžaduje súhlas všetkých 27 vlád a národnú ratifikáciu.",
+      "source": { "label": "Rozpočet EÚ: odkiaľ pochádzajú peniaze", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Zdaňovanie občanov je jadrom štátnej moci. Bez národných vlád, ktoré kontrolujú peniaze, voliči strácajú možnosť volať niekoho na zodpovednosť za to, ako sa míňajú."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Vlastná ústava a súdy krajiny by mali mať vždy posledné slovo nad právom EÚ.",
+      "reverse": true,
+      "fact": "Súdny dvor EÚ od roku 1964 judikuje, že právo EÚ má prednosť pred vnútroštátnym právom. Niektoré národné ústavné súdy to prijímajú len v určitých medziach.",
+      "source": { "label": "Costa proti ENEL (1964), vec 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Ak možno vnútroštátne právo prebiť, kedykoľvek to právo EÚ hovorí inak, ústavy občanov strácajú zmysel. Posledné slovo by mal mať ľud a súdy, ktoré si voliči zvolili."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Zmena zmlúv EÚ by mala vyžadovať súhlas väčšiny, nie každej jednej krajiny.",
+      "reverse": false,
+      "fact": "Zmena zmlúv dnes vyžaduje súhlas všetkých vlád a potom ratifikáciu v každej krajine, niekedy referendom.",
+      "source": { "label": "Čl. 48 ZEÚ", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Zmluvy sú dohoda, ku ktorej pristúpila každá krajina. Ak by ich mohla prepísať väčšina, mohli by sa krajine, ktorá nikdy nesúhlasila, vnútiť zmeny a ona by nemala inú cestu ako odísť."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Každá nová európska ústava by mala vznikať za priamej účasti občanov, nielen vlád.",
+      "reverse": false,
+      "fact": "Konferencia o budúcnosti Európy v rokoch 2021 až 2022 spojila občanov a politikov a vypracovala 49 návrhov. Akúkoľvek zmenu zmlúv však stále musia dohodnúť vlády.",
+      "source": { "label": "Konferencia o budúcnosti Európy, záverečná správa", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Zvolené vlády a parlamenty už občanov zastupujú a ústavy dlho písali práve ony. Občianske zhromaždenie je ťažké urobiť skutočne reprezentatívnym a mohlo by zvolené orgány spomaliť alebo obísť."
+    }
+  ]
+}
