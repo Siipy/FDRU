@@ -271,6 +271,7 @@ footer{padding:clamp(60px,12vh,120px) var(--pad) 40px;border-top:1px solid var(-
   .tl-dot{left:8px;top:.5em}
   .tl-year{text-align:left;padding:0 0 12px;font-size:44px}
   .tl-body{padding-left:0}
+  .tl-body h3{overflow-wrap:anywhere;hyphens:auto}
   .ask-list li{grid-template-columns:1fr;gap:14px 0}
   .ask-n{font-size:44px;-webkit-text-stroke-width:1.2px}
   .join{padding-top:40svh;align-content:start}
@@ -576,3 +577,6 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .ask input{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
 .unsub .btn+.btn,.unsub p+p .btn{margin-top:0}
 .choice .submit svg{flex:none}
+
+/* visually hidden text (used by the language switcher on every page) */
+.sr-only{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
