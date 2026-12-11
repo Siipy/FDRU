@@ -182,5 +182,6 @@
   "js.refBad": "Šo vārdu nevar izmantot. Izmantojiet 2 līdz 24 burtus vai ciparus, bez saitēm.",
   "js.refErr": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
   "js.upDone": "Gatavs: jūs saņemsiet mūsu kampaņas e-pastus. Paldies.",
-  "js.upConfirm": "Gandrīz gatavs: mēs nosūtījām jums saiti pa e-pastu. Noklikšķiniet uz tās, lai apstiprinātu dalību."
+  "js.upConfirm": "Gandrīz gatavs: mēs nosūtījām jums saiti pa e-pastu. Noklikšķiniet uz tās, lai apstiprinātu dalību.",
+  "explore.quiz.href": "/lv/quiz/"
 }

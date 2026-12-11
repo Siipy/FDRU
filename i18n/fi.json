@@ -182,5 +182,6 @@
   "js.refBad": "Tätä nimeä ei voi käyttää. Käytä 2–24 kirjainta tai numeroa, ei linkkejä.",
   "js.refErr": "Jokin meni pieleen. Yritä uudelleen.",
   "js.upDone": "Valmis: saat kampanjamme sähköpostit. Kiitos.",
-  "js.upConfirm": "Melkein valmis: lähetimme sinulle linkin sähköpostilla. Vahvista jäsenyytesi napsauttamalla sitä."
+  "js.upConfirm": "Melkein valmis: lähetimme sinulle linkin sähköpostilla. Vahvista jäsenyytesi napsauttamalla sitä.",
+  "explore.quiz.href": "/fi/quiz/"
 }

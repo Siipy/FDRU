@@ -182,5 +182,6 @@
   "js.refBad": "To se ime ne može koristiti. Upotrijebite 2 do 24 slova ili znamenki, bez poveznica.",
   "js.refErr": "Nešto je pošlo po zlu. Pokušajte ponovno.",
   "js.upDone": "Gotovo: primat ćete e-poštu naše kampanje. Hvala.",
-  "js.upConfirm": "Skoro gotovo: poslali smo vam poveznicu e-poštom. Kliknite je kako biste potvrdili članstvo."
+  "js.upConfirm": "Skoro gotovo: poslali smo vam poveznicu e-poštom. Kliknite je kako biste potvrdili članstvo.",
+  "explore.quiz.href": "/hr/quiz/"
 }

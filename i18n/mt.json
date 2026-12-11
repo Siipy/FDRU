@@ -182,5 +182,6 @@
   "js.refBad": "Dak l-isem ma jistax jintuża. Uża minn 2 sa 24 ittra jew ċifra, mingħajr links.",
   "js.refErr": "Xi ħaġa marret ħażin. Erġa' pprova.",
   "js.upDone": "Lest: se tirċievi l-emails tal-kampanja tagħna. Grazzi.",
-  "js.upConfirm": "Kważi lesta: bgħatnielek link bl-email. Ikklikkja fuqu biex tikkonferma s-sħubija tiegħek."
+  "js.upConfirm": "Kważi lesta: bgħatnielek link bl-email. Ikklikkja fuqu biex tikkonferma s-sħubija tiegħek.",
+  "explore.quiz.href": "/mt/quiz/"
 }

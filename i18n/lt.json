@@ -182,5 +182,6 @@
   "js.refBad": "Šio vardo naudoti negalima. Naudokite 2–24 raides ar skaitmenis, be nuorodų.",
   "js.refErr": "Kažkas nepavyko. Bandykite dar kartą.",
   "js.upDone": "Atlikta: gausite mūsų kampanijos laiškus. Ačiū.",
-  "js.upConfirm": "Beveik baigta: el. paštu išsiuntėme nuorodą. Spustelėkite ją, kad patvirtintumėte narystę."
+  "js.upConfirm": "Beveik baigta: el. paštu išsiuntėme nuorodą. Spustelėkite ją, kad patvirtintumėte narystę.",
+  "explore.quiz.href": "/lt/quiz/"
 }

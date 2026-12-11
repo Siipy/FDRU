@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Sa federalist je?",
+    "intro": "Dhjetë pohime se si duhet qeverisur Evropa. Thuaj sa pajtohesh me secilin. Nuk ka përgjigje të sakta dhe askush nuk i sheh përgjigjet e tua: ato mbeten në shfletuesin tënd.",
+    "start": "Fillo kuizin",
+    "time": "Rreth dy minuta",
+    "of": "{n} nga {total}",
+    "agree5": "Pajtohem plotësisht",
+    "agree4": "Pajtohem",
+    "agree3": "Neutral",
+    "agree2": "Nuk pajtohem",
+    "agree1": "Nuk pajtohem aspak",
+    "skip": "S'e di, kapërce",
+    "skipped": "Kapërcyer",
+    "back": "Prapa",
+    "fact": "Çfarë thonë rregullat sot",
+    "source": "Burimi",
+    "resultKicker": "Rezultati yt",
+    "resultLine": "Ti je {pct}% federalist",
+    "resultSkipped": "Kapërcove {n} nga {total} pohime, ndaj rezultati bazohet te të tjerat.",
+    "tooFew": "Kapërcove shumë pohime për një rezultat të drejtë. Provo përsëri dhe përgjigju të paktën pesë.",
+    "scale": "Nga 0% (vendimet mbeten te qeveritë kombëtare) deri në 100% (vendimet kalojnë te institucionet evropiane).",
+    "howScored": "Si llogaritet",
+    "howScoredText": "Çdo përgjigje merr nga 0 deri në 4 pikë në drejtimin federal. Katër nga dhjetë pohimet janë formuluar qëllimisht në të kundërt, që të pajtuarit me gjithçka të mos e rrisë rezultatin. Rezultati yt është totali si përqindje e maksimumit që mund të merrje te pohimet që iu përgjigje.",
+    "yourAnswers": "Përgjigjet e tua dhe argumenti i palës tjetër",
+    "otherSide": "Argumenti më i mirë i palës tjetër",
+    "youSaid": "Ti the",
+    "shareH": "Ndaje rezultatin tënd",
+    "shareText": "Jam {pct}% federalist. Ti sa federalist je?",
+    "shareImage": "Ndaje si foto",
+    "shareLink": "Kopjo lidhjen",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Lidhja u kopjua",
+    "downloaded": "Fotoja u ruajt",
+    "retake": "Bëje përsëri",
+    "friend": "Një mik arriti {pct}%. Ti ku je?",
+    "ctaH": "Do një Evropë ku vendosin qytetarët?",
+    "ctaP": "Federalise Europe është një fushatë qytetare e pavarur për një Evropë demokratike e federale. Të bëhesh anëtar zgjat dhjetë sekonda.",
+    "ctaBtn": "Bëhu anëtar",
+    "whoH": "Kush e bëri këtë kuiz",
+    "whoText": "Federalise Europe është një fushatë për një Evropë federale, ndaj kemi një këndvështrim. Pohimet i kemi shkruar që të jenë të drejta për të dyja palët, dhe secili tregon me burim çfarë thonë rregullat sot. Nëse mendon se një pohim është i anshëm ose një fakt është i gabuar, na shkruaj te hello@federalise.eu dhe do ta ndreqim.",
+    "loadError": "Kuizi nuk u ngarkua. Rifresko faqen.",
+    "bands": [
+      { "max": 20, "name": "Qartësisht kombëtar", "text": "Do që vendimet të mbeten te qeveritë dhe parlamentet kombëtare dhe je i kujdesshëm për t'i dhënë Brukselit më shumë pushtet." },
+      { "max": 40, "name": "Më shumë kombëtar", "text": "Preferon ta mbash pjesën më të madhe të pushtetit në shtëpi, me bashkëpunim evropian aty ku e zgjedhin vendet." },
+      { "max": 60, "name": "Në mes", "text": "Sheh argumente nga të dyja anët. Disa gjëra funksionojnë më mirë së bashku, të tjera më afër shtëpisë." },
+      { "max": 80, "name": "Më shumë federal", "text": "Mendon se Evropa duhet të mund të veprojë si një e vetme në çështjet e mëdha, me kontroll demokratik më të qartë." },
+      { "max": 100, "name": "Qartësisht federal", "text": "Do që Evropa të qeverisej si një demokraci e vetme, me vetot kombëtare të zëvendësuara nga votimi." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Në politikën e jashtme dhe sanksionet, BE duhet të vendosë me shumicë, edhe nëse qeveria e një vendi nuk pajtohet.",
+      "reverse": false,
+      "fact": "Sot këto vendime kërkojnë që të pajtohen të 27 qeveritë (unanimitet), ndaj cilado mund t'i bllokojë. Pjesa më e madhe e ligjeve të tjera të BE miratohen me shumicë të kualifikuar: të paktën 55% e vendeve që përfaqësojnë të paktën 65% të popullsisë së BE.",
+      "source": { "label": "Nenet 24 dhe 31 TBE; neni 16 TBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Politika e jashtme e një vendi lidhet me sigurinë dhe historinë e tij. Një qeveri e mbivotuar për sanksione ose luftë mund të detyrohej të mbështeste një politikë që votuesit e saj e hedhin poshtë, dhe kjo mund ta thyente bashkimin."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Çdo vend duhet ta mbajë vetoin mbi rregullat tatimore në nivel BE.",
+      "reverse": true,
+      "fact": "Rregullat tatimore të BE, si harmonizimi i TVSH-së, sot kërkojnë unanimitet. Vendet ende i caktojnë vetë normat e tatimit mbi të ardhurat dhe mbi kompanitë, përveç nëse pajtohen të gjitha ta ndryshojnë.",
+      "source": { "label": "Nenet 113 dhe 115 TFBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Me tatimet një vend paguan shkollat, spitalet dhe pensionet. Votuesit presin që parlamenti i tyre të vendosë për to, dhe konkurrenca tatimore i mban qeveritë të ndershme."
+    },
+    {
+      "id": "defence",
+      "text": "Mbrojtja duhet të mbetet përgjegjësi kombëtare, me vendet që bashkëpunojnë vetëm kur e zgjedhin.",
+      "reverse": true,
+      "fact": "BE nuk ka ushtri të përhershme. 23 nga 27 shtetet anëtare i përkasin NATO-s dhe mbrojtja vendoset vend pas vendi; vendet e BE mund të bashkëpunojnë në projekte mbrojtjeje me dëshirë.",
+      "source": { "label": "Neni 42 TBE; lista e anëtarëve të NATO-s", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Dërgimi i të rinjve në luftë është vendimi më serioz që merr një shtet. Shumë argumentojnë se duhet t'i përgjigjet vetëm një parlamenti kombëtar, dhe NATO tashmë ofron mbrojtje kolektive."
+    },
+    {
+      "id": "commission-president",
+      "text": "Kreu i ekzekutivit të BE, presidenti i Komisionit, duhet zgjedhur në mënyrë demokratike, drejtpërdrejt nga votuesit ose nga Parlamenti Evropian i zgjedhur, jo të emërohet nga liderët kombëtarë.",
+      "reverse": false,
+      "fact": "Sot liderët kombëtarë në Këshillin Evropian propozojnë presidentin e Komisionit, dhe Parlamenti Evropian e miraton ose e refuzon. Votuesit nuk e zgjedhin drejtpërdrejt.",
+      "source": { "label": "Neni 17 TBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Liderët kombëtarë vetë janë të zgjedhur dhe fjala e tyre e mban Komisionin përgjegjës ndaj vendeve që duhet t'i zbatojnë vendimet e tij. Një president i zgjedhur nga Parlamenti ose me votim në gjithë Evropën mund të përplasej me ta ose të ishte më pak përgjegjës ndaj vendeve më të vogla."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Parlamenti Evropian duhet të mund të propozojë vetë ligje, siç mund t'i propozojnë parlamentet kombëtare.",
+      "reverse": false,
+      "fact": "Vetëm Komisioni Evropian mund të propozojë zyrtarisht ligje të BE. Parlamenti dhe Këshilli mund t'ia kërkojnë këtë, por nuk mund ta shkruajnë vetë propozimin.",
+      "source": { "label": "Neni 17 TBE; neni 225 TFBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Një organ i vetëm që propozon ligje i mban ato koherente dhe të përqendruara te bashkimi në tërësi. Shumë parlamente me 700 vetë do ta kishin të vështirë të hartonin legjislacion të ekuilibruar."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Vendimet duhet të merren në nivel kombëtar kudo që është e mundur, edhe nëse BE bën më pak për probleme që kapërcejnë kufijtë, si klima ose migrimi.",
+      "reverse": true,
+      "fact": "Parimi i subsidiaritetit të BE thotë tashmë se BE duhet të veprojë vetëm aty ku objektivat nuk mund të arrihen mjaftueshëm nga shtetet anëtare vetëm.",
+      "source": { "label": "Neni 5 TBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problemet që kapërcejnë kufijtë nuk mund t'i zgjidhë një vend i vetëm, dhe 27 rregulla të ndara nënkuptojnë boshllëqe dhe vonesa. Veprimi së bashku shpesh është rruga e vetme drejt rezultatit."
+    },
+    {
+      "id": "own-taxes",
+      "text": "BE duhet të mund t'i mbledhë vetë tatimet e veta, në vend që të mbështetet kryesisht te pagesat nga qeveritë kombëtare.",
+      "reverse": false,
+      "fact": "Buxheti i BE është rreth 1% e ekonomisë së kombinuar të BE. Financohet nga detyrimet doganore, një pjesë e TVSH-së, një taksë mbi plastikën dhe kontribute nga qeveritë kombëtare. Ndryshimi i mënyrës së financimit kërkon të 27 qeveritë, plus ratifikim kombëtar.",
+      "source": { "label": "Buxheti i BE: nga vijnë paratë", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Tatimimi i qytetarëve është thelbi i pushtetit të shtetit. Pa qeveritë kombëtare që kontrollojnë paratë, votuesit humbasin aftësinë të kërkojnë llogari nga dikush për mënyrën si shpenzohen."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Kushtetuta dhe gjykatat e vetë një vendi duhet të kenë gjithmonë fjalën e fundit mbi ligjin e BE.",
+      "reverse": true,
+      "fact": "Gjykata e Drejtësisë e BE ka mbajtur që nga 1964 se ligji i BE ka përparësi ndaj ligjit kombëtar. Disa gjykata kushtetuese kombëtare e pranojnë këtë vetëm brenda kufijve.",
+      "source": { "label": "Costa kundër ENEL (1964), çështja 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Nëse ligji kombëtar mund të anashkalohet sa herë që ligji i BE thotë ndryshe, kushtetutat e vetë qytetarëve humbasin kuptimin. Fjala e fundit duhet t'i përkasë popullit dhe gjykatave që zgjodhën votuesit."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Ndryshimi i traktateve të BE duhet të kërkojë miratimin e një shumice, jo të çdo vendi.",
+      "reverse": false,
+      "fact": "Ndryshimi i traktateve sot kërkon që pajtohet çdo qeveri, pastaj çdo vend duhet ta ratifikojë, nganjëherë me referendum.",
+      "source": { "label": "Neni 48 TBE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Traktatet janë marrëveshja në të cilën iu bashkua çdo vend. Nëse një shumicë mund t'i rishkruajë, mund t'i imponoheshin ndryshime një vendi që nuk ka pranuar kurrë, dhe ai vend nuk do të kishte rrugë tjetër përveç largimit."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Çdo kushtetutë e re evropiane duhet hartuar me përfshirjen e drejtpërdrejtë të qytetarëve, jo vetëm të qeverive.",
+      "reverse": false,
+      "fact": "Konferenca për të Ardhmen e Evropës 2021–2022 solli së bashku qytetarë dhe politikanë dhe prodhoi 49 propozime. Çdo ndryshim traktati prapë duhet të bihet dakord nga qeveritë.",
+      "source": { "label": "Konferenca për të Ardhmen e Evropës, raporti përfundimtar", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Qeveritë dhe parlamentet e zgjedhura i përfaqësojnë tashmë qytetarët dhe kushtetutat janë shkruar prej kohësh nga to. Një asamble qytetare është e vështirë të bëhet vërtet përfaqësuese dhe mund t'i ngadalësonte ose t'i anashkalonte organet e zgjedhura."
+    }
+  ]
+}

@@ -182,5 +182,6 @@
   "js.refBad": "Ní féidir an t-ainm sin a úsáid. Úsáid 2 go 24 litir nó digit, gan naisc.",
   "js.refErr": "Chuaigh rud éigin amú. Bain triail eile as.",
   "js.upDone": "Déanta: gheobhaidh tú ríomhphoist ár bhfeachtais. Go raibh maith agat.",
-  "js.upConfirm": "Beagnach ann: sheolamar nasc chugat sa phost. Cliceáil air chun do bhallraíocht a dheimhniú."
+  "js.upConfirm": "Beagnach ann: sheolamar nasc chugat sa phost. Cliceáil air chun do bhallraíocht a dheimhniú.",
+  "explore.quiz.href": "/ga/quiz/"
 }

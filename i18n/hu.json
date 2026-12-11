@@ -182,5 +182,6 @@
   "js.refBad": "Ez a név nem használható. Használj 2–24 betűt vagy számjegyet, linkek nélkül.",
   "js.refErr": "Hiba történt. Kérjük, próbáld újra.",
   "js.upDone": "Kész: megkapod a kampányunk e-mailjeit. Köszönjük.",
-  "js.upConfirm": "Majdnem kész: e-mailben küldtünk egy linket. Kattints rá a tagságod megerősítéséhez."
+  "js.upConfirm": "Majdnem kész: e-mailben küldtünk egy linket. Kattints rá a tagságod megerősítéséhez.",
+  "explore.quiz.href": "/hu/quiz/"
 }

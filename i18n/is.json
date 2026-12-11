@@ -182,5 +182,6 @@
   "js.refBad": "Ekki er hægt að nota þetta nafn. Notaðu 2 til 24 stafi eða tölustafi, engar slóðir.",
   "js.refErr": "Eitthvað fór úrskeiðis. Reyndu aftur.",
   "js.upDone": "Búið: þú færð tölvupósta herferðarinnar. Takk.",
-  "js.upConfirm": "Næstum búið: við sendum þér tengil í tölvupósti. Smelltu á hann til að staðfesta aðild þína."
+  "js.upConfirm": "Næstum búið: við sendum þér tengil í tölvupósti. Smelltu á hann til að staðfesta aðild þína.",
+  "explore.quiz.href": "/is/quiz/"
 }

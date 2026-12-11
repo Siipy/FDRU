@@ -182,5 +182,6 @@
   "js.refBad": "Det namnet går inte att använda. Använd 2 till 24 bokstäver eller siffror, inga länkar.",
   "js.refErr": "Något gick fel. Försök igen.",
   "js.upDone": "Klart: du får kampanjens e-postmeddelanden. Tack.",
-  "js.upConfirm": "Nästan klart: vi har skickat en länk till din e-post. Klicka på den för att bekräfta ditt medlemskap."
+  "js.upConfirm": "Nästan klart: vi har skickat en länk till din e-post. Klicka på den för att bekräfta ditt medlemskap.",
+  "explore.quiz.href": "/sv/quiz/"
 }

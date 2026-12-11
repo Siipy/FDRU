@@ -182,5 +182,6 @@
   "js.refBad": "Toto jméno nelze použít. Použijte 2 až 24 písmen nebo číslic, bez odkazů.",
   "js.refErr": "Něco se pokazilo. Zkuste to prosím znovu.",
   "js.upDone": "Hotovo: budete dostávat e-maily naší kampaně. Děkujeme.",
-  "js.upConfirm": "Skoro hotovo: poslali jsme vám e-mailem odkaz. Kliknutím na něj potvrdíte své členství."
+  "js.upConfirm": "Skoro hotovo: poslali jsme vám e-mailem odkaz. Kliknutím na něj potvrdíte své členství.",
+  "explore.quiz.href": "/cs/quiz/"
 }

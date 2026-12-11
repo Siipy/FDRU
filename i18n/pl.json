@@ -182,5 +182,6 @@
   "js.refBad": "Tego imienia nie można użyć. Użyj od 2 do 24 liter lub cyfr, bez linków.",
   "js.refErr": "Coś poszło nie tak. Spróbuj ponownie.",
   "js.upDone": "Gotowe: będziesz dostawać e-maile naszej kampanii. Dziękujemy.",
-  "js.upConfirm": "Prawie gotowe: wysłaliśmy ci link e-mailem. Kliknij go, aby potwierdzić członkostwo."
+  "js.upConfirm": "Prawie gotowe: wysłaliśmy ci link e-mailem. Kliknij go, aby potwierdzić członkostwo.",
+  "explore.quiz.href": "/pl/quiz/"
 }

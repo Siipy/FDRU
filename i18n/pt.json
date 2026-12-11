@@ -182,5 +182,6 @@
   "js.refBad": "Esse nome não pode ser usado. Use de 2 a 24 letras ou algarismos, sem ligações.",
   "js.refErr": "Algo correu mal. Tente novamente.",
   "js.upDone": "Feito: vai receber os e-mails da nossa campanha. Obrigado.",
-  "js.upConfirm": "Quase pronto: enviámos-lhe uma ligação por e-mail. Clique nela para confirmar a sua adesão."
+  "js.upConfirm": "Quase pronto: enviámos-lhe uma ligação por e-mail. Clique nela para confirmar a sua adesão.",
+  "explore.quiz.href": "/pt/quiz/"
 }

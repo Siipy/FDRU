@@ -182,5 +182,6 @@
   "js.refBad": "Numele acesta nu poate fi folosit. Folosește între 2 și 24 de litere sau cifre, fără linkuri.",
   "js.refErr": "Ceva nu a mers. Încearcă din nou.",
   "js.upDone": "Gata: vei primi e-mailurile campaniei noastre. Mulțumim.",
-  "js.upConfirm": "Aproape gata: ți-am trimis un link pe e-mail. Dă clic pe el ca să îți confirmi calitatea de membru."
+  "js.upConfirm": "Aproape gata: ți-am trimis un link pe e-mail. Dă clic pe el ca să îți confirmi calitatea de membru.",
+  "explore.quiz.href": "/ro/quiz/"
 }

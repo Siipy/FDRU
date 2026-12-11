@@ -182,5 +182,6 @@
   "js.refBad": "Seda nime ei saa kasutada. Kasuta 2 kuni 24 tähte või numbrit, linke ei tohi olla.",
   "js.refErr": "Midagi läks valesti. Proovi uuesti.",
   "js.upDone": "Valmis: saad meie kampaania e-kirju. Aitäh.",
-  "js.upConfirm": "Peaaegu valmis: saatsime sulle e-kirjaga lingi. Klõpsa sellel, et liikmelisus kinnitada."
+  "js.upConfirm": "Peaaegu valmis: saatsime sulle e-kirjaga lingi. Klõpsa sellel, et liikmelisus kinnitada.",
+  "explore.quiz.href": "/et/quiz/"
 }

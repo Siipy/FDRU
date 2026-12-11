@@ -182,5 +182,6 @@
   "js.refBad": "Ky emër nuk mund të përdoret. Përdor 2 deri në 24 shkronja ose shifra, pa lidhje.",
   "js.refErr": "Diçka shkoi keq. Provo përsëri.",
   "js.upDone": "U krye: do të marrësh email-et e fushatës sonë. Faleminderit.",
-  "js.upConfirm": "Pothuajse gati: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar anëtarësimin."
+  "js.upConfirm": "Pothuajse gati: të dërguam një lidhje me email. Kliko mbi të për të konfirmuar anëtarësimin.",
+  "explore.quiz.href": "/sq/quiz/"
 }
