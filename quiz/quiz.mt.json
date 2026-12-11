@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Kemm int federalista?",
+    "intro": "Għaxar dikjarazzjonijiet dwar kif l-Ewropa għandha tiġi mmexxija. Għid kemm taqbel ma' kull waħda. M'hemm l-ebda tweġibiet korretti u ħadd ma jara t-tweġibiet tiegħek: jibqgħu fil-browser tiegħek.",
+    "start": "Ibda l-kwiz",
+    "time": "Madwar żewġ minuti",
+    "of": "{n} minn {total}",
+    "agree5": "Naqbel bis-sħiħ",
+    "agree4": "Naqbel",
+    "agree3": "Newtrali",
+    "agree2": "Ma naqbilx",
+    "agree1": "Ma naqbilx xejn",
+    "skip": "Ma nafx, aqbeż",
+    "skipped": "Maqbuża",
+    "back": "Lura",
+    "fact": "X'jgħidu r-regoli llum",
+    "source": "Sors",
+    "resultKicker": "Ir-riżultat tiegħek",
+    "resultLine": "Int {pct}% federalista",
+    "resultSkipped": "Qbiżt {n} minn {total} dikjarazzjonijiet, għalhekk ir-riżultat huwa bbażat fuq l-oħrajn.",
+    "tooFew": "Qbiżt wisq dikjarazzjonijiet biex ikollok riżultat ġust. Erġa' pprova u wieġeb mill-inqas ħamsa.",
+    "scale": "Minn 0% (id-deċiżjonijiet jibqgħu fil-gvernijiet nazzjonali) sa 100% (id-deċiżjonijiet imorru għand l-istituzzjonijiet Ewropej).",
+    "howScored": "Kif jiġi kkalkulat",
+    "howScoredText": "Kull tweġiba tikseb minn 0 sa 4 punti fid-direzzjoni federali. Erba' mill-għaxar dikjarazzjonijiet huma miktuba apposta bil-maqlub, biex li taqbel ma' kollox ma jgħolliex il-punteġġ. Il-punteġġ tiegħek huwa t-total bħala perċentwali tal-massimu li setgħajt tikseb fuq id-dikjarazzjonijiet li weġibt.",
+    "yourAnswers": "It-tweġibiet tiegħek u l-argumenti tal-parti l-oħra",
+    "otherSide": "L-aqwa argument tal-parti l-oħra",
+    "youSaid": "Int weġibt",
+    "shareH": "Aqsam ir-riżultat tiegħek",
+    "shareText": "Jien {pct}% federalista. Int kemm int federalista?",
+    "shareImage": "Aqsam bħala stampa",
+    "shareLink": "Ikkopja l-link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Il-link ġie kkupjat",
+    "downloaded": "L-istampa nżammet",
+    "retake": "Erġa' agħmel il-kwiz",
+    "friend": "Ħabib kiseb {pct}%. Int fejn tinsab?",
+    "ctaH": "Trid Ewropa fejn jiddeċiedu ċ-ċittadini?",
+    "ctaP": "Federalise Europe hija kampanja indipendenti taċ-ċittadini għal Ewropa demokratika u federali. Li ssir membru jieħu għaxar sekondi.",
+    "ctaBtn": "Ssir membru",
+    "whoH": "Min għamel dan il-kwiz",
+    "whoText": "Federalise Europe hija kampanja għal Ewropa federali, għalhekk għandna l-fehma tagħna. Aħna kitbna d-dikjarazzjonijiet biex ikunu ġusti miż-żewġ naħat, u kull waħda tgħid, b'sors, x'jgħidu r-regoli llum. Jekk taħseb li dikjarazzjoni hija mżerżqa jew li fatt huwa żbaljat, ikteb lilna fuq hello@federalise.eu u nirranġawha.",
+    "loadError": "Il-kwiz ma setax jitgħabba. Erġa' agħmel refresh lill-paġna.",
+    "bands": [
+      { "max": 20, "name": "Bis-sħiħ nazzjonali", "text": "Trid li d-deċiżjonijiet jibqgħu mal-gvernijiet u l-parlamenti nazzjonali, u int taqtgħu qalbek dwar li tagħti aktar setgħa lil Brussell." },
+      { "max": 40, "name": "Aktar nazzjonali", "text": "Tippreferi żżomm l-aktar setgħa fil-pajjiż, b'kooperazzjoni Ewropea fejn il-pajjiżi jagħżluha." },
+      { "max": 60, "name": "Fnofs", "text": "Tara raġunijiet fuq iż-żewġ naħat. Xi affarijiet jaħdmu l-aħjar flimkien, oħrajn eqreb id-dar." },
+      { "max": 80, "name": "Aktar federali", "text": "Taħseb li l-Ewropa għandha tkun tista' taġixxi bħala waħda fuq l-kwistjonijiet kbar, b'kontroll demokratiku aktar ċar." },
+      { "max": 100, "name": "Bis-sħiħ federali", "text": "Trid li l-Ewropa tiġi mmexxija bħala demokrazija waħda, bil-veti nazzjonali mibdula bil-votazzjoni." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Fil-politika barranija u fis-sanzjonijiet, l-UE għandha tiddeċiedi bil-maġġoranza, anki jekk il-gvern ta' pajjiż ma jaqbilx.",
+      "reverse": false,
+      "fact": "Illum dawn id-deċiżjonijiet jeħtieġu li t-27 gvern kollha jaqblu (unanimità), għalhekk kwalunkwe wieħed jista' jimblokkahom. Il-biċċa l-kbira tal-liġijiet l-oħra tal-UE jgħaddu b'maġġoranza kwalifikata: mill-inqas 55% tal-pajjiżi li jirrappreżentaw mill-inqas 65% tal-popolazzjoni tal-UE.",
+      "source": { "label": "Artikoli 24 u 31 TUE; Artikolu 16 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Il-politika barranija ta' pajjiż hija marbuta mas-sigurtà u l-istorja tiegħu. Gvern li jitwarrab bil-vot dwar sanzjonijiet jew gwerra jista' jkun sfurzat isostni politika li l-votanti tiegħu jirrifjutaw, u dan jista' jkisser l-unjoni."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Kull pajjiż għandu jżomm veto fuq ir-regoli fiskali madwar l-UE.",
+      "reverse": true,
+      "fact": "Ir-regoli fiskali tal-UE, bħall-armonizzazzjoni tal-VAT, jeħtieġu unanimità llum. Il-pajjiżi xorta jistabbilixxu r-rati tagħhom tat-taxxa fuq id-dħul u fuq il-kumpaniji, sakemm ilkoll ma jaqblux li jbiddlu dan.",
+      "source": { "label": "Artikoli 113 u 115 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "It-taxxi huma kif pajjiż iħallas għall-iskejjel, l-isptarijiet u l-pensjonijiet. Il-votanti jistennew li l-parlament tagħhom stess jiddeċiedi dwarhom, u l-kompetizzjoni fiskali żżomm il-gvernijiet onesti."
+    },
+    {
+      "id": "defence",
+      "text": "Id-difiża għandha tibqa' responsabbiltà nazzjonali, bil-pajjiżi jikkooperaw biss meta jagħżlu li jagħmlu hekk.",
+      "reverse": true,
+      "fact": "L-UE m'għandha l-ebda armata permanenti. 23 mis-27 Stat Membru jappartjenu għan-NATO, u d-difiża tiġi deċiża pajjiż pajjiż; il-pajjiżi tal-UE jistgħu jikkooperaw fuq proġetti ta' difiża jekk jagħżlu.",
+      "source": { "label": "Artikolu 42 TUE; lista tal-membri tan-NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Li żgħażagħ jintbagħtu jiġġieldu hija l-aktar deċiżjoni serja li jieħu stat. Ħafna jargumentaw li għandha twieġeb biss lejn parlament nazzjonali, u n-NATO diġà tipprovdi difiża kollettiva."
+    },
+    {
+      "id": "commission-president",
+      "text": "Il-kap tal-eżekuttiv tal-UE, il-president tal-Kummissjoni, għandu jintgħażel b'mod demokratiku, direttament mill-votanti jew mill-Parlament Ewropew eletti, aktar milli jinħatar mil-mexxejja nazzjonali.",
+      "reverse": false,
+      "fact": "Illum il-mexxejja nazzjonali fil-Kunsill Ewropew jipproponu l-president tal-Kummissjoni, u l-Parlament Ewropew japprovah jew jirrifjutah. Il-votanti ma jagħżluhx direttament.",
+      "source": { "label": "Artikolu 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Il-mexxejja nazzjonali huma stess eletti, u l-fehma tagħhom iżżomm lill-Kummissjoni responsabbli quddiem il-pajjiżi li jridu jwettqu d-deċiżjonijiet tagħha. President magħżul mill-Parlament jew b'vot madwar l-Ewropa jista' jaħbat magħhom jew ikun inqas responsabbli lejn pajjiżi iżgħar."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Il-Parlament Ewropew għandu jkun jista' jipproponi liġijiet innifsu, bħalma jistgħu l-parlamenti nazzjonali.",
+      "reverse": false,
+      "fact": "Il-Kummissjoni Ewropea biss tista' tipproponi formalment liġijiet tal-UE. Il-Parlament u l-Kunsill jistgħu jitolbuha tagħmel dan, imma ma jistgħux jiktbu l-proposta huma stess.",
+      "source": { "label": "Artikolu 17 TUE; Artikolu 225 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Korp wieħed li jipproponi l-liġijiet iżommhom koerenti u ffukati fuq l-unjoni kollha. Ħafna parlamenti ta' 700 persuna jsibuha diffiċli jabbozzaw leġiżlazzjoni bbilanċjata."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Id-deċiżjonijiet għandhom jittieħdu fil-livell nazzjonali kull meta jkun possibbli, anki jekk l-UE mbagħad tagħmel inqas dwar problemi li jaqsmu l-fruntieri, bħall-klima jew il-migrazzjoni.",
+      "reverse": true,
+      "fact": "Il-prinċipju ta' sussidjarjetà tal-UE diġà jgħid li l-UE għandha taġixxi biss fejn l-għanijiet ma jistgħux jinkisbu biżżejjed mill-Istati Membri waħedhom.",
+      "source": { "label": "Artikolu 5 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Il-problemi li jaqsmu l-fruntieri ma jistgħux jiġu solvuti minn pajjiż wieħed waħdu, u 27 regola separata jfissru lakuni u dewmien. Li taġixxu flimkien ħafna drabi huwa t-triq waħdanija għal riżultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "L-UE għandha tkun tista' tiġbor it-taxxi tagħha stess, minflok ma tiddependi l-aktar fuq pagamenti mill-gvernijiet nazzjonali.",
+      "reverse": false,
+      "fact": "Il-baġit tal-UE huwa madwar 1% tal-ekonomija kombinata tal-UE. Huwa ffinanzjat minn dazji doganali, sehem mill-VAT, levy fuq il-plastik u kontribuzzjonijiet mill-gvernijiet nazzjonali. Biex tinbidel il-mod kif jiġi ffinanzjat jeħtieġ it-27 gvern kollha, flimkien ma' ratifika nazzjonali.",
+      "source": { "label": "Il-baġit tal-UE: minn fejn jaslu l-flus", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "It-tassazzjoni taċ-ċittadini hija l-qalba tas-setgħa ta' stat. Mingħajr il-gvernijiet nazzjonali jikkontrollaw il-flus, il-votanti jitilfu l-possibbiltà li jżommu lil xi ħadd responsabbli dwar kif jintefqu."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Il-kostituzzjoni u l-qrati ta' pajjiż stess għandu dejjem ikollhom l-aħħar kelma fuq il-liġi tal-UE.",
+      "reverse": true,
+      "fact": "Il-Qorti tal-Ġustizzja tal-UE sostniet mill-1964 li l-liġi tal-UE għandha preċedenza fuq il-liġi nazzjonali. Xi qrati kostituzzjonali nazzjonali jaċċettaw dan biss fi ħdan limiti.",
+      "source": { "label": "Costa vs ENEL (1964), Kawża 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Jekk il-liġi nazzjonali tista' titwarrab kull meta l-liġi tal-UE tgħid mod ieħor, il-kostituzzjonijiet taċ-ċittadini jitilfu t-tifsira. L-aħħar kelma għandha tkun tal-poplu u tal-qrati li l-votanti għażlu."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Biex jinbidlu t-trattati tal-UE għandu jkun meħtieġ l-approvazzjoni ta' maġġoranza, mhux ta' kull pajjiż.",
+      "reverse": false,
+      "fact": "Il-bidla fit-trattati llum teħtieġ li kull gvern jaqbel, u mbagħad kull pajjiż jirratifika, kultant b'referendum.",
+      "source": { "label": "Artikolu 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "It-trattati huma l-ftehim li kull pajjiż ingħaqad miegħu. Jekk maġġoranza tista' terġa' tiktebhom, jistgħu jiġu mpoġġija bidliet fuq pajjiż li qatt ma qabel, u dak il-pajjiż ma jkollu l-ebda mod ieħor ħlief li jitlaq."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Kull kostituzzjoni Ewropea ġdida għandha tinkiteb bl-involviment dirett taċ-ċittadini, mhux biss tal-gvernijiet.",
+      "reverse": false,
+      "fact": "Il-Konferenza dwar il-Futur tal-Ewropa tal-2021–2022 ġabret flimkien ċittadini u politiċi u pproduċiet 49 proposta. Kwalunkwe bidla fit-trattati xorta trid tiġi miftiehma mill-gvernijiet.",
+      "source": { "label": "Il-Konferenza dwar il-Futur tal-Ewropa, rapport finali", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Il-gvernijiet u l-parlamenti eletti diġà jirrappreżentaw liċ-ċittadini, u l-kostituzzjonijiet kienu dejjem miktuba minnhom. Assemblea taċ-ċittadini hija diffiċli li ssir verament rappreżentattiva u tista' ddewwem jew taqbeż il-korpi eletti."
+    }
+  ]
+}

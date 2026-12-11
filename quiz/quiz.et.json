@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Kui föderalistlik sa oled?",
+    "intro": "Kümme väidet selle kohta, kuidas Euroopat peaks juhtima. Ütle, kui palju sa iga väitega nõustud. Õigeid vastuseid ei ole ja sinu vastuseid ei näe keegi: need jäävad sinu brauserisse.",
+    "start": "Alusta viktoriini",
+    "time": "Umbes kaks minutit",
+    "of": "{n} / {total}",
+    "agree5": "Täiesti nõus",
+    "agree4": "Nõus",
+    "agree3": "Neutraalne",
+    "agree2": "Ei ole nõus",
+    "agree1": "Üldse ei ole nõus",
+    "skip": "Ei tea, jäta vahele",
+    "skipped": "Vahele jäetud",
+    "back": "Tagasi",
+    "fact": "Mida reeglid täna ütlevad",
+    "source": "Allikas",
+    "resultKicker": "Sinu tulemus",
+    "resultLine": "Sa oled {pct}% föderalist",
+    "resultSkipped": "Jätsid vahele {n} väidet {total}-st, nii et tulemus põhineb ülejäänutel.",
+    "tooFew": "Jätsid liiga palju väiteid vahele, et tulemus oleks aus. Proovi uuesti ja vasta vähemalt viiele.",
+    "scale": "Alates 0%-st (otsused jäävad riikide valitsustele) kuni 100%-ni (otsused liiguvad Euroopa institutsioonidele).",
+    "howScored": "Kuidas seda arvutatakse",
+    "howScoredText": "Iga vastus annab föderaalses suunas 0 kuni 4 punkti. Neli väidet kümnest on tahtlikult sõnastatud vastupidi, et kõigega nõustumine tulemust ei tõstaks. Sinu tulemus on punktide summa protsendina suurimast võimalikust, mida said vastatud väidete eest saada.",
+    "yourAnswers": "Sinu vastused ja teise poole argumendid",
+    "otherSide": "Teise poole parim argument",
+    "youSaid": "Sina vastasid",
+    "shareH": "Jaga oma tulemust",
+    "shareText": "Olen {pct}% föderalist. Kui föderalistlik oled sina?",
+    "shareImage": "Jaga pildina",
+    "shareLink": "Kopeeri link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link kopeeritud",
+    "downloaded": "Pilt salvestatud",
+    "retake": "Tee uuesti",
+    "friend": "Sõber sai {pct}%. Kus oled sina?",
+    "ctaH": "Kas tahad Euroopat, kus otsustavad kodanikud?",
+    "ctaP": "Federalise Europe on sõltumatu kodanikukampaania demokraatliku föderaalse Euroopa eest. Liikmeks saamine võtab kümme sekundit.",
+    "ctaBtn": "Hakka liikmeks",
+    "whoH": "Kes selle viktoriini tegi",
+    "whoText": "Federalise Europe on kampaania föderaalse Euroopa eest, nii et meil on seisukoht. Kirjutasime väited nii, et need oleksid mõlema poole vastu ausad, ja iga väide ütleb koos allikaga, mida reeglid täna ütlevad. Kui arvad, et mõni väide on kallutatud või mõni fakt vale, kirjuta meile aadressil hello@federalise.eu ja me parandame selle.",
+    "loadError": "Viktoriini ei õnnestunud laadida. Värskenda lehte.",
+    "bands": [
+      { "max": 20, "name": "Kindlalt rahvuslik", "text": "Sa tahad, et otsused jääksid riikide valitsustele ja parlamentidele, ning oled ettevaatlik, andes Brüsselile veel võimu." },
+      { "max": 40, "name": "Pigem rahvuslik", "text": "Sa eelistad hoida suurema osa võimust kodus, Euroopa koostööga seal, kus riigid seda ise valivad." },
+      { "max": 60, "name": "Keskel", "text": "Sa näed argumente mõlemal pool. Mõni asi toimib kõige paremini koos, mõni kodule lähemal." },
+      { "max": 80, "name": "Pigem föderaalne", "text": "Sa arvad, et Euroopa peaks suurtes küsimustes suutma tegutseda ühtsena, selgema demokraatliku kontrolliga." },
+      { "max": 100, "name": "Kindlalt föderaalne", "text": "Sa tahad, et Euroopat juhitaks ühe demokraatiana, kus riikide vetod asendab hääletus." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Välispoliitikas ja sanktsioonides peaks EL otsustama häälteenamusega, isegi kui mõne riigi valitsus on vastu.",
+      "reverse": false,
+      "fact": "Täna nõuavad need otsused kõigi 27 valitsuse nõusolekut (ühehäälsus), nii et iga valitsus võib need blokeerida. Enamik teisi ELi õigusakte võetakse vastu kvalifitseeritud häälteenamusega: vähemalt 55% riikidest, kes esindavad vähemalt 65% ELi elanikest.",
+      "source": { "label": "ELi lepingu artiklid 24 ja 31; ELi lepingu artikkel 16", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Riigi välispoliitika on seotud tema julgeoleku ja ajalooga. Valitsus, kes jääb sanktsioonide või sõja küsimuses vähemusse, võidaks olla sunnitud toetama poliitikat, mida tema valijad tagasi lükkavad, ja see võiks liidu lõhki ajada."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Igal riigil peaks säilima vetoõigus kogu ELi maksureeglite üle.",
+      "reverse": true,
+      "fact": "ELi maksureeglid, näiteks käibemaksu ühtlustamine, nõuavad täna ühehäälsust. Riigid määravad endiselt ise oma tulu- ja ettevõtte tulumaksu määrad, kui kõik ei lepi kokku seda muuta.",
+      "source": { "label": "Toimimislepingu artiklid 113 ja 115", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Maksudest maksab riik oma koolide, haiglate ja pensionide eest. Valijad ootavad, et neid otsustaks nende enda parlament, ja maksukonkurents hoiab valitsused ausana."
+    },
+    {
+      "id": "defence",
+      "text": "Kaitse peaks jääma riiklikuks vastutuseks, riigid teeksid koostööd ainult siis, kui nad seda ise valivad.",
+      "reverse": true,
+      "fact": "EL-il ei ole alalist armeed. 23 liikmesriiki 27-st kuuluvad NATO-sse ja kaitse üle otsustatakse riikide kaupa; ELi riigid võivad kaitseprojektides vabatahtlikult koostööd teha.",
+      "source": { "label": "ELi lepingu artikkel 42; NATO liikmete nimekiri", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Noorte lahingusse saatmine on kõige tõsisem otsus, mida riik teeb. Paljud leiavad, et see peaks vastutama ainult riigi parlamendi ees, ja NATO tagab juba kollektiivse kaitse."
+    },
+    {
+      "id": "commission-president",
+      "text": "ELi täitevvõimu juht, komisjoni president, tuleks valida demokraatlikult, kas otse valijate poolt või valitud Euroopa Parlamendi poolt, mitte riikide juhtide määramisel.",
+      "reverse": false,
+      "fact": "Täna teevad komisjoni presidendi ettepaneku riikide juhid Euroopa Ülemkogus ja Euroopa Parlament kinnitab või lükkab ta tagasi. Valijad ei vali teda otse.",
+      "source": { "label": "ELi lepingu artikkel 17", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Riikide juhid on ise valitud ja nende sõna hoiab komisjoni vastutavana riikide ees, kes peavad tema otsuseid ellu viima. Parlamendi või üleeuroopalise hääletuse valitud president võiks nendega vastuollu sattuda või olla väiksemate riikide ees vähem vastutav."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Euroopa Parlament peaks ise seadusi esitama saama, nagu riikide parlamendid.",
+      "reverse": false,
+      "fact": "Ainult Euroopa Komisjon saab ametlikult ELi õigusakte esitada. Parlament ja nõukogu võivad seda temalt paluda, kuid ei saa ettepanekut ise kirjutada.",
+      "source": { "label": "ELi lepingu artikkel 17; toimimislepingu artikkel 225", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Üks seadusi esitav organ hoiab need järjepidevad ja kogu liidule suunatud. 700-liikmelistel parlamentidel oleks raske tasakaalustatud õigusakte koostada."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Otsused tuleks teha riiklikul tasandil, kus vähegi võimalik, isegi kui EL teeb siis vähem piiriüleste probleemide, nagu kliima või ränne, vastu.",
+      "reverse": true,
+      "fact": "ELi subsidiaarsuse põhimõte ütleb juba, et EL peaks tegutsema ainult seal, kus liikmesriigid üksi eesmärke piisavalt ei saavuta.",
+      "source": { "label": "ELi lepingu artikkel 5", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Piiriüleseid probleeme ei saa üks riik üksi lahendada ja 27 eraldi reeglit tähendavad lünki ja viivitusi. Koos tegutsemine on sageli ainus tee tulemuseni."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EL peaks saama koguda oma makse, mitte toetuma peamiselt riikide valitsuste maksetele.",
+      "reverse": false,
+      "fact": "ELi eelarve on umbes 1% ELi ühisest majandusest. Seda rahastatakse tollimaksudest, osast käibemaksust, plastimaksust ja riikide valitsuste sissemaksetest. Rahastamise muutmiseks on vaja kõiki 27 valitsust ja riiklikku ratifitseerimist.",
+      "source": { "label": "ELi eelarve: kust raha tuleb", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Kodanike maksustamine on riigivõimu tuum. Kui riikide valitsused raha üle ei kontrolli, kaotavad valijad võimaluse kedagi selle kulutamise eest vastutusele võtta."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Riigi enda põhiseadusel ja kohtutel peaks alati olema viimane sõna ELi õiguse üle.",
+      "reverse": true,
+      "fact": "ELi Kohus on 1964. aastast saati leidnud, et ELi õigus on riigisisese õiguse suhtes ülimuslik. Mõned riikide põhiseaduskohtud aktsepteerivad seda ainult teatud piirides.",
+      "source": { "label": "Costa vs ENEL (1964), kohtuasi 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Kui riigisisese õiguse saab kõrvale lükata alati, kui ELi õigus ütleb teisiti, kaotavad kodanike enda põhiseadused mõtte. Viimane sõna peaks kuuluma rahvale ja kohtutele, mille valijad on valinud."
+    },
+    {
+      "id": "treaty-change",
+      "text": "ELi aluslepingute muutmiseks peaks vaja olema enamuse heakskiitu, mitte iga üksiku riigi oma.",
+      "reverse": false,
+      "fact": "Lepingute muutmine nõuab täna iga valitsuse nõusolekut ja seejärel iga riigi ratifitseerimist, mõnikord rahvahääletusega.",
+      "source": { "label": "ELi lepingu artikkel 48", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Lepingud on kokkulepe, millega iga riik on ühinenud. Kui enamus saaks need ümber kirjutada, võiks muudatusi peale suruda riigile, kes pole kunagi nõustunud, ja tal ei oleks muud väljapääsu kui lahkuda."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Iga uus Euroopa põhiseadus tuleks koostada kodanike otsesel osalusel, mitte ainult valitsuste poolt.",
+      "reverse": false,
+      "fact": "2021.–2022. aasta Euroopa tuleviku konverents tõi kokku kodanikke ja poliitikuid ning tegi 49 ettepanekut. Iga lepingumuudatuse peavad siiski kokku leppima valitsused.",
+      "source": { "label": "Euroopa tuleviku konverents, lõpparuanne", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Valitud valitsused ja parlamendid esindavad juba kodanikke ja põhiseadusi on kaua kirjutanud just nemad. Kodanike assambleed on raske teha tõeliselt esinduslikuks ja see võiks valitud organeid aeglustada või nendest mööda minna."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Kiek esate federalistas?",
+    "intro": "Dešimt teiginių apie tai, kaip turėtų būti valdoma Europa. Pasakykite, kiek sutinkate su kiekvienu. Teisingų atsakymų nėra, o jūsų atsakymų niekas nemato: jie lieka jūsų naršyklėje.",
+    "start": "Pradėti viktoriną",
+    "time": "Maždaug dvi minutės",
+    "of": "{n} iš {total}",
+    "agree5": "Visiškai sutinku",
+    "agree4": "Sutinku",
+    "agree3": "Neutralu",
+    "agree2": "Nesutinku",
+    "agree1": "Visiškai nesutinku",
+    "skip": "Nežinau, praleisti",
+    "skipped": "Praleista",
+    "back": "Atgal",
+    "fact": "Ką taisyklės sako šiandien",
+    "source": "Šaltinis",
+    "resultKicker": "Jūsų rezultatas",
+    "resultLine": "Esate {pct} % federalistas",
+    "resultSkipped": "Praleidote {n} iš {total} teiginių, todėl rezultatas grindžiamas likusiais.",
+    "tooFew": "Praleidote per daug teiginių, kad rezultatas būtų sąžiningas. Pabandykite dar kartą ir atsakykite bent į penkis.",
+    "scale": "Nuo 0 % (sprendimai lieka nacionalinėms vyriausybėms) iki 100 % (sprendimai pereina Europos institucijoms).",
+    "howScored": "Kaip tai skaičiuojama",
+    "howScoredText": "Kiekvienas atsakymas federaliniu požiūriu vertinamas nuo 0 iki 4 balų. Keturi iš dešimties teiginių tyčia suformuluoti atvirkščiai, kad sutikimas su viskuo nekeltų rezultato. Jūsų rezultatas yra suma, išreikšta procentais nuo daugiausia, ką galėjote surinkti už teiginius, į kuriuos atsakėte.",
+    "yourAnswers": "Jūsų atsakymai ir kitos pusės argumentai",
+    "otherSide": "Geriausias kitos pusės argumentas",
+    "youSaid": "Jūs atsakėte",
+    "shareH": "Pasidalykite rezultatu",
+    "shareText": "Esu {pct} % federalistas. O jūs?",
+    "shareImage": "Dalytis paveikslėliu",
+    "shareLink": "Kopijuoti nuorodą",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Nuoroda nukopijuota",
+    "downloaded": "Paveikslėlis išsaugotas",
+    "retake": "Atlikti dar kartą",
+    "friend": "Draugas surinko {pct} %. O jūs kur?",
+    "ctaH": "Norite Europos, kurioje sprendžia piliečiai?",
+    "ctaP": "Federalise Europe yra nepriklausoma piliečių kampanija už demokratinę, federalinę Europą. Tapti nariu užtrunka dešimt sekundžių.",
+    "ctaBtn": "Tapkite nariu",
+    "whoH": "Kas sukūrė šią viktoriną",
+    "whoText": "Federalise Europe yra kampanija už federalinę Europą, todėl turime nuomonę. Teiginius parašėme taip, kad jie būtų sąžiningi abiem pusėms, o kiekvienas su šaltiniu nurodo, ką taisyklės sako šiandien. Jei manote, kad teiginys šališkas arba faktas klaidingas, rašykite hello@federalise.eu ir ištaisysime.",
+    "loadError": "Viktorinos nepavyko įkelti. Atnaujinkite puslapį.",
+    "bands": [
+      { "max": 20, "name": "Tvirtai nacionalinis", "text": "Norite, kad sprendimai liktų nacionalinėms vyriausybėms ir parlamentams, ir atsargiai žiūrite į tai, kad Briuseliui būtų atiduodama daugiau galių." },
+      { "max": 40, "name": "Labiau nacionalinis", "text": "Norite didžiąją dalį galios palikti savo šalyje, o Europos bendradarbiavimą – ten, kur šalys jį pasirenka." },
+      { "max": 60, "name": "Per vidurį", "text": "Matote argumentų abiejose pusėse. Kai kas veikia geriausiai kartu, kai kas – arčiau namų." },
+      { "max": 80, "name": "Labiau federalinis", "text": "Manote, kad Europa didžiuosiuose klausimuose turėtų gebėti veikti kaip viena, su aiškesne demokratine kontrole." },
+      { "max": 100, "name": "Tvirtai federalinis", "text": "Norite, kad Europa būtų valdoma kaip viena demokratija, o nacionalines vetą pakeistų balsavimas." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Užsienio politikoje ir sankcijų klausimais ES turėtų spręsti balsų dauguma, net jei kurios nors šalies vyriausybė nesutinka.",
+      "reverse": false,
+      "fact": "Šiandien šie sprendimai reikalauja visų 27 vyriausybių sutikimo (vieningumo), todėl bet kuri gali juos užblokuoti. Dauguma kitų ES įstatymų priimami kvalifikuota balsų dauguma: bent 55 % šalių, atstovaujančių bent 65 % ES gyventojų.",
+      "source": { "label": "ES sutarties 24 ir 31 straipsniai; ES sutarties 16 straipsnis", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Šalies užsienio politika susijusi su jos saugumu ir istorija. Vyriausybė, nubalsuota dėl sankcijų ar karo, galėtų būti priversta paremti politiką, kurios atsisako jos rinkėjai, ir tai galėtų suardyti sąjungą."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Kiekviena šalis turėtų išlaikyti veto teisę dėl visos ES mokesčių taisyklių.",
+      "reverse": true,
+      "fact": "ES mokesčių taisyklės, pavyzdžiui, PVM derinimas, šiandien reikalauja vieningumo. Šalys vis dar pačios nustato pajamų ir įmonių mokesčių tarifus, nebent visos sutiktų tai keisti.",
+      "source": { "label": "ES veikimo sutarties 113 ir 115 straipsniai", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Mokesčiais šalis moka už mokyklas, ligonines ir pensijas. Rinkėjai tikisi, kad dėl jų spręs jų pačių parlamentas, o mokesčių konkurencija verčia vyriausybes sąžiningas."
+    },
+    {
+      "id": "defence",
+      "text": "Gynyba turėtų likti nacionaline atsakomybe, o šalys bendradarbiautų tik tada, kai pačios pasirenka.",
+      "reverse": true,
+      "fact": "ES neturi nuolatinės kariuomenės. 23 iš 27 valstybių narių priklauso NATO, o gynyba sprendžiama šalis po šalies; ES šalys gali savanoriškai bendradarbiauti vykdydamos gynybos projektus.",
+      "source": { "label": "ES sutarties 42 straipsnis; NATO narių sąrašas", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Jaunų žmonių siuntimas į kovą yra pats rimčiausias valstybės sprendimas. Daugelis mano, kad už jį turėtų atsakyti tik nacionalinis parlamentas, o NATO jau užtikrina kolektyvinę gynybą."
+    },
+    {
+      "id": "commission-president",
+      "text": "ES vykdomosios valdžios vadovas, Komisijos pirmininkas, turėtų būti renkamas demokratiškai, tiesiogiai rinkėjų arba išrinkto Europos Parlamento, o ne skiriamas nacionalinių lyderių.",
+      "reverse": false,
+      "fact": "Šiandien nacionaliniai lyderiai Europos Vadovų Taryboje siūlo Komisijos pirmininką, o Europos Parlamentas jį patvirtina arba atmeta. Rinkėjai jo tiesiogiai nerenka.",
+      "source": { "label": "ES sutarties 17 straipsnis", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Nacionaliniai lyderiai patys yra išrinkti, o jų žodis užtikrina, kad Komisija atsiskaitytų šalims, kurios turi įgyvendinti jos sprendimus. Parlamento arba visos Europos balsavimu išrinktas pirmininkas galėtų su jais susikirsti arba mažiau atsiskaityti mažesnėms šalims."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Europos Parlamentas turėtų galėti pats siūlyti įstatymus, kaip gali nacionaliniai parlamentai.",
+      "reverse": false,
+      "fact": "Tik Europos Komisija gali oficialiai siūlyti ES teisės aktus. Parlamentas ir Taryba gali jos paprašyti, bet patys pasiūlymo parašyti negali.",
+      "source": { "label": "ES sutarties 17 straipsnis; ES veikimo sutarties 225 straipsnis", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Vienas organas, siūlantis įstatymus, išlaiko juos nuoseklius ir orientuotus į visą sąjungą. Daugeliui 700 žmonių parlamentų būtų sunku parengti subalansuotus teisės aktus."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Sprendimai turėtų būti priimami nacionaliniu lygiu, kai tik įmanoma, net jei tada ES mažiau daro dėl tarpvalstybinių problemų, tokių kaip klimatas ar migracija.",
+      "reverse": true,
+      "fact": "ES subsidiarumo principas jau sako, kad ES turėtų veikti tik ten, kur tikslų pakankamai neįmanoma pasiekti vien valstybėms narėms.",
+      "source": { "label": "ES sutarties 5 straipsnis", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Tarpvalstybinių problemų viena šalis viena neišspręs, o 27 atskiros taisyklės reiškia spragas ir vėlavimus. Veikti kartu dažnai yra vienintelis kelias į rezultatą."
+    },
+    {
+      "id": "own-taxes",
+      "text": "ES turėtų galėti rinkti savo mokesčius, užuot daugiausia pasikliavusi nacionalinių vyriausybių įmokomis.",
+      "reverse": false,
+      "fact": "ES biudžetas sudaro apie 1 % bendros ES ekonomikos. Jis finansuojamas iš muito mokesčių, dalies PVM, plastiko mokesčio ir nacionalinių vyriausybių įnašų. Pakeisti finansavimą reikia visų 27 vyriausybių ir nacionalinio ratifikavimo.",
+      "source": { "label": "ES biudžetas: iš kur ateina pinigai", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Piliečių apmokestinimas yra valstybės galios šerdis. Jei pinigų nekontroliuoja nacionalinės vyriausybės, rinkėjai praranda galimybę ką nors patraukti atsakomybėn už tai, kaip jie leidžiami."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Šalies konstitucija ir teismai visada turėtų turėti paskutinį žodį dėl ES teisės.",
+      "reverse": true,
+      "fact": "ES Teisingumo Teismas nuo 1964 m. laiko, kad ES teisė viršesnė už nacionalinę teisę. Kai kurie nacionaliniai konstituciniai teismai tai priima tik tam tikrose ribose.",
+      "source": { "label": "Costa prieš ENEL (1964), byla 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Jei nacionalinę teisę galima nustumti, kai tik ES teisė sako kitaip, piliečių konstitucijos praranda prasmę. Paskutinis žodis turėtų priklausyti žmonėms ir teismams, kuriuos pasirinko rinkėjai."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Keičiant ES sutartis turėtų prireikti daugumos pritarimo, o ne kiekvienos šalies.",
+      "reverse": false,
+      "fact": "Sutarčių keitimas šiandien reikalauja kiekvienos vyriausybės sutikimo, o paskui kiekvienos šalies ratifikavimo, kartais referendumu.",
+      "source": { "label": "ES sutarties 48 straipsnis", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Sutartys yra susitarimas, prie kurio prisijungė kiekviena šalis. Jei dauguma galėtų jas perrašyti, pokyčiai galėtų būti primesti šaliai, kuri niekada nesutiko, ir jai nebūtų kito kelio, tik išeiti."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Bet kuri nauja Europos konstitucija turėtų būti rengiama tiesiogiai dalyvaujant piliečiams, o ne vien vyriausybėms.",
+      "reverse": false,
+      "fact": "2021–2022 m. Konferencija dėl Europos ateities suvedė piliečius ir politikus ir parengė 49 pasiūlymus. Bet kokį sutarčių pakeitimą vis tiek turi suderinti vyriausybės.",
+      "source": { "label": "Konferencija dėl Europos ateities, galutinė ataskaita", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Išrinktos vyriausybės ir parlamentai jau atstovauja piliečiams, o konstitucijas seniai rašė būtent jie. Piliečių asamblėją sunku padaryti iš tiesų reprezentatyvią, ir ji galėtų sulėtinti ar apeiti išrinktas institucijas."
+    }
+  ]
+}

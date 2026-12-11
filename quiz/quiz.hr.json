@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Koliko ste federalist?",
+    "intro": "Deset tvrdnji o tome kako bi Europom trebalo upravljati. Recite koliko se slažete sa svakom. Nema točnih odgovora i nitko ne vidi vaše odgovore: ostaju u vašem pregledniku.",
+    "start": "Započni kviz",
+    "time": "Oko dvije minute",
+    "of": "{n} od {total}",
+    "agree5": "U potpunosti se slažem",
+    "agree4": "Slažem se",
+    "agree3": "Neutralno",
+    "agree2": "Ne slažem se",
+    "agree1": "U potpunosti se ne slažem",
+    "skip": "Ne znam, preskoči",
+    "skipped": "Preskočeno",
+    "back": "Natrag",
+    "fact": "Što pravila kažu danas",
+    "source": "Izvor",
+    "resultKicker": "Vaš rezultat",
+    "resultLine": "Vi ste {pct} % federalist",
+    "resultSkipped": "Preskočili ste {n} od {total} tvrdnji pa se rezultat temelji na ostalima.",
+    "tooFew": "Preskočili ste previše tvrdnji za pošten rezultat. Pokušajte ponovno i odgovorite na barem pet.",
+    "scale": "Od 0 % (odluke ostaju kod nacionalnih vlada) do 100 % (odluke prelaze na europske institucije).",
+    "howScored": "Kako se izračunava",
+    "howScoredText": "Svaki odgovor nosi od 0 do 4 boda u federalnom smjeru. Četiri od deset tvrdnji namjerno su oblikovane obrnuto kako slaganje sa svime ne bi podizalo rezultat. Vaš je rezultat zbroj kao postotak najvećeg mogućeg broja bodova za tvrdnje na koje ste odgovorili.",
+    "yourAnswers": "Vaši odgovori i argumenti druge strane",
+    "otherSide": "Najbolji argument druge strane",
+    "youSaid": "Odgovorili ste",
+    "shareH": "Podijelite svoj rezultat",
+    "shareText": "Ja sam {pct} % federalist. A vi?",
+    "shareImage": "Podijeli kao sliku",
+    "shareLink": "Kopiraj poveznicu",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Poveznica kopirana",
+    "downloaded": "Slika spremljena",
+    "retake": "Riješi ponovno",
+    "friend": "Prijatelj je imao {pct} %. Gdje ste vi?",
+    "ctaH": "Želite Europu u kojoj odlučuju građani?",
+    "ctaP": "Federalise Europe neovisna je građanska kampanja za demokratsku, saveznu Europu. Postati član traje deset sekundi.",
+    "ctaBtn": "Postanite član",
+    "whoH": "Tko je napravio ovaj kviz",
+    "whoText": "Federalise Europe kampanja je za saveznu Europu, pa imamo svoje stajalište. Tvrdnje smo napisali tako da budu pošteno prema objema stranama, a svaka uz izvor kaže što pravila kažu danas. Ako mislite da je tvrdnja pristrana ili da je neka činjenica pogrešna, javite nam se na hello@federalise.eu i ispravit ćemo je.",
+    "loadError": "Kviz se nije uspio učitati. Osvježite stranicu.",
+    "bands": [
+      { "max": 20, "name": "Izrazito nacionalno", "text": "Želite da odluke ostanu kod nacionalnih vlada i parlamenata i oprezni ste kad je riječ o davanju još vlasti Bruxellesu." },
+      { "max": 40, "name": "Više nacionalno", "text": "Radije biste većinu vlasti zadržali kod kuće, s europskom suradnjom ondje gdje je zemlje same odaberu." },
+      { "max": 60, "name": "Negdje na sredini", "text": "Vidite argumente na objema stranama. Neke stvari najbolje funkcioniraju zajedno, druge bliže domu." },
+      { "max": 80, "name": "Više federalno", "text": "Smatrate da bi Europa u velikim pitanjima trebala moći djelovati kao cjelina, uz jasniji demokratski nadzor." },
+      { "max": 100, "name": "Izrazito federalno", "text": "Želite da se Europom upravlja kao jednom demokracijom, a nacionalna veta zamijeni glasovanje." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "U vanjskoj politici i sankcijama EU bi trebao odlučivati većinom glasova, čak i ako se vlada neke zemlje ne slaže.",
+      "reverse": false,
+      "fact": "Danas te odluke traže suglasnost svih 27 vlada (jednoglasnost), pa ih bilo koja može blokirati. Većina ostalih zakona EU-a donosi se kvalificiranom većinom: najmanje 55 % zemalja koje predstavljaju najmanje 65 % stanovništva EU-a.",
+      "source": { "label": "Članci 24. i 31. UEU-a; članak 16. UEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Vanjska politika zemlje povezana je s njezinom sigurnošću i poviješću. Vlada koja je preglasana oko sankcija ili rata mogla bi biti prisiljena podržati politiku koju njezini birači odbacuju, a to bi moglo raspasti uniju."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Svaka bi zemlja trebala zadržati pravo veta na porezna pravila EU-a.",
+      "reverse": true,
+      "fact": "Porezna pravila EU-a, kao što je usklađivanje PDV-a, danas traže jednoglasnost. Zemlje i dalje same određuju stope poreza na dohodak i dobit, osim ako se sve ne slože da se to promijeni.",
+      "source": { "label": "Članci 113. i 115. UFEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Porezima zemlja plaća škole, bolnice i mirovine. Birači očekuju da o njima odlučuje njihov parlament, a porezno natjecanje drži vlade poštenima."
+    },
+    {
+      "id": "defence",
+      "text": "Obrana bi trebala ostati nacionalna odgovornost, a zemlje bi surađivale samo kad same odluče.",
+      "reverse": true,
+      "fact": "EU nema stalnu vojsku. 23 od 27 država članica članice su NATO-a, a o obrani se odlučuje zemlju po zemlju; zemlje EU-a mogu dobrovoljno surađivati na obrambenim projektima.",
+      "source": { "label": "Članak 42. UEU-a; popis članica NATO-a", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Slanje mladih ljudi u borbu najozbiljnija je odluka koju država donosi. Mnogi smatraju da bi trebala odgovarati samo nacionalnom parlamentu, a NATO već osigurava kolektivnu obranu."
+    },
+    {
+      "id": "commission-president",
+      "text": "Šef izvršne vlasti EU-a, predsjednik Komisije, trebao bi biti biran demokratski, izravno od birača ili od izabranog Europskog parlamenta, a ne imenovan od nacionalnih čelnika.",
+      "reverse": false,
+      "fact": "Danas nacionalni čelnici u Europskom vijeću predlažu predsjednika Komisije, a Europski parlament ga odobrava ili odbija. Birači ga ne biraju izravno.",
+      "source": { "label": "Članak 17. UEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Nacionalni su čelnici i sami izabrani, a njihova riječ održava Komisiju odgovornom zemljama koje moraju provoditi njezine odluke. Predsjednik kojeg bira Parlament ili paneuropsko glasovanje mogao bi doći u sukob s njima ili biti manje odgovoran manjim zemljama."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Europski bi parlament trebao moći sam predlagati zakone, kao što mogu nacionalni parlamenti.",
+      "reverse": false,
+      "fact": "Samo Europska komisija može formalno predlagati zakone EU-a. Parlament i Vijeće mogu je to zatražiti, ali ne mogu sami napisati prijedlog.",
+      "source": { "label": "Članak 17. UEU-a; članak 225. UFEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Jedno tijelo koje predlaže zakone održava ih usklađenima i usmjerenima na cijelu uniju. Mnogim parlamentima od 700 ljudi bilo bi teško sastaviti uravnoteženo zakonodavstvo."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Odluke bi se trebale donositi na nacionalnoj razini kad god je moguće, čak i ako EU tada manje čini u vezi s prekograničnim problemima, poput klime ili migracija.",
+      "reverse": true,
+      "fact": "Načelo supsidijarnosti EU-a već kaže da bi EU trebao djelovati samo ondje gdje države članice same ne mogu dovoljno dobro ostvariti ciljeve.",
+      "source": { "label": "Članak 5. UEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Prekogranične probleme jedna zemlja sama ne može riješiti, a 27 odvojenih pravila znači praznine i kašnjenja. Zajedničko djelovanje često je jedini put do rezultata."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EU bi trebao moći ubirati vlastite poreze umjesto da se oslanja uglavnom na uplate nacionalnih vlada.",
+      "reverse": false,
+      "fact": "Proračun EU-a iznosi oko 1 % ukupnoga gospodarstva EU-a. Financira se carinama, udjelom u PDV-u, porezom na plastiku i doprinosima nacionalnih vlada. Promjena financiranja traži svih 27 vlada i nacionalnu ratifikaciju.",
+      "source": { "label": "Proračun EU-a: odakle novac dolazi", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Oporezivanje građana jezgra je državne vlasti. Bez nacionalnih vlada koje nadziru novac birači gube mogućnost da bilo koga pozovu na odgovornost za njegovo trošenje."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Vlastiti ustav i sudovi zemlje trebali bi uvijek imati posljednju riječ nad pravom EU-a.",
+      "reverse": true,
+      "fact": "Sud EU-a od 1964. smatra da pravo EU-a ima prednost pred nacionalnim pravom. Neki nacionalni ustavni sudovi to prihvaćaju samo unutar granica.",
+      "source": { "label": "Costa protiv ENEL-a (1964.), predmet 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Ako se nacionalno pravo može zaobići kad god pravo EU-a kaže drukčije, ustavi građana gube smisao. Posljednja riječ trebala bi pripadati narodu i sudovima koje su birači izabrali."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Za promjenu ugovora EU-a trebalo bi odobrenje većine, a ne svake pojedine zemlje.",
+      "reverse": false,
+      "fact": "Promjena ugovora danas traži suglasnost svake vlade, a zatim ratifikaciju u svakoj zemlji, katkad referendumom.",
+      "source": { "label": "Članak 48. UEU-a", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Ugovori su dogovor kojem je pristupila svaka zemlja. Kad bi ih većina mogla prepisati, promjene bi se mogle nametnuti zemlji koja nikad nije pristala, a ona ne bi imala drugog izlaza osim odlaska."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Svaki novi europski ustav trebalo bi pisati uz izravno sudjelovanje građana, a ne samo vlada.",
+      "reverse": false,
+      "fact": "Konferencija o budućnosti Europe 2021.–2022. okupila je građane i političare i izradila 49 prijedloga. Svaku promjenu ugovora ipak moraju dogovoriti vlade.",
+      "source": { "label": "Konferencija o budućnosti Europe, završno izvješće", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Izabrane vlade i parlamenti već predstavljaju građane, a ustave su dugo pisali upravo oni. Građansku skupštinu teško je učiniti uistinu reprezentativnom i mogla bi usporiti ili zaobići izabrana tijela."
+    }
+  ]
+}

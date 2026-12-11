@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Kuinka federalistinen olet?",
+    "intro": "Kymmenen väitettä siitä, miten Euroopan pitäisi olla hallittu. Kerro, kuinka samaa mieltä olet kustakin. Oikeita vastauksia ei ole, eikä kukaan näe vastauksiasi: ne pysyvät selaimessasi.",
+    "start": "Aloita visa",
+    "time": "Noin kaksi minuuttia",
+    "of": "{n} / {total}",
+    "agree5": "Täysin samaa mieltä",
+    "agree4": "Samaa mieltä",
+    "agree3": "Neutraali",
+    "agree2": "Eri mieltä",
+    "agree1": "Täysin eri mieltä",
+    "skip": "En tiedä, ohita",
+    "skipped": "Ohitettu",
+    "back": "Takaisin",
+    "fact": "Mitä säännöt sanovat nykyään",
+    "source": "Lähde",
+    "resultKicker": "Tuloksesi",
+    "resultLine": "Olet {pct} % federalisti",
+    "resultSkipped": "Ohitit {n} väitettä {total}:sta, joten tulos perustuu muihin.",
+    "tooFew": "Ohitit liian monta väitettä oikeudenmukaista tulosta varten. Yritä uudelleen ja vastaa vähintään viiteen.",
+    "scale": "0 %:sta (päätökset pysyvät kansallisilla hallituksilla) 100 %:iin (päätökset siirtyvät eurooppalaisille toimielimille).",
+    "howScored": "Näin tulos lasketaan",
+    "howScoredText": "Jokainen vastaus tuottaa 0–4 pistettä federalistiseen suuntaan. Neljä kymmenestä väitteestä on tarkoituksella muotoiltu toisin päin, jotta kaikesta samaa mieltä oleminen ei nosta pistemäärää. Pistemääräsi on summa prosenttina suurimmasta mahdollisesta, jonka olisit voinut saada vastaamistasi väitteistä.",
+    "yourAnswers": "Vastauksesi ja toisen puolen perustelut",
+    "otherSide": "Toisen puolen paras argumentti",
+    "youSaid": "Vastasit",
+    "shareH": "Jaa tuloksesi",
+    "shareText": "Olen {pct} % federalisti. Kuinka federalistinen sinä olet?",
+    "shareImage": "Jaa kuvana",
+    "shareLink": "Kopioi linkki",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Linkki kopioitu",
+    "downloaded": "Kuva tallennettu",
+    "retake": "Tee visa uudelleen",
+    "friend": "Ystävä sai {pct} %. Mihin sinä sijoitut?",
+    "ctaH": "Haluatko Euroopan, jossa kansalaiset päättävät?",
+    "ctaP": "Federalise Europe on riippumaton kansalaiskampanja demokraattisen, federaalisen Euroopan puolesta. Jäseneksi liittyminen kestää kymmenen sekuntia.",
+    "ctaBtn": "Liity jäseneksi",
+    "whoH": "Kuka teki tämän visan",
+    "whoText": "Federalise Europe on kampanja federaalisen Euroopan puolesta, joten meillä on kanta. Kirjoitimme väitteet reiluiksi kummallekin puolelle, ja jokaisessa kerrotaan lähteineen, mitä säännöt nykyään sanovat. Jos pidät väitettä vinoutuneena tai tietoa vääränä, kirjoita meille osoitteeseen hello@federalise.eu, niin korjaamme sen.",
+    "loadError": "Visaa ei voitu ladata. Lataa sivu uudelleen.",
+    "bands": [
+      { "max": 20, "name": "Selvästi kansallinen", "text": "Haluat päätösten pysyvän kansallisilla hallituksilla ja parlamenteilla, ja epäröit antaa Brysselille lisää valtaa." },
+      { "max": 40, "name": "Pikemmin kansallinen", "text": "Haluat pitää suurimman osan vallasta kotona, ja eurooppalaista yhteistyötä siellä, missä maat sen itse valitsevat." },
+      { "max": 60, "name": "Keskellä", "text": "Näet perusteita kummallakin puolella. Jotkin asiat toimivat parhaiten yhdessä, toiset lähempänä kotia." },
+      { "max": 80, "name": "Pikemmin federaalinen", "text": "Uskot, että Euroopan pitäisi pystyä toimimaan yhtenä isoissa asioissa ja selkeämmän demokraattisen valvonnan alla." },
+      { "max": 100, "name": "Selvästi federaalinen", "text": "Haluat Euroopan hallittavan yhtenä demokratiana, jossa kansalliset veto-oikeudet korvataan äänestyksellä." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Ulkopolitiikassa ja pakotteissa EU:n pitäisi päättää enemmistöllä, vaikka jonkin maan hallitus olisi eri mieltä.",
+      "reverse": false,
+      "fact": "Nykyään nämä päätökset vaativat kaikkien 27 hallituksen suostumuksen (yksimielisyys), joten mikä tahansa niistä voi estää päätöksen. Useimmat muut EU-lait hyväksytään määräenemmistöllä: vähintään 55 % maista, jotka edustavat vähintään 65 % EU:n väestöstä.",
+      "source": { "label": "SEU 24 ja 31 artikla; SEU 16 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Maan ulkopolitiikka liittyy sen turvallisuuteen ja historiaan. Hallitus, joka jää alakynteen pakotteissa tai sodassa, voitaisiin pakottaa tukemaan politiikkaa, jota sen äänestäjät vastustavat, ja se voisi hajottaa unionin."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Jokaisen maan pitäisi säilyttää veto-oikeus koko EU:n verosääntöihin.",
+      "reverse": true,
+      "fact": "EU:n verosäännöt, kuten arvonlisäveron yhdenmukaistaminen, vaativat nykyään yksimielisyyden. Maat päättävät yhä itse tulo- ja yhteisöveroprosentteinsa, ellei kaikki sovi muuttavansa sitä.",
+      "source": { "label": "SEUT 113 ja 115 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Verot ovat tapa, jolla maa maksaa kouluistaan, sairaaloistaan ja eläkkeistään. Äänestäjät odottavat oman parlamenttinsa päättävän niistä, ja verokilpailu pitää hallitukset kurissa."
+    },
+    {
+      "id": "defence",
+      "text": "Puolustuksen pitäisi pysyä kansallisena vastuuna, ja maiden pitäisi tehdä yhteistyötä vain, kun ne itse niin päättävät.",
+      "reverse": true,
+      "fact": "EU:lla ei ole pysyvää armeijaa. 23 jäsenvaltiosta 27:stä kuuluu Natoon, ja puolustuksesta päätetään maakohtaisesti; EU-maat voivat tehdä yhteistyötä puolustushankkeissa vapaaehtoisesti.",
+      "source": { "label": "SEU 42 artikla; Naton jäsenluettelo", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Nuorten lähettäminen taisteluun on vakavin päätös, jonka valtio tekee. Monien mielestä sen pitäisi olla vastuussa vain kansalliselle parlamentille, ja Nato tarjoaa jo yhteisen puolustuksen."
+    },
+    {
+      "id": "commission-president",
+      "text": "EU:n toimeenpanevan vallan päämiehen, komission puheenjohtajan, pitäisi tulla valituksi demokraattisesti, joko suoraan äänestäjien tai valitun Euroopan parlamentin toimesta, eikä kansallisten johtajien nimeämänä.",
+      "reverse": false,
+      "fact": "Nykyään kansalliset johtajat Eurooppa-neuvostossa ehdottavat komission puheenjohtajaa, ja Euroopan parlamentti hyväksyy tai hylkää hänet. Äänestäjät eivät valitse häntä suoraan.",
+      "source": { "label": "SEU 17 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Kansalliset johtajat on itse valittu, ja heidän sanansa pitää komission vastuussa maille, joiden täytyy panna sen päätökset täytäntöön. Parlamentin tai koko Euroopan äänestyksen valitsema puheenjohtaja voisi joutua ristiriitaan heidän kanssaan tai olla vähemmän vastuussa pienemmille maille."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Euroopan parlamentin pitäisi voida ehdottaa lakeja itse, kuten kansalliset parlamentit voivat.",
+      "reverse": false,
+      "fact": "Vain Euroopan komissio voi muodollisesti ehdottaa EU-lakeja. Parlamentti ja neuvosto voivat pyytää sitä tekemään niin, mutta eivät voi laatia ehdotusta itse.",
+      "source": { "label": "SEU 17 artikla; SEUT 225 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Yksi lakeja ehdottava elin pitää ne johdonmukaisina ja koko unionin kannalta kohdennettuina. 700 hengen parlamenttien olisi vaikea laatia tasapainoista lainsäädäntöä."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Päätökset pitäisi tehdä kansallisella tasolla aina kun mahdollista, vaikka EU tekisi silloin vähemmän rajat ylittäviin ongelmiin, kuten ilmastoon tai muuttoliikkeeseen.",
+      "reverse": true,
+      "fact": "EU:n toissijaisuusperiaate sanoo jo, että EU:n pitäisi toimia vain siellä, missä jäsenvaltiot eivät yksin voi riittävästi saavuttaa tavoitteita.",
+      "source": { "label": "SEU 5 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Rajat ylittäviä ongelmia ei yksi maa voi ratkaista yksin, ja 27 erillistä sääntöä tarkoittaa aukkoja ja viiveitä. Yhteistoiminta on usein ainoa tapa saada tuloksia."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EU:n pitäisi voida kerätä omia veroja sen sijaan, että se luottaa pääosin kansallisten hallitusten maksuihin.",
+      "reverse": false,
+      "fact": "EU:n budjetti on noin 1 % EU:n yhteenlasketusta taloudesta. Se rahoitetaan tulleilla, osuudella arvonlisäverosta, muovimaksulla ja kansallisten hallitusten maksuosuuksilla. Rahoitustavan muuttaminen vaatii kaikki 27 hallitusta sekä kansallisen ratifioinnin.",
+      "source": { "label": "EU:n budjetti: mistä rahat tulevat", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Kansalaisten verottaminen on valtion vallan ydin. Ilman että kansalliset hallitukset hallitsevat rahaa, äänestäjät menettävät mahdollisuuden vaatia ketään tilille siitä, miten sitä käytetään."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Maan oman perustuslain ja tuomioistuinten pitäisi aina olla viimeinen sana EU-oikeuden suhteen.",
+      "reverse": true,
+      "fact": "EU:n tuomioistuin on vuodesta 1964 katsonut, että EU-oikeus syrjäyttää kansallisen oikeuden. Jotkin kansalliset perustuslakituomioistuimet hyväksyvät tämän vain rajoin.",
+      "source": { "label": "Costa vastaan ENEL (1964), asia 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Jos kansallinen oikeus voidaan syrjäyttää aina kun EU-oikeus sanoo toisin, kansalaisten omat perustuslait menettävät merkityksensä. Viimeisen sanan pitäisi olla kansalla ja tuomioistuimilla, jotka äänestäjät ovat valinneet."
+    },
+    {
+      "id": "treaty-change",
+      "text": "EU:n perussopimusten muuttaminen pitäisi vaatia enemmistön hyväksyntä, ei jokaisen yksittäisen maan.",
+      "reverse": false,
+      "fact": "Perussopimuksen muuttaminen vaatii nykyään jokaisen hallituksen suostumuksen ja sitten jokaisen maan ratifioinnin, joskus kansanäänestyksellä.",
+      "source": { "label": "SEU 48 artikla", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Perussopimukset ovat sopimus, johon jokainen maa on liittynyt. Jos enemmistö voisi kirjoittaa ne uudelleen, muutoksia voitaisiin pakottaa maalle, joka ei koskaan hyväksynyt niitä, eikä sillä olisi muuta tietä kuin erota."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Jokainen uusi eurooppalainen perustuslaki pitäisi laatia kansalaisten suoralla osallistumisella, ei vain hallitusten.",
+      "reverse": false,
+      "fact": "Vuosien 2021–2022 Euroopan tulevaisuutta käsitellyt konferenssi toi yhteen kansalaisia ja poliitikkoja ja tuotti 49 ehdotusta. Perussopimuksen muutoksesta on silti sovittava hallitusten kesken.",
+      "source": { "label": "Euroopan tulevaisuutta käsitellyt konferenssi, loppuraportti", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Valitut hallitukset ja parlamentit edustavat jo kansalaisia, ja perustuslait on kauan kirjoittanut ne. Kansalaisfoorumista on vaikea tehdä aidosti edustavaa, ja se voisi hidastaa tai kiertää valittuja elimiä."
+    }
+  ]
+}
