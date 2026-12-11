@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Cé chomh cónaidhmeach is atá tú?",
+    "intro": "Deich ráiteas faoin gcaoi ar chóir an Eoraip a rialú. Abair cé chomh mór is a aontaíonn tú le gach ceann acu. Níl aon fhreagraí cearta ann agus ní fheiceann aon duine do fhreagraí: fanann siad i do bhrabhsálaí.",
+    "start": "Tosaigh an tráth na gceist",
+    "time": "Thart ar dhá nóiméad",
+    "of": "{n} as {total}",
+    "agree5": "Aontaím go láidir",
+    "agree4": "Aontaím",
+    "agree3": "Neodrach",
+    "agree2": "Easaontaím",
+    "agree1": "Easaontaím go láidir",
+    "skip": "Níl a fhios agam, scipeáil",
+    "skipped": "Scipeáilte",
+    "back": "Siar",
+    "fact": "Cad a deir na rialacha inniu",
+    "source": "Foinse",
+    "resultKicker": "Do thoradh",
+    "resultLine": "Tá tú {pct}% cónaidhmeach",
+    "resultSkipped": "Scipeáil tú {n} as {total} ráiteas, mar sin tá an toradh bunaithe ar an gcuid eile.",
+    "tooFew": "Scipeáil tú an iomarca ráiteas le haghaidh toradh cóir. Bain triail eile as agus freagair cúig cinn ar a laghad.",
+    "scale": "Ó 0% (fanann na cinntí ag rialtais náisiúnta) go 100% (aistrítear na cinntí chuig institiúidí Eorpacha).",
+    "howScored": "Conas a oibrítear amach é",
+    "howScoredText": "Faigheann gach freagra idir 0 agus 4 phointe sa treo cónaidhmeach. Tá ceithre cinn de na deich ráiteas scríofa ar an gcaoi eile d'aon ghnó, ionas nach n-ardóidh an scór má aontaíonn tú le gach rud. Is é do scór an t-iomlán mar chéatadán den uasmhéid a d'fhéadfá a fháil ar na ráitis a d'fhreagair tú.",
+    "yourAnswers": "Do fhreagraí, agus an cás ar an taobh eile",
+    "otherSide": "An argóint is fearr ón taobh eile",
+    "youSaid": "Dúirt tú",
+    "shareH": "Roinn do thoradh",
+    "shareText": "Táim {pct}% cónaidhmeach. Cé chomh cónaidhmeach is atá tusa?",
+    "shareImage": "Roinn mar phictiúr",
+    "shareLink": "Cóipeáil an nasc",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Nasc cóipeáilte",
+    "downloaded": "Pictiúr sábháilte",
+    "retake": "Déan arís é",
+    "friend": "Fuair cara {pct}%. Cá bhfuil tusa?",
+    "ctaH": "An bhfuil Eoraip uait ina gcinneann saoránaigh?",
+    "ctaP": "Is feachtas saoránach neamhspleách é Federalise Europe ar son Eoraip dhaonlathach, chónaidhmeach. Tógann sé deich soicind ballraíocht a bhaint amach.",
+    "ctaBtn": "Bí i do bhall",
+    "whoH": "Cé a rinne an tráth na gceist seo",
+    "whoText": "Is feachtas é Federalise Europe ar son Eoraip chónaidhmeach, mar sin tá dearcadh againn. Scríomar na ráitis le bheith cóir don dá thaobh, agus insíonn gach ceann acu, le foinse, cad a deir na rialacha inniu. Má cheapann tú go bhfuil ráiteas claonta nó fíric mícheart, scríobh chugainn ag hello@federalise.eu agus cuirfimid ceart é.",
+    "loadError": "Níorbh fhéidir an tráth na gceist a luchtú. Athnuaigh an leathanach.",
+    "bands": [
+      { "max": 20, "name": "Go láidir náisiúnta", "text": "Ba mhaith leat go bhfanfadh na cinntí ag rialtais agus parlaimintí náisiúnta, agus tá tú faichilleach faoi níos mó cumhachta a thabhairt don Bhruiséil." },
+      { "max": 40, "name": "Claonta i dtreo an náisiúnta", "text": "B'fhearr leat formhór na cumhachta a choinneáil sa bhaile, le comhoibriú Eorpach nuair a roghnaíonn na tíortha é." },
+      { "max": 60, "name": "Sa lár", "text": "Feiceann tú cúiseanna ar an dá thaobh. Oibríonn rudaí áirithe is fearr le chéile, rudaí eile níos gaire don bhaile." },
+      { "max": 80, "name": "Claonta i dtreo an chónaidhmigh", "text": "Síleann tú gur chóir don Eoraip a bheith in ann gníomhú mar cheann amháin ar na cúrsaí móra, le rialú daonlathach níos soiléire." },
+      { "max": 100, "name": "Go láidir cónaidhmeach", "text": "Ba mhaith leat go rialófaí an Eoraip mar dhaonlathas amháin, agus vótaí in áit na veto náisiúnta." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Maidir le beartas eachtrach agus smachtbhannaí, ba chóir don Aontas cinneadh a dhéanamh le tromlach, fiú má easaontaíonn rialtas tíre.",
+      "reverse": false,
+      "fact": "Inniu éilíonn na cinntí seo go n-aontódh na 27 rialtas go léir (d'aon toil), mar sin is féidir le haon cheann acu iad a bhlocáil. Glactar formhór dlíthe eile an Aontais le tromlach cáilithe: 55% de na tíortha ar a laghad a ionadaíonn do 65% de dhaonra an Aontais ar a laghad.",
+      "source": { "label": "Airteagail 24 agus 31 CAE; Airteagal 16 CAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Tá beartas eachtrach tíre ceangailte lena slándáil agus lena stair. D'fhéadfaí rialtas a chuirtear faoi bhrú vótála maidir le smachtbhannaí nó cogadh a chur d'fhiacha air beartas a thacú nach nglacann a vótálaithe leis, agus d'fhéadfadh sé sin an t-aontas a bhriseadh."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Ba chóir do gach tír veto a choinneáil ar rialacha cánach an Aontais ar fad.",
+      "reverse": true,
+      "fact": "Éilíonn rialacha cánach an Aontais, mar shampla comhchuibhiú CBL, d'aon toil inniu. Socraíonn tíortha a rátaí cánach ioncaim agus cuideachta féin fós, mura n-aontaíonn siad go léir é sin a athrú.",
+      "source": { "label": "Airteagail 113 agus 115 CFAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Is trí chánacha a íocann tír as scoileanna, ospidéil agus pinsin. Tá vótálaithe ag súil go gcinnfidh a bparlaimint féin iad, agus coinníonn iomaíocht cánach rialtais macánta."
+    },
+    {
+      "id": "defence",
+      "text": "Ba chóir go bhfanfadh an chosaint ina freagracht náisiúnta, agus go gcomhoibreodh tíortha ach amháin nuair a roghnaíonn siad é.",
+      "reverse": true,
+      "fact": "Níl arm buan ag an Aontas. Baineann 23 de na 27 mBallstát leis an NATO, agus cinntear an chosaint tír ar thír; féadann tíortha an Aontais comhoibriú ar thionscadail chosanta le toil.",
+      "source": { "label": "Airteagal 42 CAE; liosta de bhaill an NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Is é daoine óga a chur ag troid an cinneadh is tromchúisí a dhéanann stát. Áitíonn go leor nár chóir é a bheith freagrach ach do pharlaimint náisiúnta, agus cuireann an NATO cosaint chomhchoiteann ar fáil cheana."
+    },
+    {
+      "id": "commission-president",
+      "text": "Ba chóir ceann feidhmiúcháin an Aontais, Uachtarán an Choimisiúin, a thoghadh go daonlathach, go díreach ag vótálaithe nó ag Parlaimint na hEorpa tofa, seachas é a ainmniú ag ceannairí náisiúnta.",
+      "reverse": false,
+      "fact": "Inniu molann ceannairí náisiúnta sa Chomhairle Eorpach Uachtarán an Choimisiúin, agus formheasann nó diúltaíonn Parlaimint na hEorpa dó. Ní thoghann vótálaithe go díreach é.",
+      "source": { "label": "Airteagal 17 CAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Is tofa iad na ceannairí náisiúnta iad féin, agus coinníonn a dtuairim an Coimisiún freagrach do na tíortha ar gá dóibh a chinntí a chur i bhfeidhm. D'fhéadfadh uachtarán a thoghfadh an Pharlaimint nó vóta ar fud na hEorpa teacht salach orthu nó a bheith níos lú freagrach do thíortha níos lú."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Ba chóir do Pharlaimint na hEorpa a bheith in ann dlíthe a mholadh í féin, mar is féidir le parlaimintí náisiúnta.",
+      "reverse": false,
+      "fact": "Ní féidir ach leis an gCoimisiún Eorpach dlíthe an Aontais a mholadh go foirmiúil. Is féidir leis an bParlaimint agus leis an gComhairle é a iarraidh air, ach ní féidir leo an moladh a scríobh iad féin.",
+      "source": { "label": "Airteagal 17 CAE; Airteagal 225 CFAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Coinníonn aon chorp amháin a mholann dlíthe iad comhleanúnach agus dírithe ar an aontas ar fad. Bheadh sé deacair ag go leor parlaimintí de 700 duine reachtaíocht chothromaithe a dhréachtú."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Ba chóir cinntí a dhéanamh ar leibhéal náisiúnta aon uair is féidir, fiú má dhéanann an tAontas níos lú faoi fhadhbanna a théann thar theorainneacha, mar shampla aeráid nó imirce.",
+      "reverse": true,
+      "fact": "Deir prionsabal na coimhdeachta ag an Aontas cheana gur chóir don Aontas gníomhú ach amháin nuair nach féidir leis na Ballstáit na cuspóirí a bhaint amach go leordhóthanach leo féin.",
+      "source": { "label": "Airteagal 5 CAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Ní féidir le tír amháin fadhbanna a théann thar theorainneacha a réiteach léi féin, agus ciallaíonn 27 riail ar leith bearnaí agus moilleanna. Is minic gurb é gníomhú le chéile an t-aon bhealach chun toradh a fháil."
+    },
+    {
+      "id": "own-taxes",
+      "text": "Ba chóir don Aontas a chánacha féin a ardú, in ionad bheith ag brath go príomha ar íocaíochtaí ó rialtais náisiúnta.",
+      "reverse": false,
+      "fact": "Is thart ar 1% de gheilleagar comhcheangailte an Aontais é buiséad an Aontais. Maoinítear é le dleachtanna custaim, cuid de CBL, leibhéal plaisteach agus ranníocaíochtaí ó rialtais náisiúnta. Chun an chaoi a maoinítear é a athrú teastaíonn na 27 rialtas go léir, móide daingniú náisiúnta.",
+      "source": { "label": "Buiséad an Aontais: cá as a dtagann an t-airgead", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Is é cánachas a ghearradh ar shaoránaigh croílár chumhacht stáit. Gan rialtais náisiúnta ag rialú an airgid, cailleann vótálaithe an cumas aon duine a chur faoi chuntas as an gcaoi a gcaitear é."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Ba chóir go mbeadh an focal deireanach ag bunreacht agus cúirteanna tíre féin ar dhlí an Aontais i gcónaí.",
+      "reverse": true,
+      "fact": "Tá cinneadh ag Cúirt Bhreithiúnais an Aontais ó 1964 go bhfuil tosaíocht ag dlí an Aontais ar an dlí náisiúnta. Ní ghlacann roinnt cúirteanna bunreachtúla náisiúnta leis seo ach laistigh de theorainneacha.",
+      "source": { "label": "Costa v ENEL (1964), Cás 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Má is féidir an dlí náisiúnta a chur i leataobh aon uair a deir dlí an Aontais a mhalairt, cailleann bunreachtanna na saoránach a gciall. Ba chóir go mbeadh an focal deireanach ag an bpobal agus ag na cúirteanna a roghnaigh vótálaithe."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Ba chóir formheas tromlaigh a bheith de dhíth chun conarthaí an Aontais a athrú, ní formheas gach tíre.",
+      "reverse": false,
+      "fact": "Inniu teastaíonn ó athrú conartha go n-aontódh gach rialtas, agus ansin go ndaingneodh gach tír é, uaireanta le reifreann.",
+      "source": { "label": "Airteagal 48 CAE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Is é na conarthaí an socrú ar ghlac gach tír leis. Dá bhféadfadh tromlach iad a athscríobh, d'fhéadfaí athruithe a bhrú ar thír nár aontaigh riamh leo, agus ní bheadh aon bhealach amach aici ach imeacht."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Ba chóir aon bhunreacht Eorpach nua a dhréachtú le rannpháirtíocht dhíreach na saoránach, ní rialtais amháin.",
+      "reverse": false,
+      "fact": "Thug an Chomhdháil ar Thodhchaí na hEorpa in 2021–2022 saoránaigh agus polaiteoirí le chéile agus tháirg sí 49 moladh. Ní mór do rialtais aon athrú conartha a chomhaontú fós.",
+      "source": { "label": "An Chomhdháil ar Thodhchaí na hEorpa, tuarascáil deiridh", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Is ionadaithe cheana iad rialtais agus parlaimintí tofa ar shaoránaigh, agus bhí bunreachtanna scríofa acu le fada. Is deacair tionól saoránach a dhéanamh fíor-ionadaíoch agus d'fhéadfadh sé na comhlachtaí tofa a mhoilliú nó a sheachaint."
+    }
+  ]
+}

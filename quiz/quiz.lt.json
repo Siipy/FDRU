@@ -1,7 +1,7 @@
 {
   "ui": {
     "title": "Kiek esate federalistas?",
-    "intro": "Dešimt teiginių apie tai, kaip turėtų būti valdoma Europa. Pasakykite, kiek sutinkate su kiekvienu. Teisingų atsakymų nėra, o jūsų atsakymų niekas nmato: jie lieka jūsų naršyklėje.",
+    "intro": "Dešimt teiginių apie tai, kaip turėtų būti valdoma Europa. Pasakykite, kiek sutinkate su kiekvienu. Teisingų atsakymų nėra, o jūsų atsakymų niekas nemato: jie lieka jūsų naršyklėje.",
     "start": "Pradėti viktoriną",
     "time": "Maždaug dvi minutės",
     "of": "{n} iš {total}",
