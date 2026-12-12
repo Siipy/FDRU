@@ -9,6 +9,7 @@
 // Data: HowTheyVote.eu, Open Database License 1.0 (https://howtheyvote.eu/data).
 // Only name, country, group, party and the vote are published. Nothing else from members.csv
 // (no birth dates, emails, social accounts or photos) ever leaves this script.
+import { addSkipLink } from './skip-link.mjs';
 import { createReadStream, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createGunzip } from 'node:zlib';
 import { createInterface } from 'node:readline';
@@ -193,7 +194,7 @@ const list = [...byCountry.keys()].filter(cc => countries.has(cc)).sort((a, b) =
 
 // index
 mkdirSync(join(ROOT, 'votes/data'), { recursive: true });
-writeFileSync(join(ROOT, 'votes/index.html'), shell({
+writeFileSync(join(ROOT, 'votes/index.html'), addSkipLink(shell({
   path: '/votes/',
   title: 'How did your country’s MEPs vote on European integration?',
   desc: 'Pick your country and see how its MEPs voted on treaty change, voting rules, Parliament’s powers, enlargement and defence. Every vote sourced and checkable.',
@@ -212,7 +213,7 @@ ${methodology}
     <p>Federalise Europe is an independent citizens' campaign to end the national veto and build a European democracy you can vote for. Become a member and watch the map of Europe fill up.</p>
     <a class="btn-gold" href="/#join" data-track="Add your star click" data-track-place="votes page"><span>Become a member</span><svg aria-hidden="true"><use href="#star"/></svg></a>
   </aside>`,
-}));
+})));
 
 // country pages
 const csv = [['vote_id', 'vote_date', 'vote_title', 'mep', 'country', 'group', 'national_party', 'position']];
@@ -234,7 +235,7 @@ for (const cc of list) {
   }
   const path = `/votes/${slug(name)}/`;
   mkdirSync(join(ROOT, path.slice(1)), { recursive: true });
-  writeFileSync(join(ROOT, path.slice(1), 'index.html'), shell({
+  writeFileSync(join(ROOT, path.slice(1), 'index.html'), addSkipLink(shell({
     path,
     title: `How ${name}’s MEPs voted on European integration`,
     desc: `How the MEPs from ${name} voted on treaty change, voting rules, Parliament’s powers, enlargement and defence. Each vote sourced to the official record.`,
@@ -255,7 +256,7 @@ ${rowsHtml}
   <h2>The votes</h2>
 ${voteList()}
   <p class="fine">Data source: <a href="https://howtheyvote.eu">HowTheyVote.eu</a> (<a href="https://opendatacommons.org/licenses/odbl/1.0/">Open Database License</a>). <a href="/votes/#how">How this works</a>.</p>`,
-  }));
+  })));
 }
 const toCsv = a => a.map(r => r.map(x => /[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x).join(',')).join('\n') + '\n';
 writeFileSync(join(ROOT, 'votes/data/mep-votes.csv'), toCsv(csv));
