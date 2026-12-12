@@ -148,6 +148,7 @@ function shell({ path, title, desc, crumbs, body }) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc, url: SITE + path, inLanguage: "en-GB", isPartOf: { "@type": "WebSite", name: "Federalise Europe", url: SITE + "/" } }).replace(/</g, "\\u003c")}</script>
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
