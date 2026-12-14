@@ -406,6 +406,19 @@ textarea:focus{border-color:var(--gold);background-color:rgba(0,23,77,.6)}
 .donate-btn:hover{background:#fff}
 .donate-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .doc a.donate-btn{color:var(--ink)}
+.card-pay{padding:20px 22px;border:1px solid var(--hair);border-radius:12px;background:rgba(0,23,77,.45)}
+.card-pay .lbl{display:block;margin-bottom:6px}
+.card-intro{margin:0 0 14px}
+.amounts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.amt,.amt-other,.cur-btn{border:1px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:600 16px/1 var(--body);padding:12px 18px;cursor:pointer}
+.amt[aria-pressed=true],.cur-btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.amt-other{display:inline-flex;align-items:center;gap:6px;cursor:text}
+.amt-other input{width:70px;border:0;background:transparent;color:#fff;font:inherit;outline:0}
+.amt-other:focus-within{border-color:var(--gold)}
+.cur{display:flex;gap:10px;margin:0 0 16px}
+.cur-btn{padding:8px 14px;font-size:14px}
+.card-pay .donate-btn{margin-bottom:4px}
+.card-thanks{padding:16px 20px;border:1px solid var(--gold);border-radius:12px}
 .bank{margin-top:16px;padding:20px 22px;border:1px solid var(--hair);border-radius:12px;background:rgba(0,23,77,.45)}
 .bank dl{margin:0}
 .bank dl>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--hair)}
