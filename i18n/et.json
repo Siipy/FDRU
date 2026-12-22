@@ -129,7 +129,7 @@
   "js.inviteNote": "Kõik, kes liituvad sinu linkide kaudu, loetakse sinu omaks. Vaata oma arvu igal ajal: {link}",
   "js.mineTitle": "Sinu lingi kaudu lisatud tähed: {n}",
   "js.mineNone": "Sinu lingi kaudu pole veel ühtegi tähte. Saada see kolmele inimesele.",
-  "f.why": "Miks sinu e-post? Iga liige on üks päris inimene, seega küsime ühe e-posti liikme kohta. Kampaania e-kirjad on sinu valik allpool.",
+  "f.why": "Üks e-post liikme kohta, et iga täht oleks päris inimene. Kampaania e-kirjad on sinu valik allpool.",
   "f.member": "Hakka liikmeks (tasuta)",
   "f.memberNote": "Sinu liikmelisus paneb sinu tähe kaardile.",
   "f.pick": "Jätkamiseks vali e-kirjade valik.",
