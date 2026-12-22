@@ -129,7 +129,7 @@
   "js.inviteNote": "Jokainen, joka liittyy linkkiesi kautta, lasketaan sinulle. Näet lukusi milloin vain osoitteessa {link}",
   "js.mineTitle": "Linkkisi kautta lisätyt tähdet: {n}",
   "js.mineNone": "Linkkisi kautta ei ole vielä tullut tähtiä. Lähetä se kolmelle ihmiselle.",
-  "f.why": "Miksi sähköpostisi? Jokainen jäsen on yksi oikea ihminen, joten pyydämme yhden sähköpostin jäsentä kohti. Kampanjan sähköpostit ovat oma valintasi alla.",
+  "f.why": "Yksi sähköposti jäsentä kohti, jotta jokainen tähti on oikea ihminen. Kampanjan sähköpostit ovat oma valintasi alla.",
   "f.member": "Liity jäseneksi (ilmainen)",
   "f.memberNote": "Jäsenyytesi laittaa tähtesi kartalle.",
   "f.pick": "Valitse sähköpostivaihtoehto jatkaaksesi.",
