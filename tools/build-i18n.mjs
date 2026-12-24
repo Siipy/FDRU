@@ -14,11 +14,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COUNTRY_PATHS } from './countries-data.mjs';
+import { addSkipLink } from './skip-link.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://federalise.eu';
 const read = p => readFileSync(join(ROOT, p), 'utf8');
-const write = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); };
+const write = (p, s) => { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), p.endsWith('.html') ? addSkipLink(s) : s); };
 
 // code (folder and hreflang), locale (numbers, plurals, country names), name in its own language.
 // The 24 official EU languages, then other European languages. English first, the rest by name.
