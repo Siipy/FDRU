@@ -58,7 +58,28 @@
 
   <h2>Chip in</h2>
   <div class="donate-options">
-    <!-- To add a platform (Ko-fi, Stripe, …), copy one <a class="donate-btn"> below and change href, the label and data-track-platform. -->
+    <!-- To add a platform (Ko-fi, …), copy one <a class="donate-btn"> below and change href, the label and data-track-platform. -->
+    <div class="donate-opt">
+      <div class="card-pay" id="cardPay">
+        <b class="lbl">Give by card</b>
+        <p class="fine card-intro">Pay securely on Stripe's page. Debit and credit cards, Apple Pay and Google Pay work.</p>
+        <div class="amounts" role="group" aria-label="Amount">
+          <button type="button" class="amt" data-amt="5" aria-pressed="false"><span data-sym>€</span>5</button>
+          <button type="button" class="amt" data-amt="10" aria-pressed="true"><span data-sym>€</span>10</button>
+          <button type="button" class="amt" data-amt="25" aria-pressed="false"><span data-sym>€</span>25</button>
+          <button type="button" class="amt" data-amt="50" aria-pressed="false"><span data-sym>€</span>50</button>
+          <label class="amt-other"><span data-sym>€</span><input id="c-amt" type="number" inputmode="decimal" min="2" max="500" step="1" placeholder="Other" aria-label="Other amount"></label>
+        </div>
+        <div class="cur" role="group" aria-label="Currency">
+          <button type="button" class="cur-btn" data-cur="eur" aria-pressed="true">Euros €</button>
+          <button type="button" class="cur-btn" data-cur="gbp" aria-pressed="false">Pounds £</button>
+        </div>
+        <button class="donate-btn" id="cardGo" type="button" data-track="Donate card click" data-track-platform="stripe"><svg aria-hidden="true"><use href="#star"/></svg><span>Give by card</span></button>
+        <p class="form-msg" id="cardMsg" role="status" aria-live="polite"></p>
+        <p class="fine">Between 2 and 500. Card payments are handled by Stripe, so your card details never reach this site. Stripe will ask for your email to send a receipt.</p>
+      </div>
+      <p class="card-thanks" id="cardThanks" hidden><strong>Thank you, your gift went through.</strong> Stripe will email you a receipt.</p>
+    </div>
     <div class="donate-opt">
       <button class="donate-btn" id="bankReveal" type="button" aria-expanded="false" aria-controls="bankPanel" data-track="Donate bank details reveal" data-track-platform="bank-transfer"><svg aria-hidden="true"><use href="#star"/></svg><span>Support the team</span></button>
       <div class="bank" id="bankPanel" hidden>
@@ -95,5 +116,6 @@
 </footer>
 <script src="/assets/config.js"></script>
 <script src="/assets/donate.js" defer></script>
+<script src="/assets/donate-card.js" defer></script>
 </body>
 </html>
