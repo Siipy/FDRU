@@ -253,7 +253,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">stjärnor och fler blir det</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">stjärnor och fler blir det</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -267,10 +267,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Förnamn (frivilligt)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Elsa"></label>
         <label class="req"><span data-i="f.email">E-post</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Varför din e-postadress? Varje medlem är en riktig människa, så vi ber om en e-postadress per medlem. Mejl om kampanjen är ditt val nedan.</p>
+        <p class="why" id="whyEmail" data-i="f.why">En e-postadress per medlem, så att varje stjärna är en riktig människa. Mejl om kampanjen är ditt val nedan.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Ditt land</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">Ifyllt utifrån din uppkoppling. Ändra om det är fel, till exempel om du använder VPN. Vi sparar bara landet, aldrig din exakta position.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">Ifyllt utifrån din uppkoppling. Ändra om det är fel. Vi sparar bara landet, aldrig din exakta position.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">När du går med registreras ditt stöd för en politisk sak, vilket är känsliga personuppgifter. Vi använder dem bara för att sätta din stjärna på kartan och, om du nedan väljer mejl om kampanjen, för att skriva till dig om den. Vi delar eller säljer dem aldrig.</p>

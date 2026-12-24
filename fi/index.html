@@ -253,7 +253,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">tähteä ja lisää tulee</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">tähteä ja lisää tulee</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -267,10 +267,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Etunimi (vapaaehtoinen)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Aino"></label>
         <label class="req"><span data-i="f.email">Sähköposti</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Miksi sähköpostisi? Jokainen jäsen on yksi oikea ihminen, joten pyydämme yhden sähköpostin jäsentä kohti. Kampanjan sähköpostit ovat oma valintasi alla.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Yksi sähköposti jäsentä kohti, jotta jokainen tähti on oikea ihminen. Kampanjan sähköpostit ovat oma valintasi alla.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Maasi</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">Täytetty yhteytesi perusteella. Muuta, jos se on väärin, esimerkiksi jos käytät VPN:ää. Säilytämme vain maan, emme koskaan tarkkaa sijaintiasi.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">Täytetty yhteytesi perusteella. Muuta, jos se on väärin. Säilytämme vain maan, emme koskaan tarkkaa sijaintiasi.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Mukaan liittyminen tallentaa tukesi poliittiselle asialle, mikä on arkaluonteista henkilötietoa. Käytämme sitä vain tähtesi laittamiseen kartalle ja, jos valitset alla kampanjan sähköpostit, niiden lähettämiseen. Emme koskaan jaa tai myy sitä.</p>

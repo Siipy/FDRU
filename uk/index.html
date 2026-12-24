@@ -254,7 +254,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">зірок, і їх більшає</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">зірок, і їх більшає</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -268,10 +268,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Ім'я (необов'язково)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Оксана"></label>
         <label class="req"><span data-i="f.email">Ел. пошта</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Навіщо твоя електронна пошта? Кожен учасник — це одна справжня людина, тому ми просимо одну адресу на учасника. Листи про кампанію — твій вибір нижче.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Одна адреса на учасника, щоб кожна зірка була справжньою людиною. Листи про кампанію — твій вибір нижче.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Ваша країна</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">Заповнено за вашим підключенням. Змініть, якщо неправильно, наприклад, якщо користуєтеся VPN. Ми зберігаємо лише країну, ніколи вашу точну локацію.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">Заповнено за вашим підключенням. Змініть, якщо неправильно. Ми зберігаємо лише країну, ніколи вашу точну локацію.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Приєднання фіксує твою підтримку політичної справи, а це чутливі персональні дані. Ми використовуємо їх лише щоб поставити твою зірку на мапу і, якщо нижче ти обереш листи про кампанію, щоб писати тобі про неї. Ми ніколи не передаємо і не продаємо їх.</p>

@@ -253,7 +253,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">de stele și tot mai multe</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">de stele și tot mai multe</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -267,10 +267,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Prenume (opțional)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Ioana"></label>
         <label class="req"><span data-i="f.email">E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">De ce e-mailul tău? Fiecare membru este o persoană reală, așa că cerem un e-mail per membru. E-mailurile campaniei sunt alegerea ta, mai jos.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Un e-mail per membru, ca fiecare stea să fie o persoană reală. E-mailurile campaniei sunt alegerea ta, mai jos.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Țara ta</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">Completat după conexiunea ta. Schimb-o dacă e greșită, de exemplu dacă folosești un VPN. Păstrăm doar țara, niciodată locația ta exactă.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">Completat după conexiunea ta. Schimb-o dacă e greșită. Păstrăm doar țara, niciodată locația ta exactă.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Aderarea înregistrează sprijinul tău pentru o cauză politică, ceea ce reprezintă date personale sensibile. Le folosim doar pentru a pune steaua ta pe hartă și, dacă mai jos alegi e-mailurile campaniei, pentru a-ți scrie despre ea. Nu le partajăm și nu le vindem niciodată.</p>

@@ -254,7 +254,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">звезди и стават все повече</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">звезди и стават все повече</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -268,10 +268,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Име (по желание)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Мария"></label>
         <label class="req"><span data-i="f.email">Имейл</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Защо имейл? Всеки член е един реален човек, затова искаме по един имейл на член. Имейлите за кампанията са по твой избор по-долу.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Един имейл на член, за да е всяка звезда реален човек. Имейлите за кампанията са по твой избор по-долу.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Вашата държава</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">Попълнена е според връзката ви. Променете я, ако е грешна, например ако ползвате VPN. Пазим само държавата, никога точното ви местоположение.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">Попълнена е според връзката ви. Променете я, ако е грешна. Пазим само държавата, никога точното ви местоположение.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">Присъединяването записва подкрепата ти за политическа кауза, което са чувствителни лични данни. Използваме ги само за да сложим звездата ти на картата и, ако избереш по-долу да получаваш имейли за кампанията, за да ти пишем за нея. Никога не ги споделяме и не ги продаваме.</p>

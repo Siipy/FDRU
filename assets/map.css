@@ -56,6 +56,8 @@ html:has(.mapbody){background:#000A24}
   .map-total{margin-top:10px;font-size:15px}
   .map-actions{order:2;margin:0;height:76px;align-items:center;flex-wrap:nowrap}
   .map-join{min-width:0}
+  .map-actions .btn{flex:0 1 auto;min-width:0}
+  .map-actions .btn:not(.map-join){padding:12px 14px;font-size:14px;line-height:1.15}
   .map-note{order:3;margin:0;padding:34px var(--pad) 0;margin:0 calc(var(--pad) * -1);background:#000A24;border-top:1px solid var(--hair)}
   .map-top{order:4;margin:0 calc(var(--pad) * -1);padding:26px var(--pad) max(40px,env(safe-area-inset-bottom));background:#000A24}
   .map-top[hidden]{display:none}

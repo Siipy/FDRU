@@ -253,7 +253,7 @@
         <div class="tally" id="tally" hidden>
           <div class="tally-row">
             <svg class="tally-star" aria-hidden="true"><use href="#star"/></svg>
-            <p class="tally-n" aria-live="polite"><span id="tallyN">0</span><small data-i="tally.small">csillag, és egyre több</small></p>
+            <p class="tally-n" aria-live="polite"><span id="tallyN"></span><small data-i="tally.small">csillag, és egyre több</small></p>
           </div>
           <div class="tally-bar" aria-hidden="true"><i></i></div>
           <p class="tally-next" id="tallyNext"></p>
@@ -267,10 +267,10 @@
       <form id="joinForm" novalidate data-track-form="Sign-up">
         <label><span data-i="f.name">Keresztnév (nem kötelező)</span><input id="j-name" name="name" autocomplete="given-name" data-ia="placeholder:f.namePh" placeholder="Anna"></label>
         <label class="req"><span data-i="f.email">E-mail</span><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.eu" required></label>
-        <p class="why" id="whyEmail" data-i="f.why">Miért kell az e-mail-címed? Minden tag egy valódi ember, ezért tagonként egy e-mail-címet kérünk. A kampány e-mailjei az alábbi saját döntésed.</p>
+        <p class="why" id="whyEmail" data-i="f.why">Tagonként egy e-mail-cím, hogy minden csillag egy valódi ember legyen. A kampány e-mailjei az alábbi saját döntésed.</p>
         <div class="country-field" id="countryField" hidden>
           <label><span data-i="f.country">Az országod</span><select id="j-country" name="country" aria-describedby="countryNote"></select></label>
-          <p class="why" id="countryNote" data-i="f.countryNote">A kapcsolatod alapján kitöltve. Módosítsd, ha téves, például VPN használata esetén. Csak az országot őrizzük meg, a pontos tartózkodási helyedet soha.</p>
+          <p class="why" id="countryNote" data-i="f.countryNote">A kapcsolatod alapján kitöltve. Módosítsd, ha téves. Csak az országot őrizzük meg, a pontos tartózkodási helyedet soha.</p>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="fe_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="consent-notice consent-text" data-terms="2026-12-e" data-i="f.consent">A csatlakozással rögzítjük, hogy támogatsz egy politikai ügyet, ami különleges személyes adat. Csak arra használjuk, hogy a csillagodat felrakjuk a térképre, és ha lent a kampány e-mailjeit választod, hogy írjunk neked róla. Soha nem adjuk át és nem adjuk el.</p>
