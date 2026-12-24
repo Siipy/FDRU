@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Cik federālists esat?",
+    "intro": "Desmit apgalvojumi par to, kā būtu jāpārvalda Eiropa. Norādiet, cik lielā mērā piekrītat katram. Pareizu atbilžu nav, un jūsu atbildes neviens neredz: tās paliek jūsu pārlūkprogrammā.",
+    "start": "Sākt viktorīnu",
+    "time": "Apmēram divas minūtes",
+    "of": "{n} no {total}",
+    "agree5": "Pilnībā piekrītu",
+    "agree4": "Piekrītu",
+    "agree3": "Neitrāli",
+    "agree2": "Nepiekrītu",
+    "agree1": "Pilnībā nepiekrītu",
+    "skip": "Nezinu, izlaist",
+    "skipped": "Izlaists",
+    "back": "Atpakaļ",
+    "fact": "Ko noteikumi saka šodien",
+    "source": "Avots",
+    "resultKicker": "Jūsu rezultāts",
+    "resultLine": "Jūs esat {pct}% federālists",
+    "resultSkipped": "Jūs izlaidāt {n} no {total} apgalvojumiem, tāpēc rezultāts balstīts uz pārējiem.",
+    "tooFew": "Jūs izlaidāt pārāk daudz apgalvojumu, lai rezultāts būtu godīgs. Mēģiniet vēlreiz un atbildiet vismaz uz pieciem.",
+    "scale": "No 0% (lēmumi paliek valstu valdībām) līdz 100% (lēmumi pāriet Eiropas iestādēm).",
+    "howScored": "Kā tas tiek aprēķināts",
+    "howScoredText": "Katra atbilde federālā virzienā tiek vērtēta no 0 līdz 4 punktiem. Četri no desmit apgalvojumiem ar nolūku formulēti pretēji, lai piekrišana visam nepaaugstinātu rezultātu. Jūsu rezultāts ir summa procentos no maksimuma, ko varējāt iegūt par apgalvojumiem, uz kuriem atbildējāt.",
+    "yourAnswers": "Jūsu atbildes un otras puses argumenti",
+    "otherSide": "Otras puses labākais arguments",
+    "youSaid": "Jūs atbildējāt",
+    "shareH": "Dalieties ar rezultātu",
+    "shareText": "Esmu {pct}% federālists. Cik federālists esat jūs?",
+    "shareImage": "Dalīties kā attēlu",
+    "shareLink": "Kopēt saiti",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Saite nokopēta",
+    "downloaded": "Attēls saglabāts",
+    "retake": "Veikt vēlreiz",
+    "friend": "Draugs ieguva {pct}%. Kur esat jūs?",
+    "ctaH": "Vēlaties Eiropu, kur lemj pilsoņi?",
+    "ctaP": "Federalise Europe ir neatkarīga pilsoņu kampaņa par demokrātisku, federālu Eiropu. Kļūt par biedru aizņem desmit sekundes.",
+    "ctaBtn": "Kļūt par biedru",
+    "whoH": "Kas veidoja šo viktorīnu",
+    "whoText": "Federalise Europe ir kampaņa par federālu Eiropu, tāpēc mums ir savs viedoklis. Apgalvojumus esam uzrakstījuši tā, lai tie būtu taisnīgi pret abām pusēm, un katrs ar avotu norāda, ko noteikumi saka šodien. Ja uzskatāt, ka apgalvojums ir aizspriedumains vai fakts nepareizs, rakstiet mums uz hello@federalise.eu, un mēs to labosim.",
+    "loadError": "Viktorīnu neizdevās ielādēt. Atsvaidziniet lapu.",
+    "bands": [
+      { "max": 20, "name": "Noteikti nacionāls", "text": "Jūs vēlaties, lai lēmumi paliktu nacionālajām valdībām un parlamentiem, un esat piesardzīgs, nododot Briselei vairāk varas." },
+      { "max": 40, "name": "Drīzāk nacionāls", "text": "Jūs labāk atstātu lielāko daļu varas mājās, ar Eiropas sadarbību tur, kur valstis to izvēlas." },
+      { "max": 60, "name": "Pa vidu", "text": "Jūs redzat argumentus abās pusēs. Dažas lietas vislabāk darbojas kopā, citas – tuvāk mājām." },
+      { "max": 80, "name": "Drīzāk federāls", "text": "Jūs uzskatāt, ka Eiropai lielajos jautājumos jāspēj rīkoties kā vienam veselam, ar skaidrāku demokrātisko kontroli." },
+      { "max": 100, "name": "Noteikti federāls", "text": "Jūs vēlaties, lai Eiropu pārvaldītu kā vienu demokrātiju, kur nacionālos veto aizstātu balsojums." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Ārpolitikā un sankciju jautājumos ES būtu jālemj ar balsu vairākumu, pat ja kādas valsts valdība nepiekrīt.",
+      "reverse": false,
+      "fact": "Šodien šie lēmumi prasa visu 27 valdību piekrišanu (vienprātību), tāpēc jebkura var tos bloķēt. Lielākā daļa citu ES tiesību aktu tiek pieņemti ar kvalificētu balsu vairākumu: vismaz 55% valstu, kas pārstāv vismaz 65% ES iedzīvotāju.",
+      "source": { "label": "LES 24. un 31. pants; LES 16. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Valsts ārpolitika ir saistīta ar tās drošību un vēsturi. Valdība, kas sankciju vai kara jautājumā tiek pārbalsota, varētu tikt spiesta atbalstīt politiku, ko tās vēlētāji noraida, un tas varētu sašķelt savienību."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Katrai valstij būtu jāsaglabā veto tiesības attiecībā uz ES nodokļu noteikumiem.",
+      "reverse": true,
+      "fact": "ES nodokļu noteikumi, piemēram, PVN saskaņošana, šodien prasa vienprātību. Valstis joprojām pašas nosaka savas ienākuma un uzņēmumu nodokļa likmes, ja vien visas nepiekrīt to mainīt.",
+      "source": { "label": "LESD 113. un 115. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Ar nodokļiem valsts maksā par skolām, slimnīcām un pensijām. Vēlētāji gaida, ka par tiem lems viņu pašu parlaments, un nodokļu konkurence notur valdības godīgas."
+    },
+    {
+      "id": "defence",
+      "text": "Aizsardzībai būtu jāpaliek valsts atbildībai, un valstis sadarbotos tikai tad, kad pašas to izvēlas.",
+      "reverse": true,
+      "fact": "ES nav pastāvīgas armijas. 23 no 27 dalībvalstīm ir NATO dalībnieces, un par aizsardzību lemj valsts pēc valsts; ES valstis var brīvprātīgi sadarboties aizsardzības projektos.",
+      "source": { "label": "LES 42. pants; NATO dalībvalstu saraksts", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Jauniešu sūtīšana cīņā ir smagākais lēmums, ko pieņem valsts. Daudzi uzskata, ka tam būtu jābūt pakļautam tikai valsts parlamentam, un NATO jau nodrošina kolektīvo aizsardzību."
+    },
+    {
+      "id": "commission-president",
+      "text": "ES izpildvaras vadītājs, Komisijas priekšsēdētājs, būtu jāievēl demokrātiski, tieši vēlētājiem vai ievēlētajam Eiropas Parlamentam, nevis jāieceļ valstu līderiem.",
+      "reverse": false,
+      "fact": "Šodien valstu līderi Eiropadomē ierosina Komisijas priekšsēdētāju, bet Eiropas Parlaments viņu apstiprina vai noraida. Vēlētāji viņu tieši neievēl.",
+      "source": { "label": "LES 17. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Valstu līderi paši ir ievēlēti, un viņu vārds nodrošina, ka Komisija ir atbildīga valstīm, kam jāīsteno tās lēmumi. Parlamenta vai visas Eiropas balsojumā ievēlēts priekšsēdētājs varētu nonākt konfliktā ar tiem vai būt mazāk atbildīgs mazākajām valstīm."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Eiropas Parlamentam būtu jāspēj pašam ierosināt likumus, kā to var darīt valstu parlamenti.",
+      "reverse": false,
+      "fact": "Tikai Eiropas Komisija var oficiāli ierosināt ES tiesību aktus. Parlaments un Padome var to lūgt, bet pašas priekšlikumu uzrakstīt nevar.",
+      "source": { "label": "LES 17. pants; LESD 225. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Viena iestāde, kas ierosina likumus, tur tos saskanīgus un vērstus uz visu savienību. Daudziem 700 cilvēku parlamentiem būtu grūti izstrādāt līdzsvarotus tiesību aktus."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Lēmumi būtu jāpieņem valsts līmenī, kad vien tas iespējams, pat ja ES tad mazāk dara pārrobežu problēmu jomā, piemēram, klimata vai migrācijas.",
+      "reverse": true,
+      "fact": "ES subsidiaritātes princips jau nosaka, ka ES jārīkojas tikai tur, kur mērķus pietiekami labi nevar sasniegt dalībvalstis vienas pašas.",
+      "source": { "label": "LES 5. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Pārrobežu problēmas viena valsts viena pati neatrisinās, un 27 atsevišķi noteikumi nozīmē robus un kavēšanos. Rīkoties kopā bieži ir vienīgais ceļš uz rezultātu."
+    },
+    {
+      "id": "own-taxes",
+      "text": "ES būtu jāspēj iekasēt savus nodokļus, nevis galvenokārt paļauties uz valstu valdību maksājumiem.",
+      "reverse": false,
+      "fact": "ES budžets ir aptuveni 1% no ES kopējās ekonomikas. To finansē muitas nodokļi, daļa no PVN, plastmasas nodoklis un valstu valdību iemaksas. Finansēšanas veida maiņai vajadzīgas visas 27 valdības un valstu ratifikācija.",
+      "source": { "label": "ES budžets: no kurienes nāk nauda", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Pilsoņu aplikšana ar nodokļiem ir valsts varas kodols. Ja naudu nekontrolē valstu valdības, vēlētāji zaudē iespēju prasīt kādam atbildību par to, kā tā tiek tērēta."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Valsts pašas konstitūcijai un tiesām vienmēr būtu jābūt pēdējam vārdam pār ES tiesībām.",
+      "reverse": true,
+      "fact": "ES Tiesa kopš 1964. gada uzskata, ka ES tiesībām ir pārākums pār valsts tiesībām. Dažas valstu konstitucionālās tiesas to pieņem tikai noteiktās robežās.",
+      "source": { "label": "Costa pret ENEL (1964), lieta 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Ja valsts tiesības var atcelt vienmēr, kad ES tiesības nosaka citādi, pilsoņu pašu konstitūcijas zaudē jēgu. Pēdējam vārdam būtu jāpieder tautai un tiesām, ko izvēlējušies vēlētāji."
+    },
+    {
+      "id": "treaty-change",
+      "text": "ES līgumu grozīšanai būtu jāprasa vairākuma, nevis katras atsevišķas valsts piekrišana.",
+      "reverse": false,
+      "fact": "Līgumu grozīšana šodien prasa katras valdības piekrišanu un pēc tam katras valsts ratifikāciju, dažkārt ar referendumu.",
+      "source": { "label": "LES 48. pants", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Līgumi ir vienošanās, kurai pievienojusies katra valsts. Ja vairākums tos varētu pārrakstīt, pārmaiņas varētu uzspiest valstij, kas tām nekad nav piekritusi, un tai nebūtu cita ceļa kā izstāties."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Jebkura jauna Eiropas konstitūcija būtu jāizstrādā ar pilsoņu tiešu iesaisti, ne tikai valdību.",
+      "reverse": false,
+      "fact": "2021.–2022. gada Konference par Eiropas nākotni apvienoja pilsoņus un politiķus un izstrādāja 49 priekšlikumus. Jebkuru līgumu grozījumu tomēr joprojām jāsaskaņo valdībām.",
+      "source": { "label": "Konference par Eiropas nākotni, nobeiguma ziņojums", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Ievēlētās valdības un parlamenti jau pārstāv pilsoņus, un konstitūcijas sen rakstījuši tieši tie. Pilsoņu asambleju grūti padarīt patiesi reprezentatīvu, un tā varētu palēnināt vai apiet ievēlētās iestādes."
+    }
+  ]
+}

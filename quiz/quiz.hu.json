@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Mennyire vagy föderalista?",
+    "intro": "Tíz állítás arról, hogyan kellene Európát irányítani. Jelöld meg, mennyire értesz egyet mindegyikkel. Nincsenek jó válaszok, és a válaszaidat senki sem látja: a böngésződben maradnak.",
+    "start": "Kezdődjön a kvíz",
+    "time": "Körülbelül két perc",
+    "of": "{n}/{total}",
+    "agree5": "Teljesen egyetértek",
+    "agree4": "Egyetértek",
+    "agree3": "Semleges",
+    "agree2": "Nem értek egyet",
+    "agree1": "Egyáltalán nem értek egyet",
+    "skip": "Nem tudom, kihagyom",
+    "skipped": "Kihagyva",
+    "back": "Vissza",
+    "fact": "Mit mondanak ma a szabályok",
+    "source": "Forrás",
+    "resultKicker": "Az eredményed",
+    "resultLine": "{pct}%-ban vagy föderalista",
+    "resultSkipped": "Kihagytál {n} állítást a {total}-ból, ezért az eredmény a többin alapul.",
+    "tooFew": "Túl sok állítást hagytál ki ahhoz, hogy tisztességes eredmény szülessen. Próbáld újra, és válaszolj legalább ötre.",
+    "scale": "0%-tól (a döntések a nemzeti kormányoknál maradnak) 100%-ig (a döntések az európai intézményekhez kerülnek).",
+    "howScored": "Hogyan számoljuk",
+    "howScoredText": "Minden válasz 0 és 4 közötti pontot ér a föderális irányban. A tíz állításból négyet szándékosan fordítva fogalmaztunk meg, hogy a mindennel való egyetértés ne emelje az eredményt. A pontszámod az összpontszám annak a százalékában, amennyit a megválaszolt állításokon legfeljebb elérhettél.",
+    "yourAnswers": "A válaszaid és a másik oldal érvei",
+    "otherSide": "A másik oldal legjobb érve",
+    "youSaid": "Te ezt válaszoltad",
+    "shareH": "Oszd meg az eredményed",
+    "shareText": "{pct}%-ban vagyok föderalista. Te mennyire vagy az?",
+    "shareImage": "Megosztás képként",
+    "shareLink": "Link másolása",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link kimásolva",
+    "downloaded": "Kép mentve",
+    "retake": "Töltsd ki újra",
+    "friend": "Egy barátod {pct}%-ot ért el. Te hol tartasz?",
+    "ctaH": "Olyan Európát szeretnél, ahol a polgárok döntenek?",
+    "ctaP": "A Federalise Europe független polgári kampány egy demokratikus, föderális Európáért. A taggá válás tíz másodperc.",
+    "ctaBtn": "Légy tag",
+    "whoH": "Ki készítette ezt a kvízt",
+    "whoText": "A Federalise Europe egy föderális Európáért folytatott kampány, tehát van álláspontunk. Az állításokat mindkét félhez méltányosan fogalmaztuk meg, és mindegyik forrással együtt megmondja, mit mondanak ma a szabályok. Ha úgy gondolod, hogy egy állítás elfogult vagy egy tény téves, írj a hello@federalise.eu címre, és kijavítjuk.",
+    "loadError": "A kvíz nem töltődött be. Frissítsd az oldalt.",
+    "bands": [
+      { "max": 20, "name": "Határozottan nemzeti", "text": "Azt szeretnéd, hogy a döntések a nemzeti kormányoknál és parlamenteknél maradjanak, és óvakodsz attól, hogy még több hatalmat adjunk Brüsszelnek." },
+      { "max": 40, "name": "Inkább nemzeti", "text": "Jobban szeretnéd, ha a hatalom nagy része otthon maradna, az európai együttműködés pedig ott működne, ahol az országok akarják." },
+      { "max": 60, "name": "Félúton", "text": "Mindkét oldalon látsz érveket. Van, ami együtt működik a legjobban, és van, ami közelebb az otthonhoz." },
+      { "max": 80, "name": "Inkább föderális", "text": "Úgy gondolod, Európának a nagy kérdésekben egységesen kell tudnia fellépni, egyértelműbb demokratikus ellenőrzéssel." },
+      { "max": 100, "name": "Határozottan föderális", "text": "Azt szeretnéd, hogy Európát egyetlen demokráciaként irányítsák, a nemzeti vétókat pedig szavazás váltsa fel." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "A külpolitikában és a szankciók ügyében az EU-nak többségi szavazással kellene döntenie, még akkor is, ha egy ország kormánya nem ért egyet.",
+      "reverse": false,
+      "fact": "Ma ezekhez a döntésekhez mind a 27 kormány egyetértése kell (egyhangúság), így bármelyik blokkolhatja őket. Az uniós jogszabályok többségét minősített többséggel fogadják el: az országok legalább 55%-ának szavazatával, amelyek az EU lakosságának legalább 65%-át képviselik.",
+      "source": { "label": "Az EUSZ 24. és 31. cikke; az EUSZ 16. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Egy ország külpolitikája a biztonságához és a történelméhez kötődik. Az a kormány, amelyet leszavaznak szankciók vagy háború ügyében, kénytelen lehet olyan politikát támogatni, amelyet a választói elutasítanak, és ez szétzúzhatja az uniót."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Minden országnak meg kellene tartania a vétójogát az egész EU-ra kiterjedő adószabályok felett.",
+      "reverse": true,
+      "fact": "Az uniós adószabályokhoz, például az áfa harmonizálásához ma egyhangúság kell. Az országok továbbra is maguk állapítják meg a jövedelem- és társasági adókulcsaikat, hacsak mindannyian nem állapodnak meg ennek megváltoztatásában.",
+      "source": { "label": "Az EUMSZ 113. és 115. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Az adókból fizeti egy ország az iskoláit, kórházait és nyugdíjait. A választók azt várják, hogy a saját parlamentjük döntsön róluk, és az adóverseny tisztességben tartja a kormányokat."
+    },
+    {
+      "id": "defence",
+      "text": "A védelemnek nemzeti felelősségnek kellene maradnia, az országok pedig csak akkor működnének együtt, ha úgy döntenek.",
+      "reverse": true,
+      "fact": "Az EU-nak nincs állandó hadserege. A 27 tagállamból 23 tagja a NATO-nak, és a védelemről országonként döntenek; az uniós országok önként együttműködhetnek védelmi projektekben.",
+      "source": { "label": "Az EUSZ 42. cikke; a NATO-tagok listája", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Fiatalokat harcba küldeni a legsúlyosabb döntés, amelyet egy állam meghozhat. Sokan úgy vélik, hogy ez csak a nemzeti parlamenttől függhet, a NATO pedig már biztosítja a kollektív védelmet."
+    },
+    {
+      "id": "commission-president",
+      "text": "Az EU végrehajtó testületének vezetőjét, a Bizottság elnökét demokratikusan kellene megválasztani, közvetlenül a választóknak vagy a megválasztott Európai Parlamentnek, nem pedig a nemzeti vezetők jelölnék ki.",
+      "reverse": false,
+      "fact": "Ma az Európai Tanácsban a nemzeti vezetők javasolják a Bizottság elnökét, az Európai Parlament pedig jóváhagyja vagy elutasítja. A választók nem közvetlenül választják.",
+      "source": { "label": "Az EUSZ 17. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "A nemzeti vezetőket maguk is megválasztják, és a szavuk révén a Bizottság felel azoknak az országoknak, amelyeknek végre kell hajtaniuk a döntéseit. A Parlament vagy egész Európa szavazása által választott elnök összeütközésbe kerülhet velük, vagy kevésbé lenne elszámoltatható a kisebb országok felé."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Az Európai Parlamentnek maga is javasolhatnia kellene törvényeket, ahogy a nemzeti parlamentek.",
+      "reverse": false,
+      "fact": "Uniós jogszabályt hivatalosan csak az Európai Bizottság javasolhat. A Parlament és a Tanács kérheti rá, de a javaslatot nem írhatja meg maga.",
+      "source": { "label": "Az EUSZ 17. cikke; az EUMSZ 225. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Az, hogy egyetlen testület javasol törvényeket, egységessé és az egész unióra összpontosítóvá teszi azokat. Sok, 700 fős parlamentnek nehéz lenne kiegyensúlyozott jogszabályt szerkesztenie."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "A döntéseket lehetőleg nemzeti szinten kellene meghozni, még akkor is, ha az EU ezáltal kevesebbet tesz a határokon átnyúló problémák, például az éghajlat vagy a migráció ügyében.",
+      "reverse": true,
+      "fact": "Az EU szubszidiaritási elve már most is azt mondja, hogy az EU csak ott lépjen fel, ahol a célokat a tagállamok önmagukban nem tudják kellően megvalósítani.",
+      "source": { "label": "Az EUSZ 5. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "A határokon átnyúló problémákat egy ország egyedül nem oldhatja meg, 27 külön szabály pedig hiányosságokat és késedelmet jelent. A közös fellépés gyakran az egyetlen út az eredményhez."
+    },
+    {
+      "id": "own-taxes",
+      "text": "Az EU-nak saját adókat kellene tudnia kivetni ahelyett, hogy főként a nemzeti kormányok befizetéseire támaszkodna.",
+      "reverse": false,
+      "fact": "Az EU költségvetése az EU együttes gazdaságának nagyjából 1%-a. Vámokból, az áfa egy részéből, műanyagadóból és a nemzeti kormányok hozzájárulásából finanszírozzák. A finanszírozás módjának megváltoztatásához mind a 27 kormány egyetértése és nemzeti ratifikáció kell.",
+      "source": { "label": "Az uniós költségvetés: honnan jön a pénz", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "A polgárok megadóztatása az állami hatalom lényege. Ha a nemzeti kormányok nem ellenőrzik a pénzt, a választók elveszítik a lehetőséget, hogy bárkit számon kérjenek a költésén."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Egy ország saját alkotmányának és bíróságainak mindig övé kellene legyen az utolsó szó az uniós jog felett.",
+      "reverse": true,
+      "fact": "Az Európai Unió Bírósága 1964 óta úgy tartja, hogy az uniós jog elsőbbséget élvez a nemzeti joggal szemben. Egyes nemzeti alkotmánybíróságok ezt csak bizonyos korlátok között fogadják el.",
+      "source": { "label": "Costa kontra ENEL (1964), 6/64. sz. ügy", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Ha a nemzeti jogot félre lehet tenni, valahányszor az uniós jog mást mond, a polgárok saját alkotmánya értelmét veszti. Az utolsó szónak a népnél és a választók által választott bíróságoknál kellene lennie."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Az uniós szerződések módosításához többség jóváhagyása kellene, nem minden egyes országé.",
+      "reverse": false,
+      "fact": "A szerződésmódosításhoz ma minden kormány egyetértése kell, majd minden országnak ratifikálnia kell, olykor népszavazással.",
+      "source": { "label": "Az EUSZ 48. cikke", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "A szerződések az az egyezség, amelyhez minden ország csatlakozott. Ha egy többség átírhatja őket, olyan országra is kényszeríthetnek változtatásokat, amely sosem egyezett bele, és annak nem maradna más kiút, mint a kilépés."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Bármely új európai alkotmányt a polgárok közvetlen bevonásával kellene megszövegezni, nem csak a kormányok által.",
+      "reverse": false,
+      "fact": "A 2021–2022-es Konferencia Európa jövőjéről polgárokat és politikusokat hozott össze, és 49 javaslatot dolgozott ki. A szerződések bármilyen módosításáról azonban továbbra is a kormányoknak kell megállapodniuk.",
+      "source": { "label": "Konferencia Európa jövőjéről, zárójelentés", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "A megválasztott kormányok és parlamentek már most képviselik a polgárokat, és az alkotmányokat régóta ők írták. Egy polgári testületet nehéz valóban reprezentatívvá tenni, és lassíthatná vagy megkerülhetné a megválasztott szerveket."
+    }
+  ]
+}

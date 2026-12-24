@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Cât de federalist ești?",
+    "intro": "Zece afirmații despre cum ar trebui condusă Europa. Spune cât de mult ești de acord cu fiecare. Nu există răspunsuri corecte și nimeni nu îți vede răspunsurile: rămân în browserul tău.",
+    "start": "Începe testul",
+    "time": "Cam două minute",
+    "of": "{n} din {total}",
+    "agree5": "Total de acord",
+    "agree4": "De acord",
+    "agree3": "Neutru",
+    "agree2": "Dezacord",
+    "agree1": "Dezacord total",
+    "skip": "Nu știu, treci peste",
+    "skipped": "Omisă",
+    "back": "Înapoi",
+    "fact": "Ce spun regulile astăzi",
+    "source": "Sursa",
+    "resultKicker": "Rezultatul tău",
+    "resultLine": "Ești federalist în proporție de {pct}%",
+    "resultSkipped": "Ai omis {n} din cele {total} afirmații, așa că rezultatul se bazează pe restul.",
+    "tooFew": "Ai omis prea multe afirmații pentru un rezultat corect. Încearcă din nou și răspunde la cel puțin cinci.",
+    "scale": "De la 0% (deciziile rămân la guvernele naționale) la 100% (deciziile trec la instituțiile europene).",
+    "howScored": "Cum se calculează",
+    "howScoredText": "Fiecare răspuns primește între 0 și 4 puncte în direcția federală. Patru dintre cele zece afirmații sunt formulate intenționat invers, ca acordul cu toate să nu ridice scorul. Scorul tău este totalul exprimat ca procent din maximul pe care îl puteai obține la afirmațiile la care ai răspuns.",
+    "yourAnswers": "Răspunsurile tale și argumentele părții opuse",
+    "otherSide": "Cel mai bun argument al părții opuse",
+    "youSaid": "Ai răspuns",
+    "shareH": "Distribuie rezultatul",
+    "shareText": "Sunt federalist în proporție de {pct}%. Tu cât de federalist ești?",
+    "shareImage": "Distribuie ca imagine",
+    "shareLink": "Copiază linkul",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link copiat",
+    "downloaded": "Imagine salvată",
+    "retake": "Refă testul",
+    "friend": "Un prieten a obținut {pct}%. Tu unde te afli?",
+    "ctaH": "Vrei o Europă în care decid cetățenii?",
+    "ctaP": "Federalise Europe este o campanie civică independentă pentru o Europă democratică și federală. Să devii membru durează zece secunde.",
+    "ctaBtn": "Devino membru",
+    "whoH": "Cine a făcut acest test",
+    "whoText": "Federalise Europe este o campanie pentru o Europă federală, deci avem un punct de vedere. Am scris afirmațiile să fie corecte față de ambele părți, iar fiecare spune ce prevăd regulile astăzi, cu sursa. Dacă crezi că o afirmație este părtinitoare sau că un fapt este greșit, scrie-ne la hello@federalise.eu și o corectăm.",
+    "loadError": "Testul nu s-a putut încărca. Reîncarcă pagina.",
+    "bands": [
+      { "max": 20, "name": "Hotărât național", "text": "Vrei ca deciziile să rămână la guvernele și parlamentele naționale și te ferești să dai mai multă putere Bruxelles-ului." },
+      { "max": 40, "name": "Mai degrabă național", "text": "Preferi ca cea mai mare parte a puterii să rămână acasă, cu cooperare europeană acolo unde o aleg țările." },
+      { "max": 60, "name": "La mijloc", "text": "Vezi argumente de ambele părți. Unele lucruri merg mai bine împreună, altele mai aproape de casă." },
+      { "max": 80, "name": "Mai degrabă federal", "text": "Crezi că Europa ar trebui să poată acționa unită în marile chestiuni, cu un control democratic mai clar." },
+      { "max": 100, "name": "Hotărât federal", "text": "Vrei ca Europa să fie condusă ca o singură democrație, cu vetourile naționale înlocuite de vot." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "În politica externă și în sancțiuni, UE ar trebui să decidă cu majoritate de voturi, chiar dacă guvernul unei țări nu e de acord.",
+      "reverse": false,
+      "fact": "Astăzi aceste decizii cer acordul tuturor celor 27 de guverne (unanimitate), deci oricare le poate bloca. Majoritatea celorlalte legi ale UE trec cu majoritate calificată: cel puțin 55% dintre țări, reprezentând cel puțin 65% din populația UE.",
+      "source": { "label": "Art. 24 și 31 TUE; art. 16 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Politica externă a unei țări ține de securitatea și de istoria ei. Un guvern majorizat în privința sancțiunilor sau a războiului ar putea fi obligat să susțină o politică pe care alegătorii lui o resping, iar asta ar putea sfărâma uniunea."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Fiecare țară ar trebui să-și păstreze dreptul de veto asupra normelor fiscale la nivelul UE.",
+      "reverse": true,
+      "fact": "Normele fiscale ale UE, precum armonizarea TVA, cer astăzi unanimitate. Țările își stabilesc în continuare propriile cote de impozit pe venit și pe profit, dacă nu cad toate de acord să schimbe asta.",
+      "source": { "label": "Art. 113 și 115 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Prin taxe, o țară își plătește școlile, spitalele și pensiile. Alegătorii se așteaptă ca propriul parlament să le decidă, iar concurența fiscală ține guvernele cu picioarele pe pământ."
+    },
+    {
+      "id": "defence",
+      "text": "Apărarea ar trebui să rămână o responsabilitate națională, țările cooperând doar când aleg ele.",
+      "reverse": true,
+      "fact": "UE nu are armată permanentă. 23 dintre cele 27 de state membre fac parte din NATO, iar apărarea se decide țară cu țară; țările UE pot coopera în proiecte de apărare, dacă vor.",
+      "source": { "label": "Art. 42 TUE; lista membrilor NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Trimiterea tinerilor la luptă este cea mai gravă decizie pe care o ia un stat. Mulți susțin că ea ar trebui să depindă doar de parlamentul național, iar NATO asigură deja apărarea colectivă."
+    },
+    {
+      "id": "commission-president",
+      "text": "Șeful executivului UE, președintele Comisiei, ar trebui ales democratic, direct de alegători sau de Parlamentul European ales, nu desemnat de liderii naționali.",
+      "reverse": false,
+      "fact": "Astăzi liderii naționali din Consiliul European propun președintele Comisiei, iar Parlamentul European îl aprobă sau îl respinge. Alegătorii nu îl aleg direct.",
+      "source": { "label": "Art. 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Liderii naționali sunt și ei aleși, iar cuvântul lor face ca Comisia să răspundă în fața țărilor care trebuie să-i aplice deciziile. Un președinte ales de Parlament sau prin vot la nivelul Europei ar putea intra în conflict cu ei sau ar răspunde mai puțin în fața țărilor mici."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Parlamentul European ar trebui să poată propune singur legi, cum pot parlamentele naționale.",
+      "reverse": false,
+      "fact": "Doar Comisia Europeană poate propune oficial legi ale UE. Parlamentul și Consiliul îi pot cere să o facă, dar nu pot redacta singure propunerea.",
+      "source": { "label": "Art. 17 TUE; art. 225 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Un singur organ care propune legi le păstrează coerente și axate pe întreaga uniune. Multe parlamente de 700 de oameni ar avea greu să redacteze legi echilibrate."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Deciziile ar trebui luate la nivel național oriunde este posibil, chiar dacă UE face atunci mai puțin în probleme care trec granițele, precum clima sau migrația.",
+      "reverse": true,
+      "fact": "Principiul subsidiarității al UE spune deja că UE ar trebui să acționeze doar acolo unde obiectivele nu pot fi atinse suficient de bine de statele membre singure.",
+      "source": { "label": "Art. 5 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problemele care trec granițele nu pot fi rezolvate de o singură țară, iar 27 de reguli separate înseamnă goluri și întârzieri. A acționa împreună este adesea singura cale spre rezultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "UE ar trebui să poată strânge propriile impozite, în loc să depindă mai ales de plățile guvernelor naționale.",
+      "reverse": false,
+      "fact": "Bugetul UE înseamnă cam 1% din economia combinată a UE. Este finanțat din taxe vamale, o parte din TVA, o taxă pe plastic și contribuții ale guvernelor naționale. Schimbarea modului de finanțare cere acordul celor 27 de guverne, plus ratificare națională.",
+      "source": { "label": "Bugetul UE: de unde vin banii", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Impozitarea cetățenilor este esența puterii unui stat. Fără guvernele naționale care să controleze banii, alegătorii pierd posibilitatea de a cere socoteală cuiva pentru cum sunt cheltuiți."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Constituția și instanțele unei țări ar trebui să aibă mereu ultimul cuvânt asupra dreptului UE.",
+      "reverse": true,
+      "fact": "Curtea de Justiție a UE consideră din 1964 că dreptul UE prevalează asupra dreptului național. Unele curți constituționale naționale acceptă asta doar în anumite limite.",
+      "source": { "label": "Costa împotriva ENEL (1964), cauza 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Dacă dreptul național poate fi înlăturat oricând dreptul UE spune altceva, constituțiile cetățenilor își pierd sensul. Ultimul cuvânt ar trebui să aparțină poporului și instanțelor alese de alegători."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Modificarea tratatelor UE ar trebui să ceară aprobarea unei majorități, nu a fiecărei țări.",
+      "reverse": false,
+      "fact": "Astăzi modificarea tratatelor cere acordul fiecărui guvern, apoi ratificarea de către fiecare țară, uneori prin referendum.",
+      "source": { "label": "Art. 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Tratatele sunt înțelegerea la care a aderat fiecare țară. Dacă o majoritate le poate rescrie, unei țări care nu a fost de acord i s-ar putea impune schimbări, iar ea nu ar avea altă ieșire decât să plece."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Orice nouă constituție europeană ar trebui redactată cu implicarea directă a cetățenilor, nu doar a guvernelor.",
+      "reverse": false,
+      "fact": "Conferința privind viitorul Europei din 2021–2022 a reunit cetățeni și politicieni și a produs 49 de propuneri. Orice modificare a tratatelor trebuie totuși convenită de guverne.",
+      "source": { "label": "Conferința privind viitorul Europei, raportul final", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Guvernele și parlamentele alese îi reprezintă deja pe cetățeni, iar constituțiile au fost scrise de mult de ele. O adunare cetățenească e greu de făcut cu adevărat reprezentativă și ar putea încetini sau ocoli organele alese."
+    }
+  ]
+}

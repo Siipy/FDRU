@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Hversu sambandssinnaður ert þú?",
+    "intro": "Tíu fullyrðingar um hvernig stjórna ætti Evrópu. Segðu hversu sammála þú ert hverri þeirra. Engin svör eru rétt og enginn sér svörin þín: þau haldast í vafranum þínum.",
+    "start": "Hefja spurningaleikinn",
+    "time": "Um það bil tvær mínútur",
+    "of": "{n} af {total}",
+    "agree5": "Mjög sammála",
+    "agree4": "Sammála",
+    "agree3": "Hlutlaus",
+    "agree2": "Ósammála",
+    "agree1": "Mjög ósammála",
+    "skip": "Veit ekki, sleppa",
+    "skipped": "Sleppt",
+    "back": "Til baka",
+    "fact": "Hvað reglurnar segja í dag",
+    "source": "Heimild",
+    "resultKicker": "Niðurstaðan þín",
+    "resultLine": "Þú ert {pct}% sambandssinni",
+    "resultSkipped": "Þú slepptir {n} af {total} fullyrðingum, svo niðurstaðan byggir á hinum.",
+    "tooFew": "Þú slepptir of mörgum fullyrðingum til að niðurstaðan sé sanngjörn. Reyndu aftur og svaraðu að minnsta kosti fimm.",
+    "scale": "Frá 0% (ákvarðanir haldast hjá ríkisstjórnum) til 100% (ákvarðanir færast til evrópskra stofnana).",
+    "howScored": "Hvernig þetta er reiknað",
+    "howScoredText": "Hvert svar gefur 0 til 4 stig í átt að sambandsríki. Fjórar af tíu fullyrðingum eru viljandi orðaðar öfugt, svo að það að vera sammála öllu hækki ekki stigin. Stigin þín eru heildarsumman sem hlutfall af því mesta sem þú gast fengið fyrir þær fullyrðingar sem þú svaraðir.",
+    "yourAnswers": "Svörin þín og rök hinnar hliðarinnar",
+    "otherSide": "Besta röksemd hinnar hliðarinnar",
+    "youSaid": "Þú svaraðir",
+    "shareH": "Deildu niðurstöðunni þinni",
+    "shareText": "Ég er {pct}% sambandssinni. Hversu mikill ert þú?",
+    "shareImage": "Deila sem mynd",
+    "shareLink": "Afrita tengil",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Tengill afritaður",
+    "downloaded": "Mynd vistuð",
+    "retake": "Taka aftur",
+    "friend": "Vinur fékk {pct}%. Hvar lendir þú?",
+    "ctaH": "Viltu Evrópu þar sem borgararnir ákveða?",
+    "ctaP": "Federalise Europe er óháð borgaraherferð fyrir lýðræðislega Evrópu með sambandsskipulagi. Það tekur tíu sekúndur að gerast félagi.",
+    "ctaBtn": "Gerast félagi",
+    "whoH": "Hver bjó til þennan spurningaleik",
+    "whoText": "Federalise Europe er herferð fyrir sambandsríki í Evrópu, svo við höfum skoðun. Við skrifuðum fullyrðingarnar þannig að þær séu sanngjarnar gagnvart báðum hliðum, og hver þeirra segir með heimild hvað reglurnar segja í dag. Ef þú telur fullyrðingu hlutdræga eða staðreynd ranga, skrifaðu okkur á hello@federalise.eu og við lögum það.",
+    "loadError": "Ekki tókst að hlaða spurningaleiknum. Endurhlaðið síðuna.",
+    "bands": [
+      { "max": 20, "name": "Eindregið þjóðlegur", "text": "Þú vilt að ákvarðanir verði áfram hjá ríkisstjórnum og þjóðþingum og ert varkár gagnvart því að færa Brussel meira vald." },
+      { "max": 40, "name": "Hallast að þjóðlegu", "text": "Þú vilt helst halda mestu valdinu heima, með evrópsku samstarfi þar sem löndin kjósa það." },
+      { "max": 60, "name": "Mitt á milli", "text": "Þú sérð rök á báða bóga. Sumt virkar best saman, annað nær heimilinu." },
+      { "max": 80, "name": "Hallast að sambandsríki", "text": "Þú telur að Evrópa eigi að geta komið fram sem ein heild í stóru málunum, með skýrara lýðræðislegu eftirliti." },
+      { "max": 100, "name": "Eindregið sambandssinni", "text": "Þú vilt að Evrópu sé stjórnað sem einu lýðræðisríki, þar sem atkvæðagreiðsla kemur í stað neitunarvalds ríkja." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Í utanríkismálum og refsiaðgerðum ætti ESB að ákveða með meirihluta, jafnvel þótt ríkisstjórn lands sé ósammála.",
+      "reverse": false,
+      "fact": "Í dag krefjast þessar ákvarðanir samþykkis allra 27 ríkisstjórna (samhljóða), svo hver sem er getur stöðvað þær. Flest önnur lög ESB eru samþykkt með auknum meirihluta: að minnsta kosti 55% ríkja sem eru með að minnsta kosti 65% íbúa ESB.",
+      "source": { "label": "Greinar 24 og 31 í sáttmálanum um Evrópusambandið; grein 16", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Utanríkisstefna lands er tengd öryggi þess og sögu. Ríkisstjórn sem er undir í atkvæðagreiðslu um refsiaðgerðir eða stríð gæti neyðst til að styðja stefnu sem kjósendur hennar hafna, og það gæti splundrað sambandinu."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Hvert land ætti að halda neitunarvaldi yfir skattareglum ESB.",
+      "reverse": true,
+      "fact": "Skattareglur ESB, eins og samræming virðisaukaskatts, krefjast samhljóða samþykkis í dag. Löndin ákveða enn sjálf tekjuskatts- og fyrirtækjaskattshlutföll sín nema öll samþykki að breyta því.",
+      "source": { "label": "Greinar 113 og 115 í sáttmálanum um starfshætti Evrópusambandsins", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Skattar eru leiðin sem land greiðir fyrir skóla, sjúkrahús og lífeyri. Kjósendur vænta þess að þeirra eigið þing ákveði þá, og skattasamkeppni heldur ríkisstjórnum heiðarlegum."
+    },
+    {
+      "id": "defence",
+      "text": "Varnarmál ættu áfram að vera á ábyrgð ríkja, og löndin ættu aðeins að starfa saman þegar þau kjósa það sjálf.",
+      "reverse": true,
+      "fact": "ESB hefur engan fastaher. 23 af 27 aðildarríkjum eru í NATO og varnarmál eru ákveðin land fyrir land; ESB-ríki geta unnið saman að varnarverkefnum ef þau kjósa.",
+      "source": { "label": "Grein 42 í sáttmálanum um Evrópusambandið; aðildarríki NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Að senda ungt fólk í bardaga er alvarlegasta ákvörðun sem ríki tekur. Margir telja að hún ætti aðeins að lúta þjóðþingi, og NATO tryggir nú þegar sameiginlegar varnir."
+    },
+    {
+      "id": "commission-president",
+      "text": "Yfirmaður framkvæmdavalds ESB, forseti framkvæmdastjórnarinnar, ætti að vera valinn með lýðræðislegum hætti, annaðhvort beint af kjósendum eða af kjörnu Evrópuþingi, en ekki tilnefndur af leiðtogum ríkja.",
+      "reverse": false,
+      "fact": "Í dag leggja leiðtogar ríkja í leiðtogaráðinu til forseta framkvæmdastjórnarinnar og Evrópuþingið samþykkir hann eða hafnar. Kjósendur velja hann ekki beint.",
+      "source": { "label": "Grein 17 í sáttmálanum um Evrópusambandið", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Leiðtogar ríkja eru sjálfir kjörnir og áhrif þeirra tryggja að framkvæmdastjórnin svari til ríkjanna sem þurfa að framkvæma ákvarðanir hennar. Forseti sem þingið eða atkvæðagreiðsla um alla Evrópu velur gæti lent í árekstri við þá eða verið minna ábyrgur gagnvart smærri ríkjum."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Evrópuþingið ætti sjálft að geta lagt fram lagafrumvörp, eins og þjóðþing geta.",
+      "reverse": false,
+      "fact": "Aðeins framkvæmdastjórn Evrópusambandsins getur formlega lagt fram lög ESB. Þingið og ráðið geta beðið hana um það en geta ekki samið tillöguna sjálf.",
+      "source": { "label": "Grein 17 í sáttmálanum um Evrópusambandið; grein 225 í sáttmálanum um starfshætti Evrópusambandsins", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Ein stofnun sem leggur fram lög heldur þeim samræmdum og miðuðum við sambandið í heild. Mörg þing með 700 manns ættu erfitt með að semja yfirvegaða löggjöf."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Ákvarðanir ættu að vera teknar á landsvísu eins og hægt er, jafnvel þótt ESB geri þá minna í vandamálum sem ná yfir landamæri, eins og loftslagsmálum eða fólksflutningum.",
+      "reverse": true,
+      "fact": "Nálægðarregla ESB segir nú þegar að ESB ætti aðeins að grípa til aðgerða þar sem aðildarríkin ein og sér ná markmiðum ekki nægilega vel.",
+      "source": { "label": "Grein 5 í sáttmálanum um Evrópusambandið", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Vandamál sem ná yfir landamæri er ekki hægt að leysa af einu landi einu og sér, og 27 aðskildar reglur þýða göt og tafir. Samstillt átak er oft eina leiðin til árangurs."
+    },
+    {
+      "id": "own-taxes",
+      "text": "ESB ætti að geta innheimt eigin skatta í stað þess að treysta aðallega á greiðslur frá ríkisstjórnum.",
+      "reverse": false,
+      "fact": "Fjárlög ESB eru um 1% af sameiginlegu hagkerfi ESB. Þau eru fjármögnuð með tollum, hluta virðisaukaskatts, plastgjaldi og framlögum frá ríkisstjórnum. Til að breyta fjármögnuninni þarf allar 27 ríkisstjórnirnar auk fullgildingar í hverju landi.",
+      "source": { "label": "Fjárlög ESB: hvaðan peningarnir koma", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Skattlagning borgaranna er kjarni ríkisvalds. Ef ríkisstjórnir ráða ekki yfir peningunum missa kjósendur möguleikann á að draga nokkurn til ábyrgðar fyrir hvernig þeim er varið."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Stjórnarskrá og dómstólar hvers lands ættu alltaf að hafa lokaorðið yfir lögum ESB.",
+      "reverse": true,
+      "fact": "Dómstóll Evrópusambandsins hefur frá 1964 haldið því fram að lög ESB gangi framar landslögum. Sumir stjórnlagadómstólar ríkja fallast aðeins á það innan marka.",
+      "source": { "label": "Costa gegn ENEL (1964), mál 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Ef hægt er að víkja landslögum til hliðar í hvert sinn sem lög ESB segja annað missa stjórnarskrár borgaranna merkingu sína. Lokaorðið ætti að vera hjá fólkinu og dómstólunum sem kjósendur völdu."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Til að breyta sáttmálum ESB ætti að þurfa samþykki meirihluta, ekki hvers einasta lands.",
+      "reverse": false,
+      "fact": "Sáttmálabreyting krefst í dag samþykkis allra ríkisstjórna og síðan fullgildingar í hverju landi, stundum með þjóðaratkvæðagreiðslu.",
+      "source": { "label": "Grein 48 í sáttmálanum um Evrópusambandið", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Sáttmálarnir eru samningurinn sem hvert land gekk í. Ef meirihluti gæti endurskrifað þá væri hægt að þvinga breytingum upp á land sem aldrei samþykkti þær, og það ætti enga leið út nema að segja sig úr sambandinu."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Sérhver ný evrópsk stjórnarskrá ætti að vera samin með beinni þátttöku borgaranna, ekki aðeins ríkisstjórna.",
+      "reverse": false,
+      "fact": "Ráðstefnan um framtíð Evrópu 2021–2022 leiddi saman borgara og stjórnmálamenn og skilaði 49 tillögum. Sérhverja sáttmálabreytingu þurfa ríkisstjórnir þó áfram að samþykkja.",
+      "source": { "label": "Ráðstefnan um framtíð Evrópu, lokaskýrsla", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Kjörnar ríkisstjórnir og þing eru þegar fulltrúar borgaranna og stjórnarskrár hafa lengi verið skrifaðar af þeim. Erfitt er að gera borgaraþing raunverulega dæmigert og það gæti hægt á eða sniðgengið kjörnar stofnanir."
+    }
+  ]
+}

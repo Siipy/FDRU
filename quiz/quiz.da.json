@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Hvor føderal er du?",
+    "intro": "Ti udsagn om, hvordan Europa bør styres. Angiv, hvor enig du er i hvert af dem. Der findes ingen rigtige svar, og ingen ser dine svar: de bliver i din browser.",
+    "start": "Start quizzen",
+    "time": "Cirka to minutter",
+    "of": "{n} af {total}",
+    "agree5": "Helt enig",
+    "agree4": "Enig",
+    "agree3": "Neutral",
+    "agree2": "Uenig",
+    "agree1": "Helt uenig",
+    "skip": "Ved ikke, spring over",
+    "skipped": "Sprunget over",
+    "back": "Tilbage",
+    "fact": "Hvad reglerne siger i dag",
+    "source": "Kilde",
+    "resultKicker": "Dit resultat",
+    "resultLine": "Du er {pct} % føderalist",
+    "resultSkipped": "Du sprang {n} af {total} udsagn over, så resultatet bygger på resten.",
+    "tooFew": "Du sprang for mange udsagn over til et fair resultat. Prøv igen og svar på mindst fem.",
+    "scale": "Fra 0 % (beslutningerne bliver hos de nationale regeringer) til 100 % (beslutningerne flyttes til europæiske institutioner).",
+    "howScored": "Sådan regnes det ud",
+    "howScoredText": "Hvert svar giver 0 til 4 point i føderal retning. Fire af de ti udsagn er med vilje formuleret modsat, så det ikke løfter scoren at være enig i det hele. Din score er summen som en procentdel af det højeste, du kunne have fået på de udsagn, du svarede på.",
+    "yourAnswers": "Dine svar og argumenterne fra den anden side",
+    "otherSide": "Den anden sides bedste argument",
+    "youSaid": "Du svarede",
+    "shareH": "Del dit resultat",
+    "shareText": "Jeg er {pct} % føderalist. Hvor føderal er du?",
+    "shareImage": "Del som billede",
+    "shareLink": "Kopiér link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link kopieret",
+    "downloaded": "Billede gemt",
+    "retake": "Tag quizzen igen",
+    "friend": "En ven fik {pct} %. Hvor lander du?",
+    "ctaH": "Vil du have et Europa, hvor borgerne bestemmer?",
+    "ctaP": "Federalise Europe er en uafhængig borgerkampagne for et demokratisk, føderalt Europa. Det tager ti sekunder at blive medlem.",
+    "ctaBtn": "Bliv medlem",
+    "whoH": "Hvem har lavet quizzen",
+    "whoText": "Federalise Europe er en kampagne for et føderalt Europa, så vi har et synspunkt. Vi har skrevet udsagnene, så de er fair over for begge sider, og hvert af dem angiver med kilde, hvad reglerne siger i dag. Mener du, at et udsagn er farvet, eller at en kendsgerning er forkert, så skriv til os på hello@federalise.eu, så retter vi det.",
+    "loadError": "Quizzen kunne ikke indlæses. Genindlæs siden.",
+    "bands": [
+      { "max": 20, "name": "Klart national", "text": "Du vil have, at beslutningerne bliver hos de nationale regeringer og parlamenter, og du er varsom med at give Bruxelles mere magt." },
+      { "max": 40, "name": "Lidt national", "text": "Du foretrækker at beholde det meste af magten hjemme, med europæisk samarbejde, hvor landene selv vælger det." },
+      { "max": 60, "name": "I midten", "text": "Du ser argumenter på begge sider. Nogle ting fungerer bedst sammen, andre tættere på hjemmet." },
+      { "max": 80, "name": "Lidt føderal", "text": "Du mener, at Europa bør kunne handle som ét i de store spørgsmål, med klarere demokratisk kontrol." },
+      { "max": 100, "name": "Klart føderal", "text": "Du vil have, at Europa styres som ét demokrati, hvor nationale vetoer erstattes af afstemninger." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Inden for udenrigspolitik og sanktioner bør EU træffe afgørelse ved flertal, selv om et lands regering er uenig.",
+      "reverse": false,
+      "fact": "I dag kræver disse beslutninger enighed mellem alle 27 regeringer (enstemmighed), så en enkelt kan blokere. De fleste andre EU-love vedtages med kvalificeret flertal: mindst 55 % af landene, som repræsenterer mindst 65 % af EU's befolkning.",
+      "source": { "label": "Artikel 24 og 31 i TEU; artikel 16 i TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Et lands udenrigspolitik hænger sammen med dets sikkerhed og historie. En regering, der bliver nedstemt om sanktioner eller krig, kan blive tvunget til at bakke op om en politik, dens vælgere afviser, og det kan sprænge unionen."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Hvert land bør beholde vetoret over EU-dækkende skatteregler.",
+      "reverse": true,
+      "fact": "EU's skatteregler, som harmonisering af moms, kræver enstemmighed i dag. Landene fastsætter stadig selv deres indkomst- og selskabsskattesatser, medmindre alle går med til at ændre det.",
+      "source": { "label": "Artikel 113 og 115 i TEUF", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Skatter er den måde, et land betaler for skoler, hospitaler og pensioner. Vælgerne forventer, at deres eget parlament bestemmer dem, og skattekonkurrence holder regeringerne på dydens smalle sti."
+    },
+    {
+      "id": "defence",
+      "text": "Forsvaret bør forblive et nationalt ansvar, hvor landene kun samarbejder, når de selv vælger det.",
+      "reverse": true,
+      "fact": "EU har ingen stående hær. 23 af de 27 medlemslande er med i NATO, og forsvaret afgøres land for land; EU-lande kan frivilligt samarbejde om forsvarsprojekter.",
+      "source": { "label": "Artikel 42 i TEU; NATO's medlemsliste", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "At sende unge mennesker i kamp er den alvorligste beslutning, en stat træffer. Mange mener, at den kun bør stå til ansvar over for et nationalt parlament, og NATO sikrer allerede kollektivt forsvar."
+    },
+    {
+      "id": "commission-president",
+      "text": "Lederen af EU's udøvende magt, Kommissionens formand, bør vælges demokratisk, enten direkte af vælgerne eller af det valgte Europa-Parlament, i stedet for at blive udpeget af nationale ledere.",
+      "reverse": false,
+      "fact": "I dag foreslår de nationale ledere i Det Europæiske Råd Kommissionens formand, og Europa-Parlamentet godkender eller afviser vedkommende. Vælgerne vælger ikke formanden direkte.",
+      "source": { "label": "Artikel 17 i TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "De nationale ledere er selv valgt, og deres indflydelse gør, at Kommissionen er ansvarlig over for de lande, der skal gennemføre dens beslutninger. En formand valgt af Parlamentet eller ved en europæisk afstemning kunne komme i konflikt med dem eller være mindre ansvarlig over for mindre lande."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Europa-Parlamentet bør selv kunne foreslå love, som nationale parlamenter kan.",
+      "reverse": false,
+      "fact": "Kun Europa-Kommissionen kan formelt foreslå EU-love. Parlamentet og Rådet kan bede den om det, men kan ikke selv skrive forslaget.",
+      "source": { "label": "Artikel 17 i TEU; artikel 225 i TEUF", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Ét organ, der foreslår love, holder dem sammenhængende og rettet mod hele unionen. Mange parlamenter med 700 personer ville have svært ved at udforme afbalanceret lovgivning."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Beslutninger bør træffes på nationalt niveau, hvor det er muligt, selv om EU så gør mindre ved problemer, der krydser grænser, som klima eller migration.",
+      "reverse": true,
+      "fact": "EU's nærhedsprincip siger allerede, at EU kun bør handle, hvor målene ikke kan nås tilstrækkeligt af medlemslandene alene.",
+      "source": { "label": "Artikel 5 i TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problemer, der krydser grænser, kan ikke løses af ét land alene, og 27 forskellige regler betyder huller og forsinkelser. At handle sammen er ofte den eneste vej til et resultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EU bør kunne opkræve sine egne skatter i stedet for hovedsagelig at bygge på betalinger fra nationale regeringer.",
+      "reverse": false,
+      "fact": "EU's budget er omkring 1 % af EU's samlede økonomi. Det finansieres af told, en andel af momsen, en plastafgift og bidrag fra nationale regeringer. At ændre finansieringen kræver alle 27 regeringer samt national ratificering.",
+      "source": { "label": "EU's budget: hvor pengene kommer fra", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "At beskatte borgerne er kernen i en stats magt. Uden nationale regeringer, der kontrollerer pengene, mister vælgerne muligheden for at holde nogen til ansvar for, hvordan de bruges."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Et lands egen forfatning og egne domstole bør altid have det sidste ord over EU-retten.",
+      "reverse": true,
+      "fact": "EU-Domstolen har siden 1964 fastslået, at EU-retten har forrang for national ret. Nogle nationale forfatningsdomstole accepterer det kun inden for grænser.",
+      "source": { "label": "Costa mod ENEL (1964), sag 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Hvis national ret kan tilsidesættes, hver gang EU-retten siger noget andet, mister borgernes egne forfatninger deres betydning. Det sidste ord bør ligge hos folket og de domstole, vælgerne har valgt."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Ændring af EU-traktaterne bør kræve et flertals godkendelse, ikke hvert enkelt lands.",
+      "reverse": false,
+      "fact": "Traktatændringer kræver i dag, at alle regeringer er enige, og derefter at hvert land ratificerer, nogle gange ved folkeafstemning.",
+      "source": { "label": "Artikel 48 i TEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Traktaterne er den aftale, hvert land tilsluttede sig. Hvis et flertal kunne omskrive dem, kunne ændringer tvinges igennem over for et land, der aldrig gik med til dem, og det land ville ikke have anden udvej end at forlade unionen."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Enhver ny europæisk forfatning bør udarbejdes med borgernes direkte medvirken, ikke kun regeringernes.",
+      "reverse": false,
+      "fact": "Konferencen om Europas Fremtid i 2021–2022 samlede borgere og politikere og udarbejdede 49 forslag. Enhver traktatændring skal stadig aftales af regeringerne.",
+      "source": { "label": "Konferencen om Europas Fremtid, afsluttende rapport", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Valgte regeringer og parlamenter repræsenterer allerede borgerne, og forfatninger er længe blevet skrevet af dem. En borgerforsamling er svær at gøre virkelig repræsentativ og kunne forsinke eller omgå de valgte organer."
+    }
+  ]
+}

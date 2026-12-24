@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Jak bardzo jesteś federalistą?",
+    "intro": "Dziesięć twierdzeń o tym, jak powinna być rządzona Europa. Zaznacz, na ile zgadzasz się z każdym z nich. Nie ma dobrych odpowiedzi i nikt nie widzi twoich odpowiedzi: zostają w twojej przeglądarce.",
+    "start": "Zacznij quiz",
+    "time": "Około dwóch minut",
+    "of": "{n} z {total}",
+    "agree5": "Zdecydowanie się zgadzam",
+    "agree4": "Zgadzam się",
+    "agree3": "Nie mam zdania",
+    "agree2": "Nie zgadzam się",
+    "agree1": "Zdecydowanie się nie zgadzam",
+    "skip": "Nie wiem, pomiń",
+    "skipped": "Pominięto",
+    "back": "Wstecz",
+    "fact": "Co mówią dziś przepisy",
+    "source": "Źródło",
+    "resultKicker": "Twój wynik",
+    "resultLine": "Jesteś federalistą w {pct}%",
+    "resultSkipped": "Pominięto {n} z {total} twierdzeń, więc wynik opiera się na pozostałych.",
+    "tooFew": "Pominięto zbyt wiele twierdzeń, by wynik był rzetelny. Spróbuj jeszcze raz i odpowiedz na co najmniej pięć.",
+    "scale": "Od 0% (decyzje zostają w rękach rządów krajowych) do 100% (decyzje przechodzą do instytucji europejskich).",
+    "howScored": "Jak to jest liczone",
+    "howScoredText": "Każda odpowiedź daje od 0 do 4 punktów w kierunku federalnym. Cztery z dziesięciu twierdzeń są celowo sformułowane odwrotnie, żeby zgadzanie się ze wszystkim nie podnosiło wyniku. Twój wynik to suma punktów jako odsetek maksimum, które można było zdobyć za twierdzenia, na które odpowiedziałeś.",
+    "yourAnswers": "Twoje odpowiedzi i racje drugiej strony",
+    "otherSide": "Najlepszy argument drugiej strony",
+    "youSaid": "Twoja odpowiedź",
+    "shareH": "Podziel się wynikiem",
+    "shareText": "Jestem federalistą w {pct}%. A ty?",
+    "shareImage": "Udostępnij jako obraz",
+    "shareLink": "Skopiuj link",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Link skopiowany",
+    "downloaded": "Obraz zapisany",
+    "retake": "Zrób quiz jeszcze raz",
+    "friend": "Znajomy uzyskał {pct}%. A ty gdzie jesteś?",
+    "ctaH": "Chcesz Europy, w której decydują obywatele?",
+    "ctaP": "Federalise Europe to niezależna obywatelska kampania na rzecz demokratycznej, federalnej Europy. Zostanie członkiem zajmuje dziesięć sekund.",
+    "ctaBtn": "Zostań członkiem",
+    "whoH": "Kto stworzył ten quiz",
+    "whoText": "Federalise Europe to kampania na rzecz federalnej Europy, więc mamy swój punkt widzenia. Twierdzenia napisaliśmy tak, by były uczciwe wobec obu stron, a każde podaje, co mówią dziś przepisy, wraz ze źródłem. Jeśli uważasz, że któreś twierdzenie jest tendencyjne albo fakt jest błędny, napisz do nas na hello@federalise.eu, a poprawimy to.",
+    "loadError": "Nie udało się wczytać quizu. Odśwież stronę.",
+    "bands": [
+      { "max": 20, "name": "Zdecydowanie narodowo", "text": "Chcesz, by decyzje zostawały w rękach rządów i parlamentów narodowych, i nie ufasz oddawaniu kolejnych uprawnień Brukseli." },
+      { "max": 40, "name": "Raczej narodowo", "text": "Wolisz, by większość władzy pozostała w kraju, a współpraca europejska działała tam, gdzie kraje same ją wybierają." },
+      { "max": 60, "name": "Pośrodku", "text": "Widzisz racje po obu stronach. Niektóre sprawy najlepiej załatwiać razem, inne bliżej domu." },
+      { "max": 80, "name": "Raczej federalnie", "text": "Uważasz, że Europa powinna móc działać wspólnie w najważniejszych sprawach, pod wyraźniejszą demokratyczną kontrolą." },
+      { "max": 100, "name": "Zdecydowanie federalnie", "text": "Chcesz, by Europą rządzono jak jedną demokracją, z głosowaniem zamiast narodowych wet." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "W polityce zagranicznej i sankcjach UE powinna decydować większością głosów, nawet jeśli rząd któregoś kraju się nie zgadza.",
+      "reverse": false,
+      "fact": "Dziś te decyzje wymagają zgody wszystkich 27 rządów (jednomyślności), więc każdy może je zablokować. Większość pozostałych przepisów UE przyjmuje się większością kwalifikowaną: co najmniej 55% państw reprezentujących co najmniej 65% ludności UE.",
+      "source": { "label": "Art. 24 i 31 TUE; art. 16 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Polityka zagraniczna kraju wiąże się z jego bezpieczeństwem i historią. Rząd przegłosowany w sprawie sankcji lub wojny mógłby zostać zmuszony do poparcia polityki, którą odrzucają jego wyborcy, a to mogłoby rozbić unię."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Każdy kraj powinien zachować weto wobec unijnych przepisów podatkowych.",
+      "reverse": true,
+      "fact": "Dziś unijne przepisy podatkowe, takie jak harmonizacja VAT, wymagają jednomyślności. Kraje nadal ustalają własne stawki podatku dochodowego i od firm, chyba że wszystkie zgodzą się to zmienić.",
+      "source": { "label": "Art. 113 i 115 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Podatki to sposób, w jaki kraj płaci za szkoły, szpitale i emerytury. Wyborcy oczekują, że zdecyduje o nich ich własny parlament, a konkurencja podatkowa trzyma rządy w ryzach."
+    },
+    {
+      "id": "defence",
+      "text": "Obrona powinna pozostać sprawą narodową, a kraje współpracują tylko wtedy, gdy tego chcą.",
+      "reverse": true,
+      "fact": "UE nie ma stałej armii. 23 z 27 państw członkowskich należy do NATO, a o obronie decyduje się w każdym kraju osobno; kraje UE mogą dobrowolnie współpracować przy projektach obronnych.",
+      "source": { "label": "Art. 42 TUE; lista członków NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Wysyłanie młodych ludzi do walki to najpoważniejsza decyzja, jaką podejmuje państwo. Wielu uważa, że powinna ona zależeć wyłącznie od parlamentu narodowego, a NATO już zapewnia wspólną obronę."
+    },
+    {
+      "id": "commission-president",
+      "text": "Szef władzy wykonawczej UE, przewodniczący Komisji, powinien być wybierany demokratycznie, bezpośrednio przez wyborców lub przez wybierany Parlament Europejski, a nie wskazywany przez przywódców narodowych.",
+      "reverse": false,
+      "fact": "Dziś przewodniczącego Komisji proponują przywódcy narodowi w Radzie Europejskiej, a Parlament Europejski go zatwierdza lub odrzuca. Wyborcy nie wybierają go bezpośrednio.",
+      "source": { "label": "Art. 17 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Przywódcy narodowi sami są wybierani, a ich głos sprawia, że Komisja odpowiada przed krajami, które muszą wykonywać jej decyzje. Przewodniczący wybrany przez Parlament lub w głosowaniu w całej Europie mógłby popadać z nimi w konflikt albo być mniej odpowiedzialny wobec mniejszych krajów."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Parlament Europejski powinien móc sam proponować ustawy, tak jak parlamenty narodowe.",
+      "reverse": false,
+      "fact": "Tylko Komisja Europejska może formalnie proponować unijne akty prawne. Parlament i Rada mogą ją o to poprosić, ale nie mogą same napisać wniosku.",
+      "source": { "label": "Art. 17 TUE; art. 225 TFUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Jeden organ proponujący ustawy zapewnia im spójność i skupienie na całej unii. Wielu parlamentom liczącym 700 osób trudno byłoby przygotować wyważone przepisy."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Decyzje powinny zapadać na szczeblu krajowym, gdziekolwiek to możliwe, nawet jeśli UE robi wtedy mniej w sprawach wykraczających poza granice, jak klimat czy migracja.",
+      "reverse": true,
+      "fact": "Zasada pomocniczości UE już mówi, że Unia powinna działać tylko tam, gdzie cele nie mogą być dostatecznie osiągnięte przez same państwa członkowskie.",
+      "source": { "label": "Art. 5 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problemów wykraczających poza granice nie rozwiąże jeden kraj, a 27 odrębnych zasad oznacza luki i opóźnienia. Wspólne działanie bywa jedynym sposobem na osiągnięcie wyniku."
+    },
+    {
+      "id": "own-taxes",
+      "text": "UE powinna móc pobierać własne podatki, zamiast opierać się głównie na wpłatach rządów krajowych.",
+      "reverse": false,
+      "fact": "Budżet UE to około 1% łącznej gospodarki UE. Jest finansowany z ceł, części VAT, opłaty od plastiku i wpłat rządów krajowych. Zmiana sposobu finansowania wymaga zgody wszystkich 27 rządów oraz ratyfikacji krajowej.",
+      "source": { "label": "Budżet UE: skąd pochodzą pieniądze", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Opodatkowanie obywateli jest istotą władzy państwa. Gdy rządy krajowe nie kontrolują pieniędzy, wyborcy tracą możliwość rozliczania kogokolwiek z ich wydawania."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Konstytucja i sądy danego kraju powinny zawsze mieć ostatnie słowo wobec prawa UE.",
+      "reverse": true,
+      "fact": "Trybunał Sprawiedliwości UE orzeka od 1964 roku, że prawo UE ma pierwszeństwo przed prawem krajowym. Niektóre krajowe sądy konstytucyjne przyjmują to tylko w pewnych granicach.",
+      "source": { "label": "Costa przeciwko ENEL (1964), sprawa 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Jeśli prawo krajowe można uchylić zawsze, gdy prawo UE mówi inaczej, konstytucje obywateli tracą sens. Ostatnie słowo powinno należeć do ludzi i sądów, które wybrali wyborcy."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Zmiana traktatów UE powinna wymagać zgody większości, a nie każdego kraju z osobna.",
+      "reverse": false,
+      "fact": "Zmiana traktatu wymaga dziś zgody każdego rządu, a następnie ratyfikacji w każdym kraju, czasem w referendum.",
+      "source": { "label": "Art. 48 TUE", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Traktaty są umową, do której przystąpił każdy kraj. Pozwolenie większości na ich przepisywanie mogłoby narzucić zmiany krajowi, który się na nie nie zgodził, i nie miałby on innego wyjścia niż wystąpienie."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Każda nowa konstytucja europejska powinna powstawać przy bezpośrednim udziale obywateli, a nie tylko rządów.",
+      "reverse": false,
+      "fact": "Konferencja w sprawie przyszłości Europy w latach 2021–2022 zgromadziła obywateli i polityków i zaowocowała 49 propozycjami. Każda zmiana traktatu nadal musi zostać uzgodniona przez rządy.",
+      "source": { "label": "Konferencja w sprawie przyszłości Europy, sprawozdanie końcowe", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Wybrane rządy i parlamenty już reprezentują obywateli, a konstytucje od dawna pisały właśnie one. Zgromadzenie obywatelskie trudno uczynić naprawdę reprezentatywnym i może ono spowalniać lub omijać organy wybieralne."
+    }
+  ]
+}
