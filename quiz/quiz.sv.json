@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Hur federal är du?",
+    "intro": "Tio påståenden om hur Europa bör styras. Ange hur väl du instämmer i vart och ett. Det finns inga rätta svar, och ingen ser dina svar: de stannar i din webbläsare.",
+    "start": "Starta quizet",
+    "time": "Ungefär två minuter",
+    "of": "{n} av {total}",
+    "agree5": "Instämmer helt",
+    "agree4": "Instämmer",
+    "agree3": "Neutral",
+    "agree2": "Instämmer inte",
+    "agree1": "Instämmer inte alls",
+    "skip": "Vet inte, hoppa över",
+    "skipped": "Överhoppad",
+    "back": "Tillbaka",
+    "fact": "Vad reglerna säger i dag",
+    "source": "Källa",
+    "resultKicker": "Ditt resultat",
+    "resultLine": "Du är {pct} % federalist",
+    "resultSkipped": "Du hoppade över {n} av {total} påståenden, så resultatet bygger på resten.",
+    "tooFew": "Du hoppade över för många påståenden för ett rättvist resultat. Försök igen och svara på minst fem.",
+    "scale": "Från 0 % (besluten ligger kvar hos nationella regeringar) till 100 % (besluten flyttas till europeiska institutioner).",
+    "howScored": "Så räknas det ut",
+    "howScoredText": "Varje svar ger 0 till 4 poäng i federal riktning. Fyra av de tio påståendena är medvetet formulerade åt andra hållet, så att det inte höjer poängen att instämma i allt. Din poäng är summan som andel av det mesta du kunde fått på de påståenden du svarade på.",
+    "yourAnswers": "Dina svar, och argumenten från andra sidan",
+    "otherSide": "Andra sidans bästa argument",
+    "youSaid": "Du svarade",
+    "shareH": "Dela ditt resultat",
+    "shareText": "Jag är {pct} % federalist. Hur federal är du?",
+    "shareImage": "Dela som bild",
+    "shareLink": "Kopiera länk",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Länken kopierades",
+    "downloaded": "Bilden sparades",
+    "retake": "Gör om quizet",
+    "friend": "En vän fick {pct} %. Var hamnar du?",
+    "ctaH": "Vill du ha ett Europa där medborgarna bestämmer?",
+    "ctaP": "Federalise Europe är en oberoende medborgarkampanj för ett demokratiskt, federalt Europa. Att bli medlem tar tio sekunder.",
+    "ctaBtn": "Bli medlem",
+    "whoH": "Vem har gjort quizet",
+    "whoText": "Federalise Europe är en kampanj för ett federalt Europa, så vi har en ståndpunkt. Vi har skrivit påståendena så att de är rättvisa mot båda sidor, och vart och ett anger med källa vad reglerna säger i dag. Tycker du att ett påstående är vinklat eller att ett faktum är fel, skriv till oss på hello@federalise.eu så rättar vi det.",
+    "loadError": "Quizet kunde inte läsas in. Ladda om sidan.",
+    "bands": [
+      { "max": 20, "name": "Bestämt nationell", "text": "Du vill att besluten ska ligga kvar hos nationella regeringar och parlament, och du är försiktig med att ge Bryssel mer makt." },
+      { "max": 40, "name": "Lutar nationellt", "text": "Du vill helst behålla det mesta av makten hemma, med europeiskt samarbete där länderna själva väljer det." },
+      { "max": 60, "name": "Mitt emellan", "text": "Du ser argument på båda sidor. Vissa saker fungerar bäst tillsammans, andra närmare hemmet." },
+      { "max": 80, "name": "Lutar federalt", "text": "Du tycker att Europa bör kunna agera som ett i de stora frågorna, med tydligare demokratisk kontroll." },
+      { "max": 100, "name": "Bestämt federal", "text": "Du vill att Europa ska styras som en enda demokrati, där nationella veton ersätts av omröstningar." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "I utrikespolitik och sanktioner bör EU besluta med majoritet, även om ett lands regering inte håller med.",
+      "reverse": false,
+      "fact": "I dag kräver de här besluten att alla 27 regeringar är överens (enhällighet), så vilken som helst kan blockera. De flesta andra EU-lagar antas med kvalificerad majoritet: minst 55 % av länderna som representerar minst 65 % av EU:s befolkning.",
+      "source": { "label": "Artiklarna 24 och 31 FEU; artikel 16 FEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Ett lands utrikespolitik hänger ihop med dess säkerhet och historia. En regering som blir nedröstad om sanktioner eller krig kan tvingas stödja en politik som dess väljare avvisar, och det kan spräcka unionen."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Varje land bör behålla vetorätt över EU-gemensamma skatteregler.",
+      "reverse": true,
+      "fact": "EU:s skatteregler, som harmonisering av moms, kräver enhällighet i dag. Länderna bestämmer fortfarande själva sina inkomst- och bolagsskattesatser, om inte alla går med på att ändra det.",
+      "source": { "label": "Artiklarna 113 och 115 FEUF", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Skatter är hur ett land betalar för skolor, sjukhus och pensioner. Väljarna förväntar sig att deras eget parlament beslutar om dem, och skattekonkurrens håller regeringar ärliga."
+    },
+    {
+      "id": "defence",
+      "text": "Försvaret bör förbli ett nationellt ansvar, där länderna samarbetar bara när de själva väljer det.",
+      "reverse": true,
+      "fact": "EU har ingen stående armé. 23 av de 27 medlemsländerna tillhör Nato, och försvaret avgörs land för land; EU-länder kan samarbeta kring försvarsprojekt om de vill.",
+      "source": { "label": "Artikel 42 FEU; Natos medlemslista", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Att skicka unga människor i strid är det allvarligaste beslut en stat fattar. Många menar att det bara bör stå under ett nationellt parlament, och Nato ger redan kollektivt försvar."
+    },
+    {
+      "id": "commission-president",
+      "text": "Chefen för EU:s exekutiv, kommissionens ordförande, bör väljas demokratiskt, antingen direkt av väljarna eller av det folkvalda Europaparlamentet, i stället för att utses av nationella ledare.",
+      "reverse": false,
+      "fact": "I dag föreslår de nationella ledarna i Europeiska rådet kommissionens ordförande, och Europaparlamentet godkänner eller avvisar personen. Väljarna väljer inte ordföranden direkt.",
+      "source": { "label": "Artikel 17 FEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "De nationella ledarna är själva valda, och deras inflytande gör att kommissionen svarar inför de länder som ska genomföra dess beslut. En ordförande vald av parlamentet eller i ett europeiskt val kan hamna i konflikt med dem eller vara mindre ansvarig inför mindre länder."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Europaparlamentet bör själv kunna föreslå lagar, som nationella parlament kan.",
+      "reverse": false,
+      "fact": "Bara Europeiska kommissionen kan formellt föreslå EU-lagar. Parlamentet och rådet kan be den göra det, men kan inte själva skriva förslaget.",
+      "source": { "label": "Artikel 17 FEU; artikel 225 FEUF", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "Ett enda organ som föreslår lagar håller dem sammanhållna och inriktade på hela unionen. Många parlament med 700 personer skulle ha svårt att utforma balanserad lagstiftning."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Beslut bör fattas på nationell nivå så långt det går, även om EU då gör mindre åt problem som korsar gränser, som klimat eller migration.",
+      "reverse": true,
+      "fact": "EU:s subsidiaritetsprincip säger redan att EU bara bör agera där målen inte kan uppnås tillräckligt väl av medlemsländerna ensamma.",
+      "source": { "label": "Artikel 5 FEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Problem som korsar gränser kan inte lösas av ett land ensamt, och 27 separata regler innebär luckor och förseningar. Att agera tillsammans är ofta det enda sättet att nå resultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EU bör kunna ta in egna skatter, i stället för att främst förlita sig på betalningar från nationella regeringar.",
+      "reverse": false,
+      "fact": "EU:s budget är cirka 1 % av EU:s samlade ekonomi. Den finansieras av tullar, en andel av momsen, en plastavgift och bidrag från nationella regeringar. Att ändra hur den finansieras kräver alla 27 regeringar samt nationell ratificering.",
+      "source": { "label": "EU:s budget: varifrån pengarna kommer", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Att beskatta medborgare är kärnan i en stats makt. Utan nationella regeringar som kontrollerar pengarna förlorar väljarna möjligheten att utkräva ansvar för hur de används."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Ett lands egen konstitution och egna domstolar bör alltid ha sista ordet över EU-rätten.",
+      "reverse": true,
+      "fact": "EU-domstolen har sedan 1964 slagit fast att EU-rätten har företräde framför nationell rätt. Vissa nationella författningsdomstolar godtar det bara inom gränser.",
+      "source": { "label": "Costa mot ENEL (1964), mål 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Om nationell rätt kan åsidosättas varje gång EU-rätten säger något annat förlorar medborgarnas egna konstitutioner sin mening. Sista ordet bör ligga hos folket och de domstolar väljarna valde."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Ändringar av EU:s fördrag bör kräva godkännande av en majoritet, inte av varje enskilt land.",
+      "reverse": false,
+      "fact": "Fördragsändringar kräver i dag att varje regering är överens, och därefter att varje land ratificerar, ibland genom folkomröstning.",
+      "source": { "label": "Artikel 48 FEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Fördragen är den överenskommelse varje land anslöt sig till. Om en majoritet kunde skriva om dem kunde förändringar tvingas på ett land som aldrig gick med på dem, och det landet skulle inte ha någon utväg utom att lämna."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Varje ny europeisk konstitution bör utarbetas med medborgarnas direkta medverkan, inte bara regeringarnas.",
+      "reverse": false,
+      "fact": "Konferensen om Europas framtid 2021–2022 förde samman medborgare och politiker och gav 49 förslag. Varje fördragsändring måste fortfarande godkännas av regeringarna.",
+      "source": { "label": "Konferensen om Europas framtid, slutrapport", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Folkvalda regeringar och parlament företräder redan medborgarna, och konstitutioner har länge skrivits av dem. En medborgarförsamling är svår att göra verkligt representativ och kan bromsa eller kringgå folkvalda organ."
+    }
+  ]
+}

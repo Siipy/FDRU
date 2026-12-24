@@ -1,0 +1,133 @@
+{
+  "ui": {
+    "title": "Kako zvezni ste?",
+    "intro": "Deset trditev o tem, kako bi morala biti upravljana Evropa. Povejte, koliko se strinjate z vsako. Pravilnih odgovorov ni in vaših odgovorov nihče ne vidi: ostanejo v vašem brskalniku.",
+    "start": "Začni kviz",
+    "time": "Približno dve minuti",
+    "of": "{n} od {total}",
+    "agree5": "Popolnoma se strinjam",
+    "agree4": "Strinjam se",
+    "agree3": "Nevtralno",
+    "agree2": "Ne strinjam se",
+    "agree1": "Sploh se ne strinjam",
+    "skip": "Ne vem, preskoči",
+    "skipped": "Preskočeno",
+    "back": "Nazaj",
+    "fact": "Kaj pravijo pravila danes",
+    "source": "Vir",
+    "resultKicker": "Vaš rezultat",
+    "resultLine": "Zvezni ste {pct} %",
+    "resultSkipped": "Preskočili ste {n} od {total} trditev, zato rezultat temelji na preostalih.",
+    "tooFew": "Preskočili ste preveč trditev za pošten rezultat. Poskusite znova in odgovorite na vsaj pet.",
+    "scale": "Od 0 % (odločitve ostanejo nacionalnim vladam) do 100 % (odločitve preidejo na evropske institucije).",
+    "howScored": "Kako se izračuna",
+    "howScoredText": "Vsak odgovor prinese od 0 do 4 točke v zvezni smeri. Štiri od desetih trditev so namenoma oblikovane obratno, da strinjanje z vsem ne dviguje rezultata. Vaš rezultat je vsota kot odstotek največjega možnega števila točk pri trditvah, na katere ste odgovorili.",
+    "yourAnswers": "Vaši odgovori in argumenti druge strani",
+    "otherSide": "Najboljši argument druge strani",
+    "youSaid": "Odgovorili ste",
+    "shareH": "Delite svoj rezultat",
+    "shareText": "Zvezni sem {pct} %. Kako zvezni ste vi?",
+    "shareImage": "Deli kot sliko",
+    "shareLink": "Kopiraj povezavo",
+    "shareWhatsapp": "WhatsApp",
+    "copied": "Povezava kopirana",
+    "downloaded": "Slika shranjena",
+    "retake": "Ponovi kviz",
+    "friend": "Prijatelj je dosegel {pct} %. Kje ste vi?",
+    "ctaH": "Želite Evropo, v kateri odločajo državljani?",
+    "ctaP": "Federalise Europe je neodvisna državljanska kampanja za demokratično, zvezno Evropo. Članstvo vzame deset sekund.",
+    "ctaBtn": "Postanite član",
+    "whoH": "Kdo je naredil ta kviz",
+    "whoText": "Federalise Europe je kampanja za zvezno Evropo, zato imamo svoje stališče. Trditve smo napisali tako, da so poštene do obeh strani, vsaka pa z virom pove, kaj pravijo pravila danes. Če menite, da je trditev pristranska ali dejstvo napačno, nam pišite na hello@federalise.eu in popravili bomo.",
+    "loadError": "Kviza ni bilo mogoče naložiti. Osvežite stran.",
+    "bands": [
+      { "max": 20, "name": "Izrazito nacionalno", "text": "Želite, da odločitve ostanejo pri nacionalnih vladah in parlamentih, in ste previdni pri predaji več pristojnosti Bruslju." },
+      { "max": 40, "name": "Bolj nacionalno", "text": "Raje bi večino pristojnosti obdržali doma, z evropskim sodelovanjem tam, kjer ga države izberejo." },
+      { "max": 60, "name": "Na sredini", "text": "Vidite argumente na obeh straneh. Nekatere stvari delujejo najbolje skupaj, druge bližje domu." },
+      { "max": 80, "name": "Bolj zvezno", "text": "Menite, da bi morala Evropa pri velikih vprašanjih delovati kot celota, z jasnejšim demokratičnim nadzorom." },
+      { "max": 100, "name": "Izrazito zvezno", "text": "Želite, da bi Evropo upravljali kot eno demokracijo, nacionalne veto pa nadomestilo glasovanje." }
+    ]
+  },
+  "questions": [
+    {
+      "id": "foreign-policy",
+      "text": "Pri zunanji politiki in sankcijah bi morala EU odločati z večino, tudi če se vlada kake države ne strinja.",
+      "reverse": false,
+      "fact": "Danes te odločitve zahtevajo soglasje vseh 27 vlad (soglasje), zato jih lahko blokira katera koli. Večina drugih zakonov EU se sprejme s kvalificirano večino: vsaj 55 % držav, ki predstavljajo vsaj 65 % prebivalstva EU.",
+      "source": { "label": "Člena 24 in 31 PEU; člen 16 PEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M031" },
+      "other": "Zunanja politika države je povezana z njeno varnostjo in zgodovino. Vlada, ki je preglasovana glede sankcij ali vojne, bi lahko bila prisiljena podpreti politiko, ki jo njeni volivci zavračajo, in to bi lahko razbilo unijo."
+    },
+    {
+      "id": "tax-veto",
+      "text": "Vsaka država bi morala obdržati veto nad davčnimi pravili EU.",
+      "reverse": true,
+      "fact": "Davčna pravila EU, na primer uskladitev DDV, danes zahtevajo soglasje. Države še vedno same določajo davčne stopnje za dohodke in podjetja, razen če se vse strinjajo, da to spremenijo.",
+      "source": { "label": "Člena 113 in 115 PDEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E113" },
+      "other": "Z davki država plačuje šole, bolnišnice in pokojnine. Volivci pričakujejo, da o njih odloča njihov parlament, davčna konkurenca pa vlade drži na tleh."
+    },
+    {
+      "id": "defence",
+      "text": "Obramba bi morala ostati nacionalna odgovornost, države pa bi sodelovale le, kadar se same tako odločijo.",
+      "reverse": true,
+      "fact": "EU nima stalne vojske. 23 od 27 držav članic je članic zveze NATO, o obrambi pa se odloča za vsako državo posebej; države EU lahko prostovoljno sodelujejo pri obrambnih projektih.",
+      "source": { "label": "Člen 42 PEU; seznam članic zveze NATO", "url": "https://www.nato.int/cps/en/natohq/nato_countries.htm" },
+      "other": "Pošiljanje mladih v boj je najresnejša odločitev, ki jo sprejme država. Mnogi menijo, da bi morala biti odgovorna le nacionalnemu parlamentu, zveza NATO pa kolektivno obrambo že zagotavlja."
+    },
+    {
+      "id": "commission-president",
+      "text": "Vodjo izvršilne oblasti EU, predsednika Komisije, bi bilo treba izvoliti demokratično, neposredno z volitvami ali s strani izvoljenega Evropskega parlamenta, ne pa da ga določijo nacionalni voditelji.",
+      "reverse": false,
+      "fact": "Danes predsednika Komisije predlagajo nacionalni voditelji v Evropskem svetu, Evropski parlament pa ga potrdi ali zavrne. Volivci ga ne volijo neposredno.",
+      "source": { "label": "Člen 17 PEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M017" },
+      "other": "Nacionalni voditelji so sami izvoljeni, njihova beseda pa zagotavlja, da je Komisija odgovorna državam, ki morajo izvajati njene odločitve. Predsednik, ki ga izvoli parlament ali vseevropsko glasovanje, bi lahko prišel z njimi navzkriž ali bil manj odgovoren manjšim državam."
+    },
+    {
+      "id": "parliament-initiative",
+      "text": "Evropski parlament bi moral lahko sam predlagati zakone, kot lahko nacionalni parlamenti.",
+      "reverse": false,
+      "fact": "Le Evropska komisija lahko uradno predlaga zakonodajo EU. Parlament in Svet jo lahko prosita za to, a predloga ne moreta napisati sama.",
+      "source": { "label": "Člen 17 PEU; člen 225 PDEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016E225" },
+      "other": "En organ, ki predlaga zakone, jih ohranja skladne in usmerjene v celotno unijo. Številni parlamenti s 700 člani bi težko pripravili uravnoteženo zakonodajo."
+    },
+    {
+      "id": "subsidiarity",
+      "text": "Odločitve bi morale biti sprejete na nacionalni ravni, kadar koli je mogoče, tudi če EU potem manj stori glede čezmejnih problemov, kot sta podnebje ali migracije.",
+      "reverse": true,
+      "fact": "Načelo subsidiarnosti EU že pravi, da bi morala EU ukrepati le tam, kjer države članice same ne morejo dovolj dobro doseči ciljev.",
+      "source": { "label": "Člen 5 PEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M005" },
+      "other": "Čezmejnih problemov ena država sama ne more rešiti, 27 ločenih pravil pa pomeni vrzeli in zamude. Skupno ukrepanje je pogosto edini način za rezultat."
+    },
+    {
+      "id": "own-taxes",
+      "text": "EU bi morala lahko pobirati lastne davke, namesto da se opira predvsem na plačila nacionalnih vlad.",
+      "reverse": false,
+      "fact": "Proračun EU je približno 1 % skupnega gospodarstva EU. Financirajo ga carine, delež DDV, dajatev na plastiko in prispevki nacionalnih vlad. Sprememba financiranja zahteva vseh 27 vlad in nacionalno ratifikacijo.",
+      "source": { "label": "Proračun EU: od kod prihaja denar", "url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/revenue_en" },
+      "other": "Obdavčevanje državljanov je jedro državne moči. Če denarja ne nadzorujejo nacionalne vlade, volivci izgubijo možnost, da bi koga poklicali na odgovornost za njegovo porabo."
+    },
+    {
+      "id": "court-last-word",
+      "text": "Ustava in sodišča posamezne države bi morala imeti vedno zadnjo besedo nad pravom EU.",
+      "reverse": true,
+      "fact": "Sodišče EU od leta 1964 razsoja, da ima pravo EU prednost pred nacionalnim pravom. Nekatera nacionalna ustavna sodišča to sprejemajo le znotraj meja.",
+      "source": { "label": "Costa proti ENEL (1964), zadeva 6/64", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:61964CJ0006" },
+      "other": "Če lahko nacionalno pravo izrinemo, kadar koli pravo EU določa drugače, ustave državljanov izgubijo pomen. Zadnja beseda bi morala pripadati ljudstvu in sodiščem, ki so jih izbrali volivci."
+    },
+    {
+      "id": "treaty-change",
+      "text": "Za spremembo pogodb EU bi moralo biti potrebno soglasje večine, ne vsake države.",
+      "reverse": false,
+      "fact": "Sprememba pogodb danes zahteva soglasje vsake vlade, nato pa ratifikacijo v vsaki državi, včasih z referendumom.",
+      "source": { "label": "Člen 48 PEU", "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M048" },
+      "other": "Pogodbe so dogovor, ki mu je pristopila vsaka država. Če bi jih lahko prepisala večina, bi se lahko državi, ki se nikoli ni strinjala, vsilile spremembe, ona pa ne bi imela druge poti kot izstop."
+    },
+    {
+      "id": "citizens-constitution",
+      "text": "Vsaka nova evropska ustava bi morala nastati z neposrednim sodelovanjem državljanov, ne le vlad.",
+      "reverse": false,
+      "fact": "Konferenca o prihodnosti Evrope v letih 2021–2022 je združila državljane in politike ter pripravila 49 predlogov. Vsako spremembo pogodb morajo še vedno dogovoriti vlade.",
+      "source": { "label": "Konferenca o prihodnosti Evrope, končno poročilo", "url": "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/new-push-european-democracy/conference-future-europe_en" },
+      "other": "Izvoljene vlade in parlamenti že predstavljajo državljane, ustave pa so že dolgo pisali oni. Državljanski zbor je težko narediti zares reprezentativen in bi lahko upočasnil ali obšel izvoljene organe."
+    }
+  ]
+}
