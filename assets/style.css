@@ -176,7 +176,7 @@ button,.btn{cursor:pointer;font-family:var(--display);font-weight:700;font-size:
 .why{font-size:14px;line-height:1.45;color:rgba(255,255,255,.72);margin:-6px 0 0}
 .country-field{display:grid;gap:8px}
 .country-field .why{margin:0}
-.fine{font-size:13px;color:rgba(255,255,255,.55);margin:2px 0 0}
+.fine{font-size:13px;color:rgba(255,255,255,.65);margin:2px 0 0}
 form[hidden]{display:none}
 .done{margin-top:8px;padding:26px 0 0;border-top:2px solid var(--gold)}
 .btn.again{background:var(--gold);color:var(--ink);border-color:var(--gold)}
@@ -196,7 +196,7 @@ form[hidden]{display:none}
 .tally.early .tally-n{display:block;font-family:var(--display);font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.03em;line-height:1.15}
 .tally-bar{height:3px;margin-top:20px;background:var(--hair);border-radius:3px;overflow:hidden}
 .tally-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:inherit;transition:width 2.2s var(--ease) .2s}
-.tally-next{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
+.tally-next{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.65)}
 
 .done h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.035em;line-height:1.05;margin:0 0 10px}
 .done p{margin:0 0 18px;color:var(--mist)}
