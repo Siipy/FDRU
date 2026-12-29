@@ -9,9 +9,9 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const track = (n, d, g) => { if (window.track) window.track(n, d, g); };
-  const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ""));
+  const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : "")).replace(/(\d) %/g, "$1\u00a0%"); // "35 %" stays on one line
   const MIN = 5;
-  let D, U, Q, i = 0, ans = [], pct = 0, friend = null;
+  let D, U, Q, i = 0, ans = [], pct = 0, friend = null, early = false;
 
   const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   const load = async code => { const r = await fetch("/quiz/quiz." + code + ".json"); if (!r.ok) throw 0; return r.json(); };
@@ -25,7 +25,6 @@
     text("qIntroText", U.intro); text("qTime", U.time); text("qWhoH", U.whoH); text("qWhoT", U.whoText);
     $("#qStart span").textContent = U.start;
     $("#qBack").textContent = "← " + U.back; $("#qSkip").textContent = U.skip; text("qFactH", U.fact);
-    $("#qStart").addEventListener("click", () => { ans = []; i = 0; track("Quiz start"); ask(); loadArt().catch(() => {}); });
     $("#qBack").addEventListener("click", () => { if (i > 0) { i--; ask(); } });
     $("#qSkip").addEventListener("click", () => pick(null));
     $("#rRetake").addEventListener("click", () => { track("Quiz retake"); ans = []; i = 0; $("#qFriend").hidden = friend == null; ask(); });
@@ -38,6 +37,11 @@
     // take the friend's score and the campaign tags out of the address bar, so that copying it doesn't pass them on
     const drop = [...u.searchParams.keys()].filter(k => /^(s$|utm_|fbclid$|gclid$|igshid$)/i.test(k));
     if (drop.length) { drop.forEach(k => u.searchParams.delete(k)); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }
+    if (early) start();
+  }
+  function start() {
+    if (!Q) { early = true; return; } // tapped before the questions had loaded: begins as soon as they have
+    ans = []; i = 0; track("Quiz start"); ask(); loadArt().catch(() => {});
   }
 
   function ask() {
@@ -149,5 +153,6 @@
     });
   }
 
+  $("#qStart").addEventListener("click", start);
   init();
 })();

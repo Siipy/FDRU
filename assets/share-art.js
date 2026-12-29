@@ -276,9 +276,9 @@
   // ── the member card ───────────────────────────────────────────────────────
   const MEMBER = {
     story: { x: 540, y: 978, r: 130, cam: { height: 1.1, south: .5, f: 1900, cx: 520, top: 1262 } },
-    square: { x: 812, y: 372, r: 96, cam: { height: 1.1, south: .5, f: 1500, cx: 520, top: 640 } },
+    square: { x: 812, y: 372, r: 96, cam: { height: 1.1, south: .5, f: 1340, cx: 500, top: 640 } },
     link: { x: 600, y: 236, r: 116, cam: { height: 1.1, south: .66, f: 2100, cx: 635, top: 494 } },
-    'link+country': { x: 935, y: 192, r: 86, cam: { height: 1.1, south: .5, f: 1330, cx: 455, top: 208 } } // all of Europe in view, so that every country is
+    'link+country': { x: 935, y: 192, r: 86, cam: { height: 1.1, south: .5, f: 1310, cx: 455, top: 184 } } // all of Europe in view, so that every country is
   };
   // fine lines like the engraving on a banknote
   function engraving(c, x, y, r0, r1, r) {
@@ -296,7 +296,7 @@
     const cam = camera(S.cam), back = layer(canvas.width, canvas.height), g = pen(back, k), seed = hash(o.seed || 'star');
     sky(g, W, H, S.x, S.y); earth(g, W, H, k, cam, { warm: .8, lightX: S.x, country: o.country });
     const ring = makeRing({ cx: S.x, cy: S.y, R: S.r * 2.25, w: S.r * .095, tilt: 1.16, roll: -.3 });
-    const others = scatter(W, H, [...ground(cam, W, H, 100), [S.x - S.r * 2.4, S.y - S.r * 1.8, S.x + S.r * 2.4, S.y + S.r * 1.8]].concat(o.format === 'story' ? [[0, 240, W, 780]] : o.format === 'square' ? [[0, 0, W, 116], [0, 0, 590, 560]] : []), ring, .5);
+    const others = scatter(W, H, [...ground(cam, W, H, 100), [S.x - S.r * 2.4, S.y - S.r * 1.8, S.x + S.r * 2.4, S.y + S.r * 1.8]].concat(o.format === 'story' ? [[0, 240, W, 780]] : o.format === 'square' ? [[0, 0, W, 116], [0, 0, 590, 650]] : []), ring, .5);
     others.slice(0, story ? 20 : 7).forEach(s => { g.globalAlpha = .8; whiteStar(g, { ...s, r: s.r * .62, sx: 1 }); }); g.globalAlpha = 1;
     const row = o.country && window.EUROPE_MAP.c.find(r => r[0] === o.country), home = row && cam.facing(ball(row[2], row[3])) > 0 ? cam.at(ball(row[2], row[3])) : null;
     const set = Array.from({ length: 12 }, (_, i) => { const s = ring.at((i + .5) / 12); return { ...s, r: S.r * .19 * s.p * s.p, rot: 0, on: true }; });
@@ -312,7 +312,13 @@
       for (let i = 0; i < 16; i++) { const t = Math.pow(f(), .8) * to, p = path(t), w = 6 + t * S.r * .55; gem(c, p[0] + (f() - .5) * 2 * w, p[1] + (f() - .5) * w, 3 + f() * 6 * (.4 + t), f() * TAU, WHITE, 1, .3); }
       glow(c, home[0], home[1], 80, '255,204,60', .95);
     }
-    const words = o.format === 'link' ? null : { h: fit(c, o.line, display(), story ? 104 : 74, story ? 930 : 520, story ? 2 : 3), a: fit(c, o.accent, serif, story ? 116 : 90, story ? 930 : 520, story ? 2 : 3) };
+    // the words, a little smaller in languages where they would otherwise run into the star or the globe
+    const who = [o.name, o.countryName].filter(Boolean).join(' · '), lowest = story ? S.y - S.r * 1.62 : 610; let words = null;
+    for (let q = 1; o.format !== 'link' && q > .6; q -= .04) {
+      const h = fit(c, o.line, display(), (story ? 104 : 74) * q, story ? 930 : 520, story ? 2 : 3), a = fit(c, o.accent, serif, (story ? 116 : 90) * q, story ? 930 : 520, story ? 2 : 3);
+      const hy = story ? 440 - 75 * (1 - q) : 226 - 53 * (1 - q), ay = hy + (h.lines.length - 1) * h.size * 1.06 + a.size * 1.04, end = ay + (a.lines.length - 1) * a.size * .95, wy = end + (story ? 84 : 66) * q;
+      words = { h, a, hy, ay, wy }; if ((who ? wy : end) <= lowest) break;
+    }
 
     function draw(p = 1) {
       c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(back, 0, 0); c.restore();
@@ -333,11 +339,9 @@
       ring.dashes(c, true, shine); ring.gold(c, true, shine); set.map((s, i) => [s, i]).filter(([s, i]) => s.z < 0 && (i + .5) / 12 <= shine).sort((a, b) => b[0].z - a[0].z).forEach(([s]) => whiteStar(c, s));
       if (!words) return;
       c.textBaseline = 'alphabetic'; c.textAlign = story ? 'center' : 'left';
-      const x = story ? W / 2 : 60; let y = story ? 440 : 226;
-      c.fillStyle = '#FFFFFF'; write(c, words.h, x, y, 1.06); y += (words.h.lines.length - 1) * words.h.size * 1.06 + words.a.size * 1.04;
-      c.fillStyle = '#FFCC00'; write(c, words.a, x, y, .95); y += (words.a.lines.length - 1) * words.a.size * .95 + (story ? 84 : 66);
-      const who = [o.name, o.countryName].filter(Boolean).join(' · ');
-      if (who) { const t = fit(c, who, s => '600 ' + s + 'px ' + BODY, story ? 44 : 34, story ? 930 : 480, 1); c.fillStyle = '#FFFFFF'; write(c, t, x, y, 1); }
+      const x = story ? W / 2 : 60;
+      c.fillStyle = '#FFFFFF'; write(c, words.h, x, words.hy, 1.06); c.fillStyle = '#FFCC00'; write(c, words.a, x, words.ay, .95);
+      if (who) { const t = fit(c, who, s => '600 ' + s + 'px ' + BODY, story ? 44 : 34, story ? 930 : 480, 1); c.fillStyle = '#FFFFFF'; write(c, t, x, words.wy, 1); }
       brand(c, story ? 64 : 48, story ? 300 : 78, story ? 25 : 23); c.textAlign = 'right'; c.font = display(700)(story ? 30 : 28); c.fillStyle = '#FFCC00'; c.fillText('federalise.eu', W - (story ? 64 : 50), story ? 301 : 79);
     }
     draw(1); return draw;

@@ -53,19 +53,19 @@
           if (mine !== turn || !blob) return done(null);
           file = new File([blob], o.file + '-' + format + '.png', { type: 'image/png' });
           URL.revokeObjectURL(address); img.src = address = URL.createObjectURL(file); // a real picture on top of the canvas, so it can be held, dragged or saved
-          img.hidden = false; done(file);
+          img.hidden = false; canvas.setAttribute('aria-hidden', 'true'); done(file);
         }, 'image/png');
       }, 30));
       return making;
     }
-    const ready = async () => { while (!file) await (making || make()); return file; };
+    const ready = async () => { for (let i = 0; i < 9 && !file; i++) await (making || make()); return file; }; // null if the browser can't make one
 
     function refresh(replay) {
       if (replay && !RM) played = watching = false;
       cancelAnimationFrame(frame); turn++; file = making = null; img.hidden = true; say('');
       kinds.forEach(([f, b]) => b.setAttribute('aria-pressed', String(f === format)));
       root.dataset.format = format;
-      img.alt = o.alt(); canvas.setAttribute('aria-label', o.alt());
+      img.alt = o.alt(); canvas.setAttribute('aria-label', o.alt()); canvas.removeAttribute('aria-hidden');
       shown.textContent = o.link().replace(/^https?:\/\/|\/$/g, '');
       whatsapp.href = 'https://wa.me/?text=' + encodeURIComponent(o.text() + ' ' + o.link());
       const size = window.ShareArt.SIZES[format]; pic.style.aspectRatio = size.join('/');
@@ -88,11 +88,12 @@
 
     async function download() {
       if (IN_APP) return say(T.hold);
-      const f = await ready(), a = el('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
+      const f = await ready(), a = el('a'); if (!f) return say(T.hold);
+      a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000); say(T.saved);
     }
     share.addEventListener('click', async () => {
-      const f = file || await ready();
+      const f = file || await ready(); if (!f) return say(T.hold);
       try { await navigator.share({ files: [f], text: o.text() + ' ' + o.link() }); o.onShare('image', format); }
       catch (e) { if (e && e.name !== 'AbortError') download(); } // closing the share sheet is not an error
     });
