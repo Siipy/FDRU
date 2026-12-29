@@ -222,7 +222,9 @@
 
     // sky and ground are drawn once: as they end up, and cold for the start of the animation
     const backdrop = warm => { const s = layer(canvas.width, canvas.height), g = pen(s, k); sky(g, W, H, cx, cy); earth(g, W, H, k, cam, { warm, lightX: cx }); return s; };
-    const dawn = backdrop(hidden ? .78 : share), figure = layer(canvas.width, canvas.height), g = pen(figure, k); let night = null;
+    const dawn = backdrop(hidden ? .78 : share); let night = null;
+    // the number gets its own layer, no larger than it needs: its shadow is the slowest part of every frame
+    const fx = Math.floor((cx - R) * k), fy = Math.floor((cy - fs0 * .6) * k), figure = layer(Math.ceil(2 * R * k), Math.ceil(fs0 * 1.2 * k)), g = figure.getContext('2d'); g.setTransform(k, 0, 0, k, -fx, -fy);
     const head = p => share * easeOut(clamp((p - .16) / .84)); // how far the ring is closed at moment p
     const lands = t => .16 + .84 * (1 - Math.cbrt(1 - clamp(t / (share || 1))));
 
@@ -248,7 +250,7 @@
       g.save(); g.globalCompositeOperation = 'destination-out'; ring.cut(g, to, 20 * z); g.lineJoin = 'round'; g.lineWidth = 8;
       for (const s of stars) if (s.on && s.z < 0) { trace(g, starPoints(s.x, s.y, s.r + 11 * z, 0, s.sx, .5)); g.closePath(); g.stroke(); g.fill(); }
       g.restore();
-      c.save(); c.shadowColor = 'rgba(0,12,60,.6)'; c.shadowBlur = 44 * k; c.shadowOffsetY = 12 * k; whole(c, figure); c.restore();
+      c.save(); c.shadowColor = 'rgba(0,12,60,.6)'; c.shadowBlur = 44 * k; c.shadowOffsetY = 12 * k; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(figure, fx, fy); c.restore();
       ring.dashes(c, true, to); ring.gold(c, true, to);
       for (const s of stars) if (s.z < 0) whiteStar(c, s);
       c.textAlign = 'center'; c.textBaseline = 'alphabetic';
