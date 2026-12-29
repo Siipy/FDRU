@@ -130,7 +130,7 @@
   "card.ask": "Přidej i tu svou.",
   "js.cardName": "Ukázat moje jméno",
   "js.cardCountry": "Země",
-  "js.cardNone": "Bez země",
+  "js.cardNone": "Neukazovat",
   "js.cardShare": "Sdílet obrázek",
   "js.cardSave": "Uložit obrázek",
   "js.cardSaved": "Obrázek uložen",

@@ -130,7 +130,7 @@
   "card.ask": "Добави и своята.",
   "js.cardName": "Да се вижда името ми",
   "js.cardCountry": "Държава",
-  "js.cardNone": "Без държава",
+  "js.cardNone": "Да не се вижда",
   "js.cardShare": "Сподели картинката",
   "js.cardSave": "Запази картинката",
   "js.cardSaved": "Картинката е запазена",
