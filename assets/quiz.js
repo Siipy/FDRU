@@ -1,14 +1,17 @@
 /* "How federal are you?" (/quiz/). All wording and questions live in quiz/quiz.<lang>.json, so a translation is one
    new file (e.g. quiz/quiz.de.json, same keys; "id", "reverse" and "url" stay as in English). Falls back to English.
-   Nothing is stored on the device and answers never leave the browser: only the score band is sent to analytics.
-   Events: "Quiz start", "Quiz question" (step reached), "Quiz complete" (score + band; not a goal), "Quiz share"
-   (method: image / whatsapp / link), "Quiz sign-up click" (goal, via data-track), "Quiz retake", "Quiz friend visit". */
+   Quiz answers show someone's political views, so nothing is stored on the device and neither the answers nor the
+   score are ever sent anywhere, analytics included. The score leaves the browser only when the person shares it.
+   Sharing: a picture drawn on the device (share-art.js, share-box.js) and a link to /quiz/<score>/, a small page made by
+   tools/build-share.mjs that gives the link its own preview and sends the friend here with ?s=<score>.
+   Events: "Quiz start", "Quiz question" (step reached), "Quiz complete" (how many were answered; not a goal), "Quiz share"
+   (method: image / save / whatsapp / link, format), "Quiz sign-up click" (goal, via data-track), "Quiz retake", "Quiz friend visit". */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const track = (n, d, g) => { if (window.track) window.track(n, d, g); };
   const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o && o[k] != null ? o[k] : ""));
   const MIN = 5;
-  let D, U, Q, i = 0, ans = [], pct = 0;
+  let D, U, Q, i = 0, ans = [], pct = 0, friend = null;
 
   const lang = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
   const load = async code => { const r = await fetch("/quiz/quiz." + code + ".json"); if (!r.ok) throw 0; return r.json(); };
@@ -22,15 +25,19 @@
     text("qIntroText", U.intro); text("qTime", U.time); text("qWhoH", U.whoH); text("qWhoT", U.whoText);
     $("#qStart span").textContent = U.start;
     $("#qBack").textContent = "← " + U.back; $("#qSkip").textContent = U.skip; text("qFactH", U.fact);
-    $("#qStart").addEventListener("click", () => { ans = []; i = 0; track("Quiz start"); ask(); });
+    $("#qStart").addEventListener("click", () => { ans = []; i = 0; track("Quiz start"); ask(); loadArt().catch(() => {}); });
     $("#qBack").addEventListener("click", () => { if (i > 0) { i--; ask(); } });
     $("#qSkip").addEventListener("click", () => pick(null));
     $("#rRetake").addEventListener("click", () => { track("Quiz retake"); ans = []; i = 0; ask(); });
-    const f = new URLSearchParams(location.search).get("s");
+    const u = new URL(location.href), f = u.searchParams.get("s");
     if (/^\d{1,3}$/.test(f || "") && +f <= 100) {
-      const b = $("#qFriend"); b.hidden = false; b.textContent = fmt(U.friend, { pct: +f });
-      track("Quiz friend visit", { friend: band(+f).name });
+      friend = +f;
+      const b = $("#qFriend"); b.hidden = false; b.textContent = fmt(U.friend, { pct: friend });
+      track("Quiz friend visit");
     }
+    // take the friend's score and the campaign tags out of the address bar, so that copying it doesn't pass them on
+    const drop = [...u.searchParams.keys()].filter(k => /^(s$|utm_|fbclid$|gclid$|igshid$)/i.test(k));
+    if (drop.length) { drop.forEach(k => u.searchParams.delete(k)); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }
   }
 
   function ask() {
@@ -72,24 +79,22 @@
     text("rKicker", U.resultKicker);
     if (n < MIN) {
       text("rLine", U.tooFew); text("rBand", ""); text("rBandText", ""); text("rSkipped", "");
-      $("#rMeter").hidden = true; $("#rShareH").hidden = true; $(".q-share").hidden = true;
+      $("#rMeter").hidden = true; $("#rShareH").hidden = true; $("#rShare").hidden = true; $("#rFriend").hidden = true;
       $(".q-scale").hidden = true; $(".q-cta").hidden = true; $("#rAnsH").hidden = true; $("#rReview").hidden = true; $(".q-how").hidden = true;
       text("rWho", ""); $("#rRetake").textContent = U.retake;
       return;
     }
-    for (const el of [$("#rMeter"), $("#rShareH"), $(".q-share"), $(".q-scale"), $(".q-cta"), $("#rAnsH"), $("#rReview"), $(".q-how")]) el.hidden = false;
+    for (const el of [$("#rMeter"), $("#rShareH"), $("#rShare"), $(".q-scale"), $(".q-cta"), $("#rAnsH"), $("#rReview"), $(".q-how")]) el.hidden = false;
     pct = Math.round(done.reduce((t, x) => t + points(x[0], x[1]), 0) / (4 * n) * 100);
     const b = band(pct);
     text("rLine", fmt(U.resultLine, { pct }));
     text("rBand", b.name); text("rBandText", b.text);
     text("rSkipped", n < Q.length ? fmt(U.resultSkipped, { n: Q.length - n, total: Q.length }) : "");
-    const meter = $("#rMeter"); meter.setAttribute("aria-label", U.scale + " " + pct + "%");
-    const dot = $("#rDot"); dot.style.left = "0%";
-    requestAnimationFrame(() => requestAnimationFrame(() => { dot.style.left = pct + "%"; }));
-    text("rShareH", U.shareH);
-    $("#shImg").textContent = U.shareImage; $("#shLink").textContent = U.shareLink; $("#shWa").textContent = U.shareWhatsapp;
-    $("#shWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText() + " " + shareUrl());
-    text("shMsg", "");
+    const pal = friend == null ? "" : fmt(U.friendResult, { pct: friend });
+    const meter = $("#rMeter"); meter.setAttribute("aria-label", U.scale + " " + pct + "%" + (pal && ". " + pal));
+    const dot = $("#rDot"), palDot = $("#rPal"); dot.style.left = palDot.style.left = "0%"; palDot.hidden = !pal;
+    requestAnimationFrame(() => requestAnimationFrame(() => { dot.style.left = pct + "%"; palDot.style.left = friend + "%"; }));
+    text("rFriend", pal); $("#rFriend").hidden = !pal;
     text("rCtaH", U.ctaH); text("rCtaP", U.ctaP); $("#rCta span").textContent = U.ctaBtn;
     text("rAnsH", U.yourAnswers); text("rHowH", U.howScored); text("rHowT", U.howScoredText + " " + U.scale);
     text("rWho", U.whoText); $("#rRetake").textContent = U.retake;
@@ -104,59 +109,44 @@
       s.textContent = U.otherSide; p.textContent = q.other; d.append(s, p); li.appendChild(d);
       ol.appendChild(li);
     });
-    track("Quiz complete", { score: pct, band: b.name, answered: n });
+    track("Quiz complete", { answered: n });
     $("#rLine").focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
+    sharing();
   }
 
-  const shareUrl = () => location.origin + location.pathname + "?s=" + pct;
-  const shareText = () => fmt(U.shareText, { pct });
-
-  async function picture() {
-    try { await Promise.all(["800 120px Unbounded", "600 40px 'Bricolage Grotesque'", "italic 400 60px 'Instrument Serif'"].map(f => document.fonts.load(f))); } catch (_) {}
-    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
-    const g = c.getContext("2d");
-    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, "#003399"); grd.addColorStop(1, "#00174D");
-    g.fillStyle = grd; g.fillRect(0, 0, W, H);
-    // the mark: twelve stars on a gold ring
-    const cx = W / 2, cy = 330, R = 150;
-    g.strokeStyle = "#FFCC00"; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
-    g.fillStyle = "#fff";
-    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 - Math.PI / 2; g.beginPath(); g.arc(cx + R * Math.cos(a), cy + R * Math.sin(a), 13, 0, 7); g.fill(); }
-    const star = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 - Math.PI / 2, rr = k % 2 ? r * .4 : r; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); } g.closePath(); g.fill(); };
-    star(cx, cy, 36, "#FFCC00");
-    g.textAlign = "center"; g.textBaseline = "alphabetic";
-    g.fillStyle = "rgba(255,255,255,.75)"; g.font = "600 40px 'Bricolage Grotesque',sans-serif"; g.fillText(U.title, cx, 600);
-    g.fillStyle = "#FFCC00"; g.font = "800 300px Unbounded,sans-serif"; g.fillText(pct + "%", cx, 880);
-    g.fillStyle = "#fff"; g.font = "800 64px Unbounded,sans-serif"; g.fillText(band(pct).name, cx, 990);
-    const bx = 140, bw = W - 280, by = 1100;
-    g.fillStyle = "rgba(255,255,255,.25)"; g.beginPath(); g.roundRect(bx, by, bw, 18, 9); g.fill();
-    const bg = g.createLinearGradient(bx, 0, bx + bw, 0); bg.addColorStop(0, "#fff"); bg.addColorStop(1, "#FFCC00");
-    g.fillStyle = bg; g.beginPath(); g.roundRect(bx, by, bw, 18, 9); g.fill();
-    g.fillStyle = "#003399"; g.strokeStyle = "#fff"; g.lineWidth = 7; g.beginPath(); g.arc(bx + bw * pct / 100, by + 9, 22, 0, 7); g.fill(); g.stroke();
-    g.fillStyle = "rgba(255,255,255,.8)"; g.font = "600 38px 'Bricolage Grotesque',sans-serif"; g.fillText(location.host + location.pathname.replace(/\/$/, ""), cx, 1250);
-    return new Promise(res => c.toBlob(res, "image/png"));
+  // ── sharing the result ──
+  const home = ($('link[rel="canonical"]') || {}).href || location.origin + location.pathname; // this language's quiz page
+  let showScore = true, box = null, art = null;
+  const shareUrl = () => home + (showScore ? pct + "/" : "");
+  const shareText = () => (showScore ? fmt(U.shareText, { pct }) : U.title);
+  // the share text cut up for the picture: the words before the score, the words after it, and the question
+  function words() {
+    if (!showScore) return { pct: null, ask: U.title };
+    const [pre, rest] = U.shareText.split(/\{pct\}\s*%/), m = /^(.*?[.!])\s+(.+)$/.exec(rest.trim()) || [0, rest, ""];
+    return { pct, pre: U.picPre || pre.trim(), post: U.picPre || m[1] === "." ? "" : m[1], ask: m[2] };
   }
-
-  document.addEventListener("click", async e => {
-    const t = e.target.closest && e.target.closest("#shImg, #shLink, #shWa");
-    if (!t) return;
-    const say = m => text("shMsg", m);
-    if (t.id === "shWa") return track("Quiz share", { method: "whatsapp" });
-    if (t.id === "shLink") {
-      track("Quiz share", { method: "link" });
-      try { await navigator.clipboard.writeText(shareUrl()); say(U.copied); } catch (_) { say(shareUrl()); }
-      return;
-    }
-    track("Quiz share", { method: "image" });
-    const blob = await picture(); if (!blob) return;
-    const file = new File([blob], "how-federal-are-you.png", { type: "image/png" });
-    try {
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: shareText() + " " + shareUrl() }); return; }
-    } catch (err) { if (err && err.name === "AbortError") return; }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000); say(U.downloaded);
-  });
+  // The drawing code, the map and the fonts load while people answer, so the picture is ready at the end.
+  const script = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
+  function loadArt() {
+    art = art || script("/assets/share-art.js").then(() => Promise.all([script("/assets/share-box.js"), window.ShareArt.ready([U.shareText, U.title, U.picPre])]));
+    art.catch(() => { art = null; });
+    return art;
+  }
+  async function sharing() {
+    text("rShareH", U.shareH);
+    try { await loadArt(); } catch (_) { $("#rShareH").hidden = $("#rShare").hidden = true; return; }
+    if (box) return box.refresh(true);
+    const opt = document.createElement("label"), tick = document.createElement("input"), name = document.createElement("span");
+    opt.className = "sbox-opt"; tick.type = "checkbox"; tick.checked = showScore; name.textContent = U.showScore; opt.append(tick, name);
+    tick.addEventListener("change", () => { showScore = tick.checked; box.refresh(); });
+    box = window.ShareBox($("#rShare"), {
+      draw: (canvas, o) => window.ShareArt.quiz(canvas, { ...o, ...words(), url: home.replace(/^https?:\/\/|\/$/g, "") }),
+      link: shareUrl, text: shareText, alt: shareText, file: "how-federal-are-you", extra: opt,
+      labels: { story: U.story, square: U.square, share: U.shareImage, save: U.save, copy: U.shareLink, copied: U.copied, saved: U.downloaded, hold: U.hold, tip: U.storyTip, privacy: U.sharePrivacy },
+      onShare: (method, format) => track("Quiz share", { method, format })
+    });
+  }
 
   init();
 })();
