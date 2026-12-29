@@ -58,6 +58,7 @@ assets/icons/           favicons
 assets/i18n.js          looks up words for the page's language, runs the language menu, offers a visitor their own language
 i18n/<code>.json        translations, one file per language (i18n/en.json holds the English words used by the scripts)
 i18n/_english.json      every English string on the site, written by the build script, for translators
+i18n/country-names.json country names in Irish, Icelandic, Maltese and Albanian (from Unicode CLDR), which Chrome doesn't have; every other language uses the browser's own. Correct them here, then rebuild
 tools/build-i18n.mjs    builds the translated pages from the English ones (node tools/build-i18n.mjs)
 <code>/                 generated translated pages, e.g. de/index.html and de/map/index.html. Don't edit these by hand.
 ```

@@ -58,6 +58,9 @@ export const LANGS = [
 // fonts that do. The browser uses them only for the letters the main fonts lack.
 const NEEDS_FONTS = new Set(['bg', 'el', 'sr', 'uk']);
 const EXTRA_FONTS = '<link rel="stylesheet" href="/assets/fonts-alt.css">';
+// Chrome has no country names in Irish, Icelandic, Maltese or Albanian (it shows them in the visitor's own browser
+// language instead), so the pages in those languages bring their own.
+const COUNTRY_NAMES = JSON.parse(read('i18n/country-names.json'));
 
 // Open Graph wants language_TERRITORY. Link previews use it to pick the right language.
 const OG_LOCALE = {
@@ -151,6 +154,7 @@ function head(code, path, dict, all) {
   const js = {};
   for (const [k, v] of Object.entries(dict)) if (k.startsWith('js.')) js[k] = v;
   const data = { lang: code, locale, s: js };
+  if (COUNTRY_NAMES[code]) data.countries = COUNTRY_NAMES[code];
   if (code === 'en') {
     data.offer = {};
     for (const [c] of LANGS) if (c !== 'en') data.offer[c] = { href: href(c, path), text: all[c]['lang.suggest'], close: all[c]['lang.close'] };

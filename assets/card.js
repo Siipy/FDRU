@@ -15,8 +15,10 @@
   if (!root || !done || !window.t) return;
   const t = window.t, el = tag => document.createElement(tag);
   const EUROPE = 'AD AL AM AT AZ BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GE GG GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM TR UA VA XK'.split(' ');
+  // country names come from the page in languages that some browsers don't have (i18n/country-names.json), else from the browser
+  const own = (window.I18N && window.I18N.countries) || {};
   let names = null; try { names = new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'region' }); } catch (_) {}
-  const nameOf = cc => (cc === 'XK' ? 'Kosovo' : (names && names.of(cc)) || cc);
+  const nameOf = cc => { const n = own[cc] || (names && names.of(cc)); return n && n !== cc ? n : cc === 'XK' ? 'Kosovo' : cc; };
   let member = null, box = null, tick = null, pick = null, loading = null;
 
   const script = src => new Promise((ok, no) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });

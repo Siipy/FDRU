@@ -29,6 +29,7 @@ const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
 
 const english = JSON.parse(read('i18n/_english.json'));
 const own = JSON.parse(read('i18n/countries.json'));
+const COUNTRY_NAMES = JSON.parse(read('i18n/country-names.json'));
 const dictCache = {};
 function dict(lang) {
   if (dictCache[lang]) return dictCache[lang];
@@ -72,6 +73,7 @@ function shell({ lang, locale, ogLocale, title, desc, canonical, jsonld, d, body
   const js = {};
   for (const [k, v] of Object.entries(d)) if (k.startsWith('js.')) js[k] = v;
   const data = { lang, locale: lang, s: js };
+  if (COUNTRY_NAMES[lang]) data.countries = COUNTRY_NAMES[lang]; // for the member card, see build-i18n.mjs
   return `<!doctype html>
 <html lang="${locale}">
 <head>
