@@ -20,7 +20,8 @@ assets/petition.js      counter, recent signers, sign form and thank-you; events
 assets/petition.css     styles for the letter page only
 share/                 public share kit page for partners (English at /share/, French at /fr/partager/): download the quiz pictures, copy ready-made captions, with a box that sets utm_source on every link. noindex and not in the sitemap, on purpose: it is for people we send the link to. All wording, pictures and captions live in share/kits.<lang>.json; to add a language, add share/kits.<code>.json and copy the page to /<code>/ (set <html lang>); to add a kit, add an entry to "kits" and its pictures in share/img/. Partner link: /share/?utm_source=their-name fills the box. Events: "Share kit download", "Share kit copy", "Share kit link copy"
 assets/share.js         the share kit page logic
-quiz/                   "How federal are you?" quiz (English at /quiz/, every other language at /<code>/quiz/ via quiz.<code>.json; a new language needs a copy of the page under /<code>/quiz/ with <html lang>). Ten statements, 5-point answers, score 0-100% with a share picture. All wording lives in quiz/quiz.en.json; to translate, add quiz/quiz.<code>.json with the same keys (ids, reverse flags and URLs unchanged) and the page picks it up from <html lang>. Events: Quiz start, Quiz question, Quiz complete, Quiz share, Quiz sign-up click, Quiz retake
+quiz/                   "How federal are you?" quiz (English at /quiz/, every other language at /<code>/quiz/ via quiz.<code>.json; a new language needs a copy of the page under /<code>/quiz/ with <html lang>). Ten statements, 5-point answers, score 0-100%. The answers and the score are never sent to us or stored, statistics included. At the end people can share a picture of their result (story or square) and a link; see Sharing below. All wording lives in quiz/quiz.en.json; to translate, add quiz/quiz.<code>.json with the same keys (ids, reverse flags and URLs unchanged) and the page picks it up from <html lang>. Events: Quiz start, Quiz question, Quiz complete (how many were answered, not the score), Quiz share (method and format), Quiz sign-up click, Quiz retake, Quiz friend visit
+quiz/<score>/, <code>/quiz/<score>/, star/, <code>/star/   generated pages behind shared links. Don't edit by hand: run `node tools/build-share.mjs`
 assets/quiz.js, quiz.css  the quiz logic and styles
 questions/              plain-English answer pages with sources (English only): the veto, federation vs
                         confederation, a European army. Plain HTML: edit them directly.
@@ -32,7 +33,11 @@ robots.txt              lets every crawler in and points to the sitemap
 sitemap.xml             written by tools/build-i18n.mjs (every language version, plus the pages in its EXTRA list)
 assets/style.css        styles
 assets/main.js          the ring animation (one canvas, driven by scroll), kinetic type, sign-up
-assets/card.js          shareable member card (story and square PNG drawn in the browser; events "Card opened", "Card download", "Card share")
+assets/card.js          the member card on the thank-you panel: the member's own star over Europe, with their first name and country if they leave those on. Events "Card share", "Card download" (format, name yes/no, country yes/no) and "Share" (place: card)
+assets/share-box.js     the "share your picture" panel used by the quiz and the member card: preview, story/square switch, share, save, WhatsApp, copy link
+assets/share-art.js     draws the pictures (quiz result and member card, as story, square or link preview) in the visitor's own browser
+assets/preview/         link preview pictures without words, one per quiz score and one per country, drawn by share-art.js through tools/build-share.mjs
+tools/build-share.mjs   builds the pages behind shared links, and with --pictures the preview pictures
 assets/config.js        Supabase URL, publishable key and this site's campaign slug
 assets/supabase.js      tiny client for the join_campaign / leave_campaign / campaign_star_count functions
                         join also sends the member's confirmed country (p_country) and falls back to the older calls on 404; visitorCountry() pre-fills the country box. Needs supabase/member-country-choice.sql in Siipy/emp; until it is run the box stays hidden and sign-up works as before
@@ -48,11 +53,12 @@ assets/map.js           the map page: totals, brightest countries, hover/tap a c
 assets/map.css          styles for both maps
 assets/europe-map.js    country borders (Natural Earth 1:50m, public domain), pre-projected, 34 KB
 tools/build-map.mjs     rebuilds europe-map.js (needs node with mapshaper and d3-geo; see the file)
-assets/social-card.png  link preview image (1200×630)
+assets/social-card.png  link preview image for pages without their own (1200×630)
 assets/icons/           favicons
 assets/i18n.js          looks up words for the page's language, runs the language menu, offers a visitor their own language
 i18n/<code>.json        translations, one file per language (i18n/en.json holds the English words used by the scripts)
 i18n/_english.json      every English string on the site, written by the build script, for translators
+i18n/country-names.json country names in Irish, Icelandic, Maltese and Albanian (from Unicode CLDR), which Chrome doesn't have; every other language uses the browser's own. Correct them here, then rebuild
 tools/build-i18n.mjs    builds the translated pages from the English ones (node tools/build-i18n.mjs)
 <code>/                 generated translated pages, e.g. de/index.html and de/map/index.html. Don't edit these by hand.
 ```
@@ -74,13 +80,23 @@ Then open http://localhost:8000.
 
 ## Invite links
 
-After joining, a member's Share, WhatsApp and Copy link buttons share `federalise.eu/?r=<their code>` (the code is made in their browser). A friend who joins from that link is counted for them, and `federalise.eu/?mine=<code>` shows the member how many have joined through it, with the share buttons again. Once there are 50 stars, the hero shows the live count ("1,240 stars so far. Add yours.").
+After joining, a member's card and share buttons share `federalise.eu/star/?r=<their code>` (the code is made in their browser), or `/<code>/star/?r=…` in other languages. That page only carries the link's preview and sends friends on to the homepage with the code; on a country page the link points to that page itself. Links from before (`federalise.eu/?r=<code>`) keep working. A friend who joins from that link is counted for them, and `federalise.eu/?mine=<code>` shows the member how many have joined through it, with the share buttons again. Once there are 50 stars, the hero shows the live count ("1,240 stars so far. Add yours.").
 
 Needs `supabase/referrals.sql` from the Siipy/emp repo, run once in Supabase. Until then sign-ups work exactly as before (the site notices and falls back), and `?mine=` links just show the normal page. In analytics, `Sign-up` events carry `invited: yes/no`, and visits from an invite link log an `Invite visit` event.
 
 ### Badges and the top-inviters board
 
 The thank-you panel (and the `?mine=` page) also shows four badges (1, 3, 10 and 25 friends), how far to the next one, and a "Top inviters" list of the ten members with the most friends. Nobody is listed unless they type a name or nickname and press "Add me"; only that name and their count are shown, never an email. Needs `supabase/leaderboard.sql` from Siipy/emp, run once after `referrals.sql`. Until then the badges and board stay hidden. The new words are in English only for now (other languages fall back to English until translated).
+
+## Sharing
+
+**The pictures** are drawn on a canvas in the visitor's browser by `assets/share-art.js`, in the page's language. On the quiz picture 27 stars, one per member state, join the campaign's gold ring until it is closed as far as the score goes; the rest shine in the open sky, so a low score is no less handsome than a high one. The member card shows the member's star rising from their country, with a fine pattern made from their invite code. Like the mark, both have white stars on a gold ring, never the bare circle of gold stars that is the EU flag.
+
+**The links.** WhatsApp, Signal, Facebook, iMessage and others read a page's `<meta>` tags without running its scripts, and keep one preview per address. So each score has its own small page in each language (`/quiz/78/`, `/de/quiz/78/` …) with its own title and picture, which sends whoever opens it to the quiz with `?s=78`. The friend sees that score before starting and next to their own at the end. There is a page for each score that ten answers of 0 to 4 points can give, with at least five answered.
+
+Run `node tools/build-share.mjs` after changing the quiz or card wording (`quiz/quiz.<code>.json`, `js.card…` and `card.ask` in `i18n/<code>.json`), the descriptions of the homepage or quiz pages, or the number of statements. After a change to `assets/share-art.js`, add `--pictures` to redraw the previews too; only that part needs Playwright. Apps keep a preview for days or weeks, so links already sent may go on showing the old one.
+
+**Privacy.** Quiz answers show someone's political views. Nothing about a result is stored or sent unless the person shares it, they can switch the score off first, and the statistics record only that a quiz was finished.
 
 ## Languages
 

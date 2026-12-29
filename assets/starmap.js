@@ -232,7 +232,8 @@ StarMap.demo = function () {
 };
 StarMap.countryName = (function () {
   let dn = null; try { dn = new Intl.DisplayNames([(window.I18N && window.I18N.locale) || 'en', 'en'], { type: 'region' }); } catch (e) {}
-  return code => { try { return (dn && dn.of(code)) || code; } catch (e) { return code; } };
+  const own = (window.I18N && window.I18N.countries) || {}; // for languages that some browsers have no country names in (i18n/country-names.json)
+  return code => { try { return own[code] || (dn && dn.of(code)) || code; } catch (e) { return code; } };
 })();
 
 window.StarMap = StarMap;
