@@ -13,3 +13,5 @@ package-lock.json
 supabase
 android-app
 _config.yml
+docs
+tools
