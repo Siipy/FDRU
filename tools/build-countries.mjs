@@ -68,7 +68,7 @@ const SYMBOLS = `<svg width="0" height="0" style="position:absolute" aria-hidden
   </defs>
 </svg>`;
 
-function shell({ lang, locale, ogLocale, title, desc, canonical, jsonld, d, body, bodyAttrs, scripts, ctaHref }) {
+function shell({ lang, locale, ogLocale, title, desc, canonical, jsonld, d, body, bodyAttrs, scripts, ctaHref, picture = 'social-card.png' }) {
   const js = {};
   for (const [k, v] of Object.entries(d)) if (k.startsWith('js.')) js[k] = v;
   const data = { lang, locale: lang, s: js };
@@ -89,7 +89,7 @@ function shell({ lang, locale, ogLocale, title, desc, canonical, jsonld, d, body
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:site_name" content="Federalise Europe">
-<meta property="og:image" content="${SITE}/assets/social-card.png">
+<meta property="og:image" content="${SITE}/assets/${picture}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -133,7 +133,7 @@ ${scripts}
 `;
 }
 
-const SCRIPTS = ['config', 'supabase', 'i18n', 'europe-map', 'country'].map(f => `<script src="/assets/${f}.js" defer></script>`);
+const SCRIPTS = ['config', 'supabase', 'i18n', 'europe-map', 'country', 'card'].map(f => `<script src="/assets/${f}.js" defer></script>`);
 
 // ── one country page ──────────────────────────────────────────────────────────
 function countryPage([cc, slug, , lang, meps]) {
@@ -215,6 +215,7 @@ function countryPage([cc, slug, , lang, meps]) {
         <h3 id="doneTitle">${d['done.h']}</h3>
         <p>${d['done.p']}</p>
         <p class="invite-note" id="doneConfirm" hidden>${d['js.doneConfirm']}</p>
+        <div id="memberCard" aria-live="off"></div>
         <div class="share">
           <button class="btn" type="button" id="shareBtn" data-track="Share" data-track-method="share sheet">${d['b.share']}</button>
           <a class="btn" id="waBtn" href="#" data-track="Share" data-track-method="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
@@ -233,7 +234,7 @@ function countryPage([cc, slug, , lang, meps]) {
     </ul>
   </section>
 </main>`;
-  return shell({ lang, locale, ogLocale: `${lang}_${cc}`, title, desc, canonical, jsonld, d, body, ctaHref: '#join', bodyAttrs: ` data-cc="${cc}" data-url="${canonical}"`, scripts: SCRIPTS.join('\n') });
+  return shell({ lang, locale, ogLocale: `${lang}_${cc}`, title, desc, canonical, jsonld, d, body, ctaHref: '#join', picture: `preview/star-${cc.toLowerCase()}.jpg`, bodyAttrs: ` data-cc="${cc}" data-url="${canonical}"`, scripts: SCRIPTS.join('\n') });
 }
 
 // ── the index page: /countries/ (English) ───────────────────────────────────
@@ -262,7 +263,7 @@ function indexPage() {
   </ul>
   <p class="c-more"><a class="c-btn" href="/map/" data-track="Star map opened"><span>See every star on the map</span><svg aria-hidden="true"><use href="#star"/></svg></a></p>
 </main>`;
-  return shell({ lang: 'en', locale: 'en-GB', ogLocale: 'en_GB', title, desc, canonical, jsonld, d, body, ctaHref: '/#join', bodyAttrs: ' data-index', scripts: SCRIPTS.filter(s => !s.includes('europe-map')).join('\n') });
+  return shell({ lang: 'en', locale: 'en-GB', ogLocale: 'en_GB', title, desc, canonical, jsonld, d, body, ctaHref: '/#join', bodyAttrs: ' data-index', scripts: SCRIPTS.filter(s => !/europe-map|card/.test(s)).join('\n') });
 }
 
 write('countries/index.html', indexPage());

@@ -89,6 +89,7 @@ main,footer{position:relative;z-index:2}
 .invited[hidden],.invite-note[hidden]{display:none}
 .done .invite-note{margin:18px 0 0;font-size:15px;line-height:1.45;color:var(--mist)}
 .done .invite-note a{color:var(--gold);word-break:break-all}
+.done #doneConfirm{margin:0 0 20px;padding:4px 0 4px 16px;border-left:3px solid var(--gold);color:#fff}
 
 /* VETO (pinned) */
 .veto{position:relative;height:440vh}
@@ -576,29 +577,38 @@ a.mine-row:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .sbox[data-format=story] .sbox-pic{width:min(100%,264px)}
 .sbox-pic canvas,.sbox-pic img{position:absolute;inset:0;display:block;width:100%;height:100%}
 .sbox-pic img[hidden],.sbox-opt[hidden]{display:none}
-.sbox-side{display:flex;flex-direction:column;gap:14px;min-width:0}
-.sbox-side button,.sbox-btn{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;padding:13px 14px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fff;font-family:var(--display);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
-.sbox-side button:hover,.sbox-btn:hover{border-color:var(--gold);color:var(--gold)}
-.sbox-side button:focus-visible,.sbox-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sbox-side,.sbox-foot{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0}
+.sbox button,.sbox .sbox-btn{display:flex;align-items:center;justify-content:center;gap:0;min-width:0;padding:13px 14px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;background:transparent;color:#fff;font-family:var(--display);font-weight:600;font-size:13px;line-height:1.2;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.sbox button:focus-visible,.sbox .sbox-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sbox-sizes{display:flex;gap:6px}
-.sbox-side .sbox-sizes button{padding:9px 15px}
-.sbox-side .sbox-sizes button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.sbox .sbox-sizes button{padding:9px 15px}
+.sbox .sbox-sizes button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
 .sbox-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sbox-go .main,.sbox-go>:last-child:nth-child(even){grid-column:1/-1}
-.sbox-side .sbox-btn.main{padding:17px 18px;background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700;font-size:15px}
-.sbox-side .sbox-btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.sbox .sbox-btn.main{padding:17px 18px;background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700;font-size:15px}
 .sbox-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 5px 5px 15px;border:1.5px solid var(--hair);border-radius:999px;background:rgba(0,16,56,.45)}
 .sbox-link span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
-.sbox-side .sbox-link button{flex:none;padding:9px 14px;border-color:transparent;background:rgba(255,255,255,.14)}
+.sbox .sbox-link button{flex:none;padding:9px 14px;border-color:transparent;background:rgba(255,255,255,.14)}
 .sbox .sbox-msg{margin:0;color:var(--gold);font-size:15px;line-height:1.4}
 .sbox .sbox-msg:empty{display:none}
 .sbox .sbox-note{margin:0;color:var(--mist);font-size:14px;line-height:1.45}
-.sbox-opts{display:grid;gap:12px}
+.sbox-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .sbox-opt{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3}
-.sbox-opt input{flex:none;width:20px;height:20px;margin:0;padding:0;border:0;accent-color:var(--gold)}
-.sbox-opt select{flex:1;width:auto;min-width:0;padding:9px 34px 9px 12px;border-radius:12px;font-size:15px}
+.sbox-opt span{font:inherit;letter-spacing:0;text-transform:none;color:#fff}
+.sbox-opt input{flex:none;width:24px;height:24px;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.6);border-radius:7px;background:rgba(0,16,56,.45) center/15px no-repeat;cursor:pointer}
+.sbox-opt input:checked{border-color:var(--gold);background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.7 3.7L13.5 4' fill='none' stroke='%23001A57' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sbox-opt input:focus-visible,.sbox-opt select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sbox-opt select{flex:1;width:auto;min-width:0;padding:10px 38px 10px 14px;border:1.5px solid var(--hair);border-radius:12px;background-color:rgba(0,16,56,.45);font-size:15px}
+@media (hover:hover){
+  .sbox button:hover,.sbox .sbox-btn:hover{border-color:var(--gold);color:var(--gold)}
+  .sbox .sbox-sizes button[aria-pressed=true]:hover,.sbox .sbox-btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
+}
+.card-title{margin:26px 0 14px;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.done.has-card .share{margin-top:18px}
+.done.has-card .share>:not(.again){display:none}
 @container (min-width:540px){
   .sbox-in{gap:24px;padding:22px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sbox-foot{grid-column:1/-1}
   .sbox[data-format=story] .sbox-in{grid-template-columns:minmax(0,264px) minmax(0,1fr)}
 }
 .ask label{display:grid;gap:6px;margin:14px 0;font-size:15px;max-width:420px}

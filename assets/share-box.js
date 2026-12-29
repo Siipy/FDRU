@@ -27,7 +27,7 @@
   }
 
   window.ShareBox = (root, o) => {
-    const T = o.labels, pic = el('div', 'sbox-pic'), canvas = el('canvas'), img = el('img'), side = el('div', 'sbox-side');
+    const T = o.labels, pic = el('div', 'sbox-pic'), canvas = el('canvas'), img = el('img'), side = el('div', 'sbox-side'), foot = el('div', 'sbox-foot');
     let format = matchMedia('(max-width: 760px)').matches ? 'story' : 'square', file = null, making = null, turn = 0, address = '', frame = 0, played = RM, redraw = null, watching = false;
 
     canvas.setAttribute('role', 'img'); img.hidden = true; pic.append(canvas, img);
@@ -38,8 +38,9 @@
     const go = el('div', 'sbox-go'); go.append(...(canShare ? [share] : []), save, whatsapp);
     const row = el('div', 'sbox-link'), shown = el('span'), copy = button('', T.copy); row.append(shown, copy);
     const msg = el('p', 'sbox-msg'); msg.setAttribute('role', 'status');
-    side.append(sizes, ...(o.extra ? [o.extra] : []), go, row, msg, el('p', 'sbox-note', T.tip), el('p', 'sbox-note', T.privacy));
-    const inner = el('div', 'sbox-in'); inner.append(pic, side); root.classList.add('sbox'); root.replaceChildren(inner);
+    side.append(sizes, ...(o.extra ? [o.extra] : []), go, el('p', 'sbox-note', T.tip), msg);
+    foot.append(row, el('p', 'sbox-note', T.privacy));
+    const inner = el('div', 'sbox-in'); inner.append(pic, side, foot); root.classList.add('sbox'); root.replaceChildren(inner);
     const say = t => { msg.textContent = t || ''; };
 
     // The full-size file is made ahead of time, because browsers only open the share sheet straight from a tap.

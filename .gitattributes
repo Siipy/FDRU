@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Link preview pages made by tools/build-share.mjs: folded away in pull requests
+quiz/*/index.html linguist-generated
+*/quiz/*/index.html linguist-generated
+star/index.html linguist-generated
+*/star/index.html linguist-generated
+assets/preview/* linguist-generated

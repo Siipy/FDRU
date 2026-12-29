@@ -28,7 +28,7 @@
     $("#qStart").addEventListener("click", () => { ans = []; i = 0; track("Quiz start"); ask(); loadArt().catch(() => {}); });
     $("#qBack").addEventListener("click", () => { if (i > 0) { i--; ask(); } });
     $("#qSkip").addEventListener("click", () => pick(null));
-    $("#rRetake").addEventListener("click", () => { track("Quiz retake"); ans = []; i = 0; ask(); });
+    $("#rRetake").addEventListener("click", () => { track("Quiz retake"); ans = []; i = 0; $("#qFriend").hidden = friend == null; ask(); });
     const u = new URL(location.href), f = u.searchParams.get("s");
     if (/^\d{1,3}$/.test(f || "") && +f <= 100) {
       friend = +f;
@@ -85,6 +85,7 @@
       return;
     }
     for (const el of [$("#rMeter"), $("#rShareH"), $("#rShare"), $(".q-scale"), $(".q-cta"), $("#rAnsH"), $("#rReview"), $(".q-how")]) el.hidden = false;
+    $("#qFriend").hidden = true; // the friend's score is on the scale from here on
     pct = Math.round(done.reduce((t, x) => t + points(x[0], x[1]), 0) / (4 * n) * 100);
     const b = band(pct);
     text("rLine", fmt(U.resultLine, { pct }));

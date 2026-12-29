@@ -67,13 +67,16 @@
     if (dotList) return dotList;
     const M = window.EUROPE_MAP, g = layer(M.w, M.h).getContext('2d', { willReadFrequently: true });
     M.c.forEach((r, i) => { g.fillStyle = 'rgb(' + (i + 1) + ',' + (254 - i) + ',0)'; g.fill(new Path2D(r[1])); });
-    const px = g.getImageData(0, 0, M.w, M.h).data, out = [], step = 9;
+    const px = g.getImageData(0, 0, M.w, M.h).data, out = [], step = 9, add = (x, y, cc, fade, extra) => out.push({ q: ball(x, y), x, y, cc, fade, extra });
     const at = (x, y) => { const k = (y * M.w + x) * 4; return px[k + 3] > 250 && px[k] + px[k + 1] === 255 ? M.c[px[k] - 1][0] : ''; };
     const land = (x, y) => { x = Math.round(x); y = Math.round(y); for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0]]) { const cc = at(x + dx, y + dy); if (cc) return cc; } return ''; }; // colours are mixed on a border: look beside it
     const fade = (x, y) => clamp((M.w - x) / 170) * clamp((M.h - y) / 60); // the map stops at its edges, so let the land fade out before them
-    for (let j = 0, y = 4; y < M.h - 3; y += step * .866, j++) for (let x = j % 2 ? 4 + step / 2 : 4; x < M.w - 3; x += step) { const cc = land(x, y); if (cc) out.push([ball(x, y), cc, fade(x, y)]); }
-    // countries too small for the grid still get their points
-    for (const r of M.c) if (r[8] < 420 && out.filter(d => d[1] === r[0]).length < 4) for (const [dx, dy] of [[0, 0], [4, 0], [-4, 0], [2, 3.5], [-2, 3.5]].slice(0, r[8] < 30 ? 1 : 5)) out.push([ball(r[2] + dx, r[3] + dy), r[0], 1]);
+    for (let j = 0, y = 4; y < M.h - 3; y += step * .866, j++) for (let x = j % 2 ? 4 + step / 2 : 4; x < M.w - 3; x += step) { const cc = land(x, y); if (cc) add(x, y, cc, fade(x, y)); }
+    // islands too small for the grid get a point; every small country gets a few that show only when it is the one lit up
+    for (const r of M.c) if (r[8] < 420 && out.filter(d => d.cc === r[0]).length < 4) {
+      if (!out.some(d => Math.hypot(d.x - r[2], d.y - r[3]) < 8)) add(r[2], r[3], r[0], 1);
+      for (const [dx, dy] of [[0, 0], [4, 0], [-4, 0], [2, 3.5], [-2, 3.5]].slice(0, r[8] < 30 ? 1 : 5)) add(r[2] + dx, r[3] + dy, r[0], 1, true);
+    }
     return (dotList = out);
   }
   // a camera south of Europe looking north over it; top is where the horizon should be in the picture
@@ -82,8 +85,11 @@
     const flat = q => { const y = q[1] - py, z = q[2] - pz, d = y * fy + z * fz; return [q[0] / d, (y * -fz + z * fy) / -d, d]; };
     const r = Math.sqrt(1 - 1 / (H * H)), edge = Array.from({ length: 241 }, (_, i) => { const a = i / 240 * TAU; return flat([Math.cos(a) * r, py / (H * H) + Math.sin(a) * r * pz / H, pz / (H * H) - Math.sin(a) * r * py / H]); });
     const cy = top - f * Math.min(...edge.map(p => p[1])), put = p => [cx + f * p[0], cy + f * p[1], p[2]];
-    return { edge: edge.map(put), at: q => put(flat(q)), seen: q => q[1] * py + q[2] * pz > 1, f, top };
+    const facing = q => (q[1] * py + q[2] * pz - 1) / Math.hypot(q[0], py - q[1], pz - q[2]); // 1 = seen from straight above, 0 = on the horizon
+    return { edge: edge.map(put), at: q => put(flat(q)), facing, mid: put(flat([0, 0, 0])), f, top };
   }
+  // boxes over the ground and the glow above it, for scatter(): a staircase along the horizon
+  const ground = (cam, W, H, gap) => Array.from({ length: Math.ceil(W / 60) }, (_, i) => [i * 60, Math.min(H, ...cam.edge.filter(p => p[0] > i * 60 - 40 && p[0] < i * 60 + 100).map(p => p[1])) - gap, i * 60 + 60, H]);
   // warm: 0 = blue moonlight, 1 = gold sunrise
   const daylight = (cold, t) => (t < .5 ? blend(cold, [236, 242, 255], t * 2) : blend([236, 242, 255], [255, 210, 70], t * 2 - 1));
   function earth(c, W, H, k, cam, { warm, lightX, country }) {
@@ -93,13 +99,14 @@
     const g = c.createLinearGradient(0, cam.top, 0, cam.top + 620 * z); [[0, '#1F52C4'], [.12, '#07277F'], [.5, '#001A5E'], [1, '#00113F']].forEach(s => g.addColorStop(...s));
     c.fillStyle = g; c.fillRect(0, cam.top - 5, W, H - cam.top + 10);
     const inks = {}; // points of the same brightness are filled together
-    for (const [q, cc, fade] of dots()) {
-      if (!cam.seen(q)) continue;
+    for (const { q, cc, fade, extra } of dots()) {
+      const own = cc === country, flat = cam.facing(q); if (flat < .02 || (extra && !own)) continue;
       const [x, y, d] = cam.at(q); if (x < -9 || x > W + 9 || y > H + 9) continue;
-      const own = cc === country, lit = Math.round(clamp(1.08 - Math.hypot((x - lightX) / (640 * z), (y - cam.top) / (520 * z))) * 16) / 16;
+      const lit = Math.round(clamp(1.08 - Math.hypot((x - lightX) / (640 * z), (y - cam.top) / (520 * z))) * 16) / 16;
       const ink = own ? 'rgb(255,204,0)' : 'rgba(' + daylight([118, 154, 245], warm * lit) + ',' + (lerp(.42, .95, lit) * fade).toFixed(1) + ')';
-      const p = inks[ink] || (inks[ink] = new Path2D()), r = cam.f / d * .00195 * (own ? 1.25 : 1);
-      p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU);
+      const p = inks[ink] || (inks[ink] = new Path2D()), r = cam.f / d * .0024 * (own ? 1.15 : 1);
+      const turn = Math.atan2(y - cam.mid[1], x - cam.mid[0]); // points lie flat on the ground, so they get narrower towards the horizon
+      p.moveTo(x + Math.cos(turn) * r * flat, y + Math.sin(turn) * r * flat); p.ellipse(x, y, r * flat, r, turn, 0, TAU);
     }
     for (const ink in inks) { c.fillStyle = ink; c.fill(inks[ink]); }
     c.restore();
@@ -207,22 +214,21 @@
     const ring = makeRing({ cx, cy: cy + R * .035, R, w: L.w * z, tilt: 1.36, roll: -.17 });
 
     // where stars must not sit: words, number, ring, address, name of the campaign, and the ground
-    const keep = [[0, L.cam.top - 90, W, H], [cx - R * .92, cy - fs0 * .5, cx + R * .92, cy + fs0 * .5]];
-    if (o.format === 'story') keep.push([0, 226, W, 352]); if (o.format === 'square') keep.push([0, 0, W, 118]);
+    const cam = camera({ height: 1.1, south: .66, ...L.cam }), keep = [...ground(cam, W, H, 90), [cx - R * .92, cy - fs0 * .5, cx + R * .92, cy + fs0 * .5]];
+    if (o.format === 'story') keep.push([0, 176, W, 352]); if (o.format === 'square') keep.push([0, 0, W, 118]);
     for (const r of rows) { const w = r.t ? r.t.width : r.pill ? 560 : 0; if (w) keep.push([cx - w / 2 - 58, r.y - 34, cx + w / 2 + 58, r.y + r.h + 34]); }
     const free = scatter(W, H, keep, ring, L.star);
     const slots = Array.from({ length: N }, (_, i) => { const t = (i + .5) / N, s = ring.at(t); return { t, joins: t <= share, x: s.x, y: s.y, z: s.z, sx: s.sx, r: R * .051 * s.p * s.p, free: free[i] }; });
 
-    // sky and ground never change while the ring closes: draw them once, cold and warm
-    const cam = camera({ height: 1.1, south: .66, ...L.cam });
-    const ground = warm => { const s = layer(canvas.width, canvas.height), g = pen(s, k); sky(g, W, H, cx, cy); earth(g, W, H, k, cam, { warm, lightX: cx }); return s; };
-    const night = ground(0), dawn = share ? ground(hidden ? .78 : share) : night, figure = layer(canvas.width, canvas.height), g = pen(figure, k);
+    // sky and ground are drawn once: as they end up, and cold for the start of the animation
+    const backdrop = warm => { const s = layer(canvas.width, canvas.height), g = pen(s, k); sky(g, W, H, cx, cy); earth(g, W, H, k, cam, { warm, lightX: cx }); return s; };
+    const dawn = backdrop(hidden ? .78 : share), figure = layer(canvas.width, canvas.height), g = pen(figure, k); let night = null;
     const head = p => share * easeOut(clamp((p - .16) / .84)); // how far the ring is closed at moment p
     const lands = t => .16 + .84 * (1 - Math.cbrt(1 - clamp(t / (share || 1))));
 
     function draw(p = 1) {
       const to = p >= 1 ? share : head(p), whole = (dst, src, a = 1) => { dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.globalAlpha = a; dst.drawImage(src, 0, 0); dst.restore(); };
-      whole(c, night); if (dawn !== night) whole(c, dawn, share ? to / share : 0);
+      const lit = share ? to / share : 1; if (lit < 1) whole(c, night = night || backdrop(0)); whole(c, dawn, lit);
       const stars = slots.map(s => {
         const land = lands(s.t), off = Math.max(0, land - .34), u = p >= 1 ? 1 : s.joins ? clamp((p - off) / (land - off || 1)) : 0;
         if (!s.joins || u < 1) { const e = s.joins ? easeInOut(u) : 0; return { x: lerp(s.free.x, s.x, e), y: lerp(s.free.y, s.y, e) - Math.sin(e * Math.PI) * 60, r: lerp(s.free.r, s.r, e), rot: s.free.rot * (1 - e) + Math.sin(e * Math.PI) * 1.2, sx: lerp(1, s.sx, e), on: false, z: s.joins && e > 0 ? s.z : 1e6 }; }
@@ -271,7 +277,8 @@
   const MEMBER = {
     story: { x: 540, y: 978, r: 130, cam: { height: 1.1, south: .5, f: 1900, cx: 520, top: 1262 } },
     square: { x: 812, y: 372, r: 96, cam: { height: 1.1, south: .5, f: 1500, cx: 520, top: 640 } },
-    link: { x: 600, y: 236, r: 116, cam: { height: 1.1, south: .66, f: 2100, cx: 635, top: 494 } }
+    link: { x: 600, y: 236, r: 116, cam: { height: 1.1, south: .66, f: 2100, cx: 635, top: 494 } },
+    'link+country': { x: 935, y: 192, r: 86, cam: { height: 1.1, south: .5, f: 1330, cx: 455, top: 208 } } // all of Europe in view, so that every country is
   };
   // fine lines like the engraving on a banknote
   function engraving(c, x, y, r0, r1, r) {
@@ -285,13 +292,13 @@
     c.restore();
   }
   function member(canvas, o) {
-    const [W, H] = SIZES[o.format], k = o.scale || 1, S = MEMBER[o.format], story = o.format === 'story', c = (canvas.width = Math.round(W * k), canvas.height = Math.round(H * k), pen(canvas, k));
+    const [W, H] = SIZES[o.format], k = o.scale || 1, S = MEMBER[o.format + (o.country ? '+country' : '')] || MEMBER[o.format], story = o.format === 'story', c = (canvas.width = Math.round(W * k), canvas.height = Math.round(H * k), pen(canvas, k));
     const cam = camera(S.cam), back = layer(canvas.width, canvas.height), g = pen(back, k), seed = hash(o.seed || 'star');
     sky(g, W, H, S.x, S.y); earth(g, W, H, k, cam, { warm: .8, lightX: S.x, country: o.country });
     const ring = makeRing({ cx: S.x, cy: S.y, R: S.r * 2.25, w: S.r * .095, tilt: 1.16, roll: -.3 });
-    const others = scatter(W, H, [[0, S.cam.top - 110, W, H], [S.x - S.r * 2.4, S.y - S.r * 1.8, S.x + S.r * 2.4, S.y + S.r * 1.8]].concat(o.format === 'story' ? [[0, 240, W, 780]] : o.format === 'square' ? [[0, 0, W, 116], [0, 0, 590, 560]] : []), ring, .5);
+    const others = scatter(W, H, [...ground(cam, W, H, 100), [S.x - S.r * 2.4, S.y - S.r * 1.8, S.x + S.r * 2.4, S.y + S.r * 1.8]].concat(o.format === 'story' ? [[0, 240, W, 780]] : o.format === 'square' ? [[0, 0, W, 116], [0, 0, 590, 560]] : []), ring, .5);
     others.slice(0, story ? 20 : 7).forEach(s => { g.globalAlpha = .8; whiteStar(g, { ...s, r: s.r * .62, sx: 1 }); }); g.globalAlpha = 1;
-    const row = o.country && window.EUROPE_MAP.c.find(r => r[0] === o.country), home = row && cam.seen(ball(row[2], row[3])) ? cam.at(ball(row[2], row[3])) : null;
+    const row = o.country && window.EUROPE_MAP.c.find(r => r[0] === o.country), home = row && cam.facing(ball(row[2], row[3])) > 0 ? cam.at(ball(row[2], row[3])) : null;
     const set = Array.from({ length: 12 }, (_, i) => { const s = ring.at((i + .5) / 12); return { ...s, r: S.r * .19 * s.p * s.p, rot: 0, on: true }; });
     // the way up: out of the country, then straight for the ring
     const mid = home && [lerp(home[0], S.x, .86), lerp(home[1], S.y, .34)];
