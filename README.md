@@ -10,6 +10,8 @@ Plain static site for GitHub Pages: no build step at deploy time, no dependencie
 index.html              the homepage
                         links to the quiz, open letter and countries: a small header menu (wide screens), an "explore" band above the sign-up, and the footer. Events: "Homepage link click" with data-track-to (quiz, petition, countries) and data-track-place (header, explore, footer). The quiz link is per language via the explore.quiz.href key (French points at /fr/quiz/). /share/ is deliberately not linked.
 privacy.html            privacy policy
+remove-signature.html   take your name off the open letter (link: remove-signature.html?t=<token>, or enter the email you signed with). Needs supabase/petition-removal.sql in Siipy/emp and the redeployed admin-email function
+fr/confidentialite/     French summary of the privacy policy (the English policy is the full text and prevails). Needs a native speaker's check
 unsubscribe.html        one-click unsubscribe (link: unsubscribe.html?t=<token>)
 donate/                 "Support running costs" page (English only): bank details behind a reveal button, estimated monthly costs. To add a platform such as Ko-fi, copy the commented-out button in donate/index.html
 assets/donate.js        reveal and copy buttons on the donate page; events "Donate bank details reveal" and "Donate copy"
