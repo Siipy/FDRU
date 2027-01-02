@@ -1,0 +1,15 @@
+SWITCHYARD — Alpine Dispatch
+Original game for federalise.eu
+
+The game code, timetables, station signs, railway icon, custom title
+lettering, vector drawings, procedural landscapes and Web Audio
+mechanical effects were created for this project. No external artwork,
+sample files, recordings, music or third-party fonts are bundled.
+The interface uses fonts already available on the player's device.
+
+The game runs on native browser APIs. No third-party runtime packages
+are required. The source package references Playwright Core for
+development and browser checks only. Playwright is distributed by its
+authors under the Apache License 2.0. Browser binaries and Playwright
+are not bundled. The build and ZIP scripts use standard Node.js and
+Python libraries.

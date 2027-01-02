@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 106" fill="#fff9e9" fill-rule="evenodd" role="img" aria-label="Freeport">
+  <defs>
+    <path id="r" d="M0 3h39q29 0 29 30v4q0 19-14 26l18 40H44L30 68h-5v35H0zm25 20v26h8c8 0 10-4 10-12v-3c0-8-3-11-10-11z"/>
+    <path id="e" d="M0 3h60v21H25v17h30v21H25v20h35v21H0z"/>
+  </defs>
+  <path d="M1 3h60v21H26v19h30v21H26v39H1z"/>
+  <use href="#r" x="69"/>
+  <use href="#e" x="148"/>
+  <use href="#e" x="217"/>
+  <path d="M286 3h38q30 0 30 31v5q0 31-30 31h-13v33h-25zm25 20v27h8q10 0 10-11v-5q0-11-10-11z"/>
+  <path d="M406 1c29 0 47 20 47 52s-18 52-47 52-47-20-47-52 18-52 47-52zm0 22c-14 0-22 12-22 30s8 30 22 30 22-12 22-30-8-30-22-30z"/>
+  <path fill="#fac75b" d="m416 31-3 25-17 19 3-25z"/>
+  <path fill="#fff2c0" d="m416 31-10 22-7-3z"/>
+  <use href="#r" x="462"/>
+  <path d="M532 3h71v22h-23v78h-25V25h-23z"/>
+</svg>

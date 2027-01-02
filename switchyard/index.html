@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12343d">
+<title>Switchyard · Alpine Dispatch</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" class="at-home">
+<header id="bar" aria-label="Dispatch desk" hidden>
+  <button type="button" data-act="menu" class="icon" title="Dispatch menu (Esc)" aria-label="Dispatch menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" /></svg></button>
+  <button type="button" data-act="board" id="route" title="View timetable (T)" aria-label="View timetable"><small id="lineId"></small><strong id="lineName"></strong></button>
+  <div id="clock" title="Elapsed dispatch time">00:00</div>
+  <div class="readout" id="correct" title="Successful deliveries">0 / 5</div>
+  <div id="errors" class="readout" title="Routing errors">0</div>
+  <div class="readout" id="score" title="Score">0</div>
+  <div class="speeds" id="speeds" role="group" aria-label="Speed">
+    <button type="button" data-act="speed" data-val="0.5" aria-label="Half speed">½×</button>
+    <button type="button" data-act="speed" data-val="1" aria-label="Normal speed">1×</button>
+    <button type="button" data-act="speed" data-val="2" aria-label="Double speed">2×</button>
+  </div>
+  <button type="button" data-act="pause" id="pause" class="icon" title="Stop the clock (Space)" aria-label="Pause"></button>
+</header>
+<section id="stage" aria-label="Railway map">
+  <canvas id="world" role="img" aria-label="An illustrated railway in the Alps. Use the point controls below to change tracks."></canvas>
+  <div id="guide" hidden></div>
+  <div id="clockStop" hidden>Paused</div>
+  <div id="flash" hidden role="status"></div>
+</section>
+<footer id="dock" hidden>
+  <div id="current" role="group" aria-label="Selected train">
+    <button id="train" type="button" data-act="hold" aria-label="Hold train"></button>
+    <button id="cycle" type="button" data-act="cycle" aria-label="Select next train" title="Select next train (→)">›</button>
+    <button id="hint" type="button" data-act="hint" aria-label="Show a suggested path" title="Show a suggested path (A)">?</button>
+  </div>
+  <div class="bank">
+    <small>Points</small>
+    <div id="points" role="group" aria-label="Railway switches"></div>
+  </div>
+  <div class="schedule">
+    <small>Departures</small>
+    <div id="next" role="group" aria-label="Next three trains. Tap a train to hold or release it."></div>
+  </div>
+  <button id="newTrain" type="button" data-act="create" aria-label="Send a train" hidden>＋ Train</button>
+</footer>
+<section id="home" aria-label="Start">
+  <div class="corner">
+    <button id="audio" data-act="sound" class="icon" type="button" aria-label="Toggle sound"></button>
+    <button class="icon" data-act="help" type="button" aria-label="How to play" title="How to play">?</button>
+  </div>
+  <div class="sign" id="sign">
+    <div class="plate">
+      <div class="rails" aria-hidden="true"><b></b><img src="./mark.svg" alt=""><b></b></div>
+      <h1><span class="visually-hidden">Switchyard</span>
+        <svg viewBox="0 0 557 85" aria-hidden="true" class="wordmark" fill="currentColor" fill-rule="evenodd">
+          <g transform="translate(10 4) skewX(-7)">
+            <path d="M47 0H10L0 10v26l8 8h24v16H16v-7H0v14l8 8h30l10-10V37l-9-8H16V15h15v7h16Z"/>
+            <path d="M55 0h16l4 45 9-45h14l7 45 6-45h15l-12 75H98l-8-43-8 43H65Z"/>
+            <path d="M132 0h17v75h-17Z"/>
+            <path d="M155 0h49v16h-16v59h-17V16h-16Z"/>
+            <path d="M218 0h29l10 10v17h-17V15h-14v45h14V48h17v17l-10 10h-29l-9-9V10Z"/>
+            <path d="M264 0h17v29h15V0h17v75h-17V45h-15v30h-17Z"/>
+            <path d="M318 0h17l10 28L355 0h18l-20 45v30h-17V45Z"/>
+            <path d="M384 0h24l15 75h-17l-2-13h-17l-2 13h-17Zm12 16-6.8 32h13Z"/>
+            <path d="M429 0h39l10 10v26l-8 8 10 31h-18l-8-28h-8v28h-17Zm17 15v18h15V15Z"/>
+            <path d="M487 0h36l13 13v49l-13 13h-36Zm17 15v45h10l5-5V20l-5-5Z"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="subtitle"><i></i>Alpine Dispatch<i></i></div>
+      <button type="button" class="primary" data-act="continue" id="go">Start dispatch</button>
+      <nav aria-label="Play modes">
+        <button type="button" data-act="routes">Routes</button>
+        <button type="button" data-act="modes">Free play</button>
+        <button type="button" data-act="daily">Daily</button>
+      </nav>
+    </div>
+  </div>
+  <div class="footnote"><span>federalise.eu</span><button type="button" data-act="awards" id="medals">★ 0 / 30</button></div>
+</section>
+</main>
+<dialog id="modal" aria-label="Dispatch menu"></dialog>
+<div id="spoken" aria-live="polite" class="visually-hidden"></div>
+<noscript>This game needs JavaScript and Canvas enabled in a current browser.</noscript>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

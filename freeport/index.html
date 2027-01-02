@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10232a" />
+    <title>FREEPORT · The night register</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="FREEPORT city"></canvas>
+    <div id="launch">
+      <img id="arrival" src="./assets/arrival.webp" alt="" fetchpriority="high" />
+      <header><img src="./mark.svg" alt="" /> federalise.eu <span>Originals</span></header>
+      <section>
+        <div class="kicker"><i></i> THE NIGHT REGISTER</div>
+        <h1><img src="./wordmark.svg" alt="FREEPORT" /></h1>
+        <p id="tag">
+          The night ferry is gone. You’re the last passenger.<br />Somebody on the quay left a phone ringing.
+        </p>
+        <nav>
+          <button id="play" class="main" disabled>Loading…</button
+          ><button id="guide">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="1" y="5" width="22" height="14" rx="2" />
+              <path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8" /></svg
+            >Controls
+          </button>
+          <button id="config">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h4m5 0h9" />
+              <circle cx="8.5" cy="6" r="2.5" />
+              <circle cx="15.5" cy="12" r="2.5" />
+              <circle cx="9.5" cy="18" r="2.5" /></svg
+            >Settings
+          </button>
+        </nav>
+      </section>
+      <footer>
+        <div class="departure">
+          <span id="status" role="status">Preparing the harbour</span>
+          <div id="loading"><b></b></div>
+        </div>
+        <span class="adriatic"
+          ><svg aria-hidden="true" viewBox="0 0 42 16">
+            <path d="M1 5q5 -5 10 0t10 0t10 0t10 0M1 11q5 -5 10 0t10 0t10 0t10 0" />
+          </svg>
+          ADRIATIC SEA &nbsp; / &nbsp; 45° 26′ N</span
+        >
+      </footer>
+    </div>
+    <div id="hud" hidden>
+      <div id="mission"></div>
+      <div id="money"></div>
+      <div id="finder"></div>
+      <div id="labels"></div>
+      <div id="prompt"></div>
+      <div id="alert"></div>
+      <div id="radar">
+        <canvas id="mini" width="400" height="400"></canvas>
+        <div id="place"></div>
+      </div>
+      <div id="keys"></div>
+      <div id="reticle" hidden></div>
+    </div>
+    <div id="veil" hidden><article id="panel" role="dialog" aria-modal="true"></article></div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
