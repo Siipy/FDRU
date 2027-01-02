@@ -4,7 +4,7 @@ doc.classList.remove('no-js');doc.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 // invite links: ?r=<code> is the friend who sent this visitor, ?mine=<code> is a member checking their own link
-let myCode='',memberName='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
+let myCode='',memberName='',memberCountry='';const CODE_RE=/^[a-z0-9]{8,16}$/,qs=new URLSearchParams(location.search);
 let invitedBy=CODE_RE.test(qs.get('r')||'')?qs.get('r'):'', mine=CODE_RE.test(qs.get('mine')||'')?qs.get('mine'):'';
 // drop utm_*/fbclid etc. from the address bar (links from Instagram/Facebook), keep any #anchor
 try{const u=new URL(location.href),t=[...u.searchParams.keys()].filter(k=>/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|msclkid$|igshid$|mc_[ce]id$|_ga$|ref$|ref_src$|r$)/i.test(k));if(t.length){t.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
@@ -299,7 +299,8 @@ let countryGuess='',countryReady=false;
   if(!countrySel||!window.empDb||!window.empDb.ready)return;
   const ALL='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
   let dn=null;try{dn=new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'})}catch(_){}
-  const nm=c=>c==='XK'?'Kosovo':(dn&&dn.of(c))||c;
+  const own=(window.I18N&&window.I18N.countries)||{}; // for languages that some browsers have no country names in (i18n/country-names.json)
+  const nm=c=>own[c]||(c==='XK'?'Kosovo':(dn&&dn.of(c))||c);
   const loc=document.documentElement.lang||'en';
   const list=ALL.map(c=>[c,nm(c)]).sort((a,b)=>a[1].localeCompare(b[1],loc));
   window.empDb.visitorCountry().then(code=>{
@@ -374,6 +375,7 @@ form.addEventListener('submit',async e=>{
   doneT.textContent=name?t('js.doneName',{name}):doneT.dataset.plain;
   lastStar=kind==='star'?{email,first,country:countryReady?countrySel.value:undefined,consent:squash(cn)}:null;
   upBox.hidden=!lastStar;if(lastStar){upMsg.textContent='';upBtn.disabled=false;upNo.disabled=false;upChoices.hidden=false;$('.upgrade-note').hidden=false}
+  memberCountry=countryReady&&countrySel.value!=='ZZ'?countrySel.value:''; // for their card, before the form is emptied
   done.hidden=false;form.reset();form.hidden=true;$('#invited').hidden=true;
   setInvite(code);
   const needsConfirm=result==='confirm';$('#doneConfirm').hidden=!needsConfirm;
@@ -441,8 +443,9 @@ function tallyAdd(){
 $('#againBtn').addEventListener('click',()=>{if(myCode)invitedBy=myCode; // whoever they sign up counts as their invite
   done.hidden=true;upBox.hidden=true;lastStar=null;form.hidden=false;nameIn.focus()});
 /* ---------- sharing and invite links ---------- */
-// Share the canonical address (never the URL this visitor arrived on). After joining, it carries
-// the new member's invite code, so friends who join through it are counted for them (supabase/referrals.sql in Siipy/emp).
+// Share the canonical address (never the URL this visitor arrived on). After joining, it is /star/ in this language with
+// the new member's invite code: a small page with its own link preview (tools/build-share.mjs) that sends friends on to
+// the homepage with that code, so the ones who join are counted for them (supabase/referrals.sql in Siipy/emp).
 const home=($('link[rel="canonical"]')||{}).href||'https://federalise.eu/',msg=t('js.shareMsg');
 let url=home;
 function newCode(){const a='abcdefghijkmnpqrstuvwxyz23456789',b=new Uint8Array(10);crypto.getRandomValues(b);return[...b].map(x=>a[x%a.length]).join('')}
@@ -479,11 +482,11 @@ function referral(code){
     box.hidden=false;
   }).catch(()=>{}); // leaderboard.sql not run yet: nothing shows
 }
-function setShare(u){url=u;if(window.feMember===undefined)Object.defineProperty(window,'feMember',{value:{get url(){return url},get name(){return memberName}}}); // read by card.js
-  $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
+function setShare(u){url=u;$('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg+' '+url)}
 function setInvite(code){
   myCode=code;
-  setShare(home+'?r='+code);
+  setShare(home+'star/?r='+code);
+  window.feMember={url,code,name:memberName,country:memberCountry};document.dispatchEvent(new Event('femember')); // the member card, card.js
   const note=$('#inviteNote'),own=home+'?mine='+code;
   note.innerHTML=t('js.inviteNote',{link:'<a href="'+own+'#join">'+own.replace(/^https:\/\//,'')+'</a>'});
   note.hidden=false;

@@ -179,6 +179,7 @@ form.addEventListener('submit', async e => {
   const name = first.split(' ')[0], h = $('#doneTitle');
   h.dataset.plain = h.dataset.plain || h.textContent;
   h.textContent = name ? t('js.doneName', { name }) : h.dataset.plain;
+  memberName = name.slice(0, 18);
   done.hidden = false; form.reset(); form.hidden = true; $('#invited').hidden = true;
   setInvite(code);
 });
@@ -186,11 +187,12 @@ form.addEventListener('submit', async e => {
 // Share this country page (in this country's language), never the address the visitor arrived on. After joining,
 // the link carries the new member's invite code, so friends who join through it are counted for them.
 const page = body.dataset.url || location.href.split(/[?#]/)[0], msg = t('js.shareMsg');
-let url = page;
+let url = page, memberName = '';
 const newCode = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', b = new Uint8Array(10); crypto.getRandomValues(b); return [...b].map(x => a[x % a.length]).join(''); };
 function setShare(u) { url = u; $('#waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + url); }
 function setInvite(code) {
   myCode = code; setShare(page + '?r=' + code);
+  window.feMember = { url, code, name: memberName, country: CC }; document.dispatchEvent(new Event('femember')); // the member card, card.js
   const note = $('#inviteNote'), own = page + '?mine=' + code;
   note.innerHTML = t('js.inviteNote', { link: '<a href="' + own + '#join">' + own.replace(/^https:\/\//, '') + '</a>' });
   note.hidden = false;
