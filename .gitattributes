@@ -7,3 +7,8 @@ quiz/*/index.html linguist-generated
 star/index.html linguist-generated
 */star/index.html linguist-generated
 assets/preview/* linguist-generated
+
+# The one-minute game's pages and words made by tools/build-game.mjs
+in-varietate/index.html linguist-generated
+*/in-varietate/index.html linguist-generated
+in-varietate/words.js linguist-generated
