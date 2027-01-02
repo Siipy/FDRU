@@ -224,6 +224,8 @@ console.log('Built', (LANGS.length - 1) * PAGES.length, 'translated pages.');
 const EXTRA = ['/articles/', '/articles/what-is-qualified-majority-voting/', '/articles/how-the-veto-lets-one-government-stall-europe/', '/articles/can-one-government-block-the-eu/', '/articles/what-would-marine-le-pens-national-rally-mean-for-the-eu/', '/articles/what-could-the-uk-look-like-back-in-a-reformed-eu/', '/articles/how-a-federal-europe-would-work/', '/questions/', '/questions/eu-veto/', '/questions/federation-vs-confederation/', '/questions/european-army/', '/quiz/', '/bg/quiz/', '/cs/quiz/', '/da/quiz/', '/de/quiz/', '/et/quiz/', '/el/quiz/', '/es/quiz/', '/fr/quiz/', '/ga/quiz/', '/hr/quiz/', '/is/quiz/', '/it/quiz/', '/lv/quiz/', '/lt/quiz/', '/hu/quiz/', '/mt/quiz/', '/nl/quiz/', '/nb/quiz/', '/pl/quiz/', '/pt/quiz/', '/ro/quiz/', '/sq/quiz/', '/sk/quiz/', '/sl/quiz/', '/sr/quiz/', '/fi/quiz/', '/sv/quiz/', '/uk/quiz/', '/petition/'];
 // the MEP voting records are built by build-votes.mjs; list them here too so rebuilding the sitemap here doesn't drop them
 const VOTES_PATHS = existsSync(join(ROOT, 'votes/index.html')) ? ['/votes/', ...readdirSync(join(ROOT, 'votes'), { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(ROOT, 'votes', d.name, 'index.html'))).map(d => `/votes/${d.name}/`).sort()] : [];
+// the one-minute game has a page in every language, written by build-game.mjs
+const GAME_PATHS = LANGS.map(([c]) => (c === 'en' ? '' : '/' + c) + '/in-varietate/').filter(p => existsSync(join(ROOT, p.slice(1), 'index.html')));
 const sm = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
 for (const p of PAGES) for (const [c] of LANGS) {
@@ -231,11 +233,11 @@ for (const p of PAGES) for (const [c] of LANGS) {
   for (const [a] of LANGS) sm.push(`    <xhtml:link rel="alternate" hreflang="${a}" href="${url(a, p.path)}"/>`);
   sm.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', p.path)}"/>`, '  </url>');
 }
-for (const path of [...EXTRA, ...COUNTRY_PATHS, ...VOTES_PATHS]) {
+for (const path of [...EXTRA, ...COUNTRY_PATHS, ...VOTES_PATHS, ...GAME_PATHS]) {
   const f = join(path.slice(1), 'index.html');
   if (!existsSync(join(ROOT, f))) throw new Error(`sitemap: ${f} is listed in EXTRA but doesn't exist`);
   sm.push('  <url>', `    <loc>${SITE}${path}</loc>`, '  </url>');
 }
 sm.push('</urlset>', '');
 write('sitemap.xml', sm.join('\n'));
-console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length + COUNTRY_PATHS.length + VOTES_PATHS.length, 'addresses.');
+console.log('Wrote sitemap.xml with', PAGES.length * LANGS.length + EXTRA.length + COUNTRY_PATHS.length + VOTES_PATHS.length + GAME_PATHS.length, 'addresses.');
