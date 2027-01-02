@@ -65,6 +65,9 @@ window.empDb = (function () {
       status: slug => rpc("petition_status", { p_petition: slug }),
       recent: (slug, n) => rpc("petition_recent", { p_petition: slug, p_limit: n || 8 }),
       countries: slug => rpc("petition_countries", { p_petition: slug }),
+      // Needs supabase/petition-removal.sql in Siipy/emp. The address is only used to email one removal link.
+      requestRemoval: (slug, email) => rpc("request_signature_removal", { p_petition: slug, p_email: email }),
+      removeSignature: token => rpc("remove_petition_signature", { p_token: token }),
       sign: a => rpc("sign_petition", {
         p_petition: a.petition, p_name: a.name || null, p_show_name: !!a.showName, p_email: a.email,
         p_country: a.country || null, p_show_country: !!a.showCountry, p_statement: a.statement,
